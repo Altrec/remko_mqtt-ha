@@ -1,0 +1,16 @@
+test_duplicate_lookup_preserves_hc1_mode (test_register_regressions.RegisterTests.test_duplicate_lookup_preserves_hc1_mode) ... ok
+test_fixed_setpoint_bounds_and_round_trip (test_register_regressions.RegisterTests.test_fixed_setpoint_bounds_and_round_trip) ... ok
+test_malformed_mqtt_and_partial_recovery (test_register_regressions.RegisterTests.test_malformed_mqtt_and_partial_recovery) ... Invalid MQTT JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+ok
+test_mode_decoding_and_unknown (test_register_regressions.RegisterTests.test_mode_decoding_and_unknown) ... ok
+test_model_specific_5085 (test_register_regressions.RegisterTests.test_model_specific_5085) ... ok
+test_pressure_and_flow (test_register_regressions.RegisterTests.test_pressure_and_flow) ... ok
+test_signed_temperatures (test_register_regressions.RegisterTests.test_signed_temperatures) ... ok
+test_switch_blocks_unconfirmed_modes (test_register_regressions.RegisterTests.test_switch_blocks_unconfirmed_modes) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+All done! ✨ 🍰 ✨
+13 files would be left unchanged.

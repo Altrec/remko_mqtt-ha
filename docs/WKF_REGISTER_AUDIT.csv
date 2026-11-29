@@ -1,0 +1,134 @@
+﻿Entity key;Register;Type integration 2.2.4;Official datatype;Official English label;Decimals;Action 2.3
+unmixed_room_device;1287;sensor_num;AIselect_t;Room control;0;Text label + numeric attribute
+unmixed_room_influence;1288;sensor_num;percentage_t;Effect of room temperature;0;"Unchanged; metadata compared, not runtime verified"
+unmixed_room_influence_set;1288;sensor_percent_inp;percentage_t;Effect of room temperature;0;"Unchanged; metadata compared, not runtime verified"
+unmixed_room_temp;5050;sensor_temp;temperature_t;Actual room temp.;1;"Unchanged; metadata compared, not runtime verified"
+unmixed_room_target;5075;sensor_temp;temperature_t;Target room temp.;1;"Unchanged; metadata compared, not runtime verified"
+fixed_temp_req_unmixed;1975;sensor_temp_inp;temperature_t;Setting the desired fixed value (setpoint temperature);1;"Unchanged; metadata compared, not runtime verified"
+heating_circ_mode_mixed;1973;sensor_num;heatingCircuitMode_t;Heating circuit mode;0;Text label + numeric attribute
+unmixed_circuit_config;1021;sensor_num;status_t;Activate unmixed circuit, if there is no mixing valve.;0;Text label + numeric attribute
+additional_circuit_config;1231;sensor_num;status_t;Activation of a buffer storage tank as a source for modular heat pumps (MWL);0;Text label + numeric attribute
+hc1_config_code;2192;sensor_num;circuitFunction_t;Choose the operating mode of the unmixed circuit.;0;Text label + numeric attribute
+hc2_config_code;2193;sensor_num;circuitFunction_t;Choose the operation mode of the first mixed circuit.;0;Text label + numeric attribute
+pv_heating_setpoint_raw;2179;sensor_num;temperature_t;Setpoint Heating;1;Temperature conversion /10
+register_5774_raw;5774;sensor_num;temperature_t;Target temperature;1;Temperature conversion /10
+unmixed_requested_temp;5033;sensor_temp;temperature_t;Target temperature;1;"Unchanged; metadata compared, not runtime verified"
+heatpump;1003;sensor_mode;status_t;Activating the heat pump;0;Correct documented mode labels
+dhw_opmode;1079;select_input;DHWopmode_t;Mode;0;"Unchanged; metadata compared, not runtime verified"
+timeprogram_dhw_a;1081;timeprogram;timeprogramweekDHW_t;Time program A;0;"Unchanged; metadata compared, not runtime verified"
+water_temp_req;1082;sensor_temp_inp;temperature_t;Desired loading temperature for the hot water storage cylinder;1;"Unchanged; metadata compared, not runtime verified"
+circulation_type;1085;sensor_mode;circmode_t;Type of circulation independent of sensor used;0;Correct documented mode labels
+dhw_enabled;1137;sensor_mode;status_t;Domestic hot water heating;0;Correct documented mode labels
+hygiene_mode;1144;sensor_mode;hygienefunction_t;Activation of the hygiene function;0;Correct documented mode labels
+hc1_enabled;1145;sensor_mode;status_t;Activate mixed circuit if there is a mixing valve.;0;Correct documented mode labels
+buffer_target_temp;1220;sensor_temp;temperature_t;Desired loading temperature for the hot water storage cylinder;1;"Unchanged; metadata compared, not runtime verified"
+indoor_units_mode;1249;sensor_mode;buildingmodeSC1_t;All indoor units;0;Correct documented mode labels
+hc1_dewpoint_control;1271;sensor_mode;status_t;Dewpoint control;0;Correct documented mode labels
+circulation_enabled;1274;sensor_mode;status_t;Domestic hot water circulation;0;Correct documented mode labels
+hc1_room_device;1285;sensor_mode;AIselect_t;Room control;0;Correct documented mode labels
+timeprogram_circ;1555;timeprogram;timeprogramweekDHW_t;Timer program;0;"Unchanged; metadata compared, not runtime verified"
+storage_tank_type;1561;sensor_mode;storageEnergy_t;Detection of storage energy using sensor S09.;0;Correct documented mode labels
+heating_power_limit_reduced;1566;sensor_percent_inp;percentage_t;Capacity limit HTG (reduced);0;"Unchanged; metadata compared, not runtime verified"
+heating_power_limit_normal;1576;sensor_percent_inp;percentage_t;Capacity limit HTG (normal);0;"Unchanged; metadata compared, not runtime verified"
+timeprogram_hc_a;1785;timeprogram;timeprogramweekHC_t;Time program A;0;"Unchanged; metadata compared, not runtime verified"
+absence_mode;1893;switch;status_t;Absence mode;0;"Unchanged; metadata compared, not runtime verified"
+party_mode;1894;switch;status_t;Party mode;0;"Unchanged; metadata compared, not runtime verified"
+user_profile;1936;select_input;userProfile_t;User profile;0;"Unchanged; metadata compared, not runtime verified"
+timeprogram_dhw_b;1939;timeprogram;timeprogramweekDHW_t;Time program B;0;"Unchanged; metadata compared, not runtime verified"
+timeprogram_dhw_c;1940;timeprogram;timeprogramweekDHW_t;Time program C;0;"Unchanged; metadata compared, not runtime verified"
+timeprogram_hc_b;1941;timeprogram;timeprogramweekHC_t;Time program B;0;"Unchanged; metadata compared, not runtime verified"
+timeprogram_hc_c;1942;timeprogram;timeprogramweekHC_t;Time program C;0;"Unchanged; metadata compared, not runtime verified"
+temp_adjust;1946;sensor_temp_inp;temperature_t;Colder \/ hotter;1;"Unchanged; metadata compared, not runtime verified"
+main_mode;1951;select_input;buildingmode_t;Room climate mode;0;"Unchanged; metadata compared, not runtime verified"
+system_separation;1967;sensor_mode;status_t;System separation;0;Correct documented mode labels
+heating_circ_mode;1972;switch;heatingCircuitMode_t;Heating circuit mode;0;"Existing switch retained; code 2 not represented separately"
+fixed_temp_req;1974;sensor_temp_inp;temperature_t;Setting the desired fixed value (setpoint temperature);1;"Unchanged; metadata compared, not runtime verified"
+timemode;2149;select_input;timerswitch_t;Timeprogram function;0;"Unchanged; metadata compared, not runtime verified"
+opmode;5001;sensor_mode;operationModeV2_t;Current operating mode;0;"Unchanged; metadata compared, not runtime verified"
+error_status;5002;binary_sensor;switch_t;Error status;0;"Unchanged; metadata compared, not runtime verified"
+hp_target_temp;5003;sensor_temp;temperature_t;Target temperature;1;"Unchanged; metadata compared, not runtime verified"
+release_signal;5004;binary_sensor;switch_t;Release signal;0;"Unchanged; metadata compared, not runtime verified"
+compressor_cutoff;5005;binary_sensor;switch_t;Compressor cut-off;0;"Unchanged; metadata compared, not runtime verified"
+hp_mode;5006;sensor_mode;heatPumpMode_t;Heat pump mode;0;"Unchanged; metadata compared, not runtime verified"
+circulation_temp;5027;sensor_temp;temperature_t;Actual circulation temp.;1;"Unchanged; metadata compared, not runtime verified"
+out_temp;5032;sensor_temp;temperature_t;Outside temperature;1;"Unchanged; metadata compared, not runtime verified"
+actual_temp;5034;sensor_temp;temperature_t;Actual temperature;1;"Unchanged; metadata compared, not runtime verified"
+hc1_target_temp;5035;sensor_temp;temperature_t;Target temperature;1;"Unchanged; metadata compared, not runtime verified"
+hc1_actual_temp;5036;sensor_temp;temperature_t;Actual temperature;1;"Unchanged; metadata compared, not runtime verified"
+dhw_tank_target_temp;5038;sensor_temp;temperature_t;DHW tank target temp.;1;"Unchanged; metadata compared, not runtime verified"
+water_temp;5039;sensor_temp;temperature_t;DHW tank actual temp.;1;"Unchanged; metadata compared, not runtime verified"
+circulation_target_temp;5041;sensor_temp;temperature_t;Circulation target temp.;1;"Unchanged; metadata compared, not runtime verified"
+hc1_pump_speed_abs;5044;sensor_num;rotateSpeed_t;Pump speed abs.;0;"Unchanged; metadata compared, not runtime verified"
+hc1_room_temp;5048;sensor_temp;temperature_t;Actual room temp.;1;"Unchanged; metadata compared, not runtime verified"
+hp_state;5049;sensor_mode;HGstatus_t;Heat pump status;0;"Unchanged; metadata compared, not runtime verified"
+heat_gen_status;5051;binary_sensor;standby_t;heat generator status;0;"Unchanged; metadata compared, not runtime verified"
+mixed_temp;5055;sensor_temp;temperature_t;Mixed outside temp.;1;"Unchanged; metadata compared, not runtime verified"
+damped_out_temp;5056;sensor_temp;temperature_t;Damped outside temp.;1;"Unchanged; metadata compared, not runtime verified"
+hc1_flow_rate;5059;sensor_num;flowByTime_t;Flow rate;1;Scale 0.1
+dhw_demand;5064;sensor_mode;standby_t;Demand for domestic hot water;0;Correct documented mode labels
+hc1_room_humidity;5067;sensor_num;humidity_t;Actual humidity;0;"Unchanged; metadata compared, not runtime verified"
+hc1_op_mode;5068;sensor_mode;buildingmode_t;Operation Mode;0;Correct documented mode labels
+hc1_power;5071;sensor_num;power_t;Current power;1;"Unchanged; metadata compared, not runtime verified"
+source_outlet_temp;5076;sensor_temp;temperature_t;Outlet temperature source;1;"Unchanged; metadata compared, not runtime verified"
+hc1_room_target_temp;5077;sensor_temp;temperature_t;Target room temp.;1;"Unchanged; metadata compared, not runtime verified"
+errorcode_outdoor;5078;sensor_mode;errorcode_t;Error code (outdoor);0;Raw numeric error code as text
+heat_water_temp_req;5085;sensor_temp;temperature_t;Heating water temp. (target value);1;"Unchanged; metadata compared, not runtime verified"
+hc1_energy_heating;5089;sensor_en;energykWh_t;Energy heating;0;"Unchanged; metadata compared, not runtime verified"
+hc1_energy_cooling;5093;sensor_en;energykWh_t;Energy cooling;0;"Unchanged; metadata compared, not runtime verified"
+energy_electric;5105;sensor_en;energykWh_t;electr. energy heatpump ;0;"Unchanged; metadata compared, not runtime verified"
+source_inlet_temp;5107;sensor_temp;temperature_t;Inlet temperature source;1;"Unchanged; metadata compared, not runtime verified"
+source_pump_speed;5113;sensor_num;percentage_t;Source pump speed;0;"Unchanged; metadata compared, not runtime verified"
+energy_thermal;5119;sensor_en;energykWh_t;therm. energy heatpump ;0;"Unchanged; metadata compared, not runtime verified"
+hc1_return_temp;5123;sensor_temp;temperature_t;Return temp.;1;"Unchanged; metadata compared, not runtime verified"
+hc1_flow_temp;5124;sensor_temp;temperature_t;Flow temp.;1;"Unchanged; metadata compared, not runtime verified"
+storage_tank_status;5130;sensor_mode;standby_t;Storage energy;0;Correct documented mode labels
+buff_temp;5131;sensor_temp;temperature_t;Buffer tank temp.;1;"Unchanged; metadata compared, not runtime verified"
+hp_flow_temp;5132;sensor_temp;temperature_t;Flow temp.;1;"Unchanged; metadata compared, not runtime verified"
+circulation_demand;5133;sensor_mode;circulationDemand_t;Circulation demand;0;Correct documented mode labels
+liquid_temp;5139;sensor_temp;temperature_t;Liquid temp.;1;"Unchanged; metadata compared, not runtime verified"
+air_temp_mod;5145;sensor_temp;temperature_t;Air temperature;1;"Unchanged; metadata compared, not runtime verified"
+discharge_temp;5146;sensor_temp;temperature_t;Discharge pipe temp.;1;"Unchanged; metadata compared, not runtime verified"
+hc1_room_climate;5148;sensor_mode;buildingmode_t;Room climate;0;Correct documented mode labels
+circulation_pump;5151;binary_sensor;switch_t;Circulation pump status;0;"Unchanged; metadata compared, not runtime verified"
+hc1_mixer_status;5156;sensor_mode;mixer_t;HC mixer status;0;Correct documented mode labels
+hc1_mixer_position;5157;sensor_num;percentage_t;HC mixer position;0;"Unchanged; metadata compared, not runtime verified"
+brine_inlet_temp;5158;sensor_temp;temperature_t;Inlet temp. source;1;"Unchanged; metadata compared, not runtime verified"
+switch_valve;5162;binary_sensor;switch_t;Switch valve DHW;0;"Unchanged; metadata compared, not runtime verified"
+utility_block_signal;5174;sensor_mode;energyProviderSignal_t;Blocking signal;0;Correct documented mode labels
+heating_actual_temp;5190;sensor_temp;temperature_t;Heating water temp. (actual);1;"Unchanged; metadata compared, not runtime verified"
+errorcode_indoor;5204;sensor_mode;errorcode_t;Error code (indoor);0;Raw numeric error code as text
+compressor_frequency;5205;sensor_freq;frequency_t;Compressor frequency;0;"Unchanged; metadata compared, not runtime verified"
+power_own_use;5231;sensor_el;power_t;power own use;1;"Unchanged; metadata compared, not runtime verified"
+el_consumption;5320;sensor_el;power_t;electr. power heatpump;1;"Unchanged; metadata compared, not runtime verified"
+th_consumption;5321;sensor_el;power_t;therm. power heatpump;1;"Unchanged; metadata compared, not runtime verified"
+energy_heating;5374;sensor_en;energykWh_t;Energy heating;0;"Unchanged; metadata compared, not runtime verified"
+energy_DHW_heating;5376;sensor_en;energykWh_t;energy DHW heating ;0;"Unchanged; metadata compared, not runtime verified"
+brine_outlet_temp;5466;sensor_temp;temperature_t;Outlet temp. source;1;"Unchanged; metadata compared, not runtime verified"
+hc1_setpoint_adjust;5520;sensor_temp;temperaturediff_t;Setpoint Adjustment;1;"Unchanged; metadata compared, not runtime verified"
+hc1_absence;5525;sensor_mode;absence_t;Status;0;Correct documented mode labels
+source_flow_rate;5529;sensor_num;flowByTime_t;Actual flow rate;1;Scale 0.1
+hc1_timeprog_mode;5551;sensor_mode;timeProgStatus_t;Mode;0;Correct documented mode labels
+block_time_remaining;5572;sensor_num;timeByMinutes_t;Remaining blocking time;0;"Unchanged; metadata compared, not runtime verified"
+pump_speed_rel;5575;sensor_num;percentage_t;Pump speed rel.;0;"Unchanged; metadata compared, not runtime verified"
+hc1_pump_speed_rel;5577;sensor_num;percentage_t;Pump speed rel. ;0;"Unchanged; metadata compared, not runtime verified"
+pump_speed_sec_rel;5578;sensor_num;percentage_t;Pump speed sec. rel.;0;"Unchanged; metadata compared, not runtime verified"
+hp_return_temp;5581;sensor_temp;temperature_t;Return temp.;1;"Unchanged; metadata compared, not runtime verified"
+heating_flow_rate;5582;sensor_num;flowByTime_t;Actual flow rate;1;"Unchanged; metadata compared, not runtime verified"
+energy_environmental;5600;sensor_en;energykWh_t;environmental energy;0;"Unchanged; metadata compared, not runtime verified"
+water_inlet_temp;5609;sensor_temp;temperature_t;Water inlet temperature;1;"Unchanged; metadata compared, not runtime verified"
+water_outlet_temp;5610;sensor_temp;temperature_t;Water outlet temperature;1;"Unchanged; metadata compared, not runtime verified"
+suction_temp;5612;sensor_temp;temperature_t;Suction line temperature;1;"Unchanged; metadata compared, not runtime verified"
+evaporating_pressure;5613;sensor_num;pressure_t;Evaporating pressure;1;Scale 0.1
+condensing_pressure;5614;sensor_num;pressure_t;Condensing pressure;1;Scale 0.1
+expansion_valve;5615;sensor_num;percentage_t;Opening perc. expansion valve;0;"Unchanged; metadata compared, not runtime verified"
+compressor_status;5625;binary_sensor;switch_t;Compressor status;0;"Unchanged; metadata compared, not runtime verified"
+dhw_heating;5693;action;action_t;1 x DHW heating;0;"Unchanged; metadata compared, not runtime verified"
+hc1_hvac_mode;5711;sensor_mode;DPT_HVACMode_t;Status;0;Correct documented mode labels
+hc1_setpoint_offset;5718;sensor_temp;temperature_t;Setpoint Adjustment;1;"Unchanged; metadata compared, not runtime verified"
+source_pump;5722;binary_sensor;switch_t;Source pump;0;"Unchanged; metadata compared, not runtime verified"
+hc1_pump_demand;5799;binary_sensor;switch_t;Pump demand;0;"Unchanged; metadata compared, not runtime verified"
+hygiene_status;5803;sensor_mode;standby_t;hygiene function;0;Correct documented mode labels
+compressor_starts;5822;sensor_counter;counter_t;Compressor starts;0;"Unchanged; metadata compared, not runtime verified"
+compressor_hours;5824;sensor_counter;timeByHours_t;Runtime (hours);0;"Unchanged; metadata compared, not runtime verified"
+refrigerant;5891;sensor_mode;refrigerant_t;Refrigerant;0;Correct documented mode labels
+errorcode;5892;sensor_mode;WKF2021_errorcode_t;Error code;0;Correct documented mode labels
