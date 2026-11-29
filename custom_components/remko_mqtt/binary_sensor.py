@@ -47,18 +47,19 @@ async def async_setup_entry(
     for reg_name, reg_data in registers.items():
         reg_type = reg_data[FIELD_REGTYPE]
         reg_id = reg_data[FIELD_REGID]
-        active = reg_data[FIELD_ACTIVE]
 
         # Only create binary sensors for binary_sensor type that are available
         if reg_type not in _BINARY_SENSOR_TYPES:
             continue
+
+        active = reg_data.get(FIELD_ACTIVE, False)
 
         # Get friendly name from translation
         friendly_name = None
         if reg_name in remko_reg_translation:
             try:
                 friendly_name = remko_reg_translation[reg_name][heatpump.langid]
-            except IndexError, KeyError:
+            except (IndexError, KeyError):
                 _LOGGER.warning(
                     "Could not get translation for %s at language index %s",
                     reg_name,
@@ -76,6 +77,42 @@ async def async_setup_entry(
                 friendly_name=friendly_name,
             )
         )
+
+    if heatpump.model == "wkf":
+        for key, code, english, german in (
+            ("defrost_active", 2, "Defrost active", "Abtauung aktiv"),
+            (
+                "defrost_buffer_loading",
+                3,
+                "Defrost buffer loading",
+                "Abtaupuffer laden",
+            ),
+            (
+                "dhw_heating_active",
+                4,
+                "DHW heating active",
+                "Warmwasserbereitung aktiv",
+            ),
+            ("space_heating_active", 6, "Space heating active", "Heizen aktiv"),
+            ("standby_active", 10, "Standby active", "Standby aktiv"),
+            (
+                "screed_drying_active",
+                11,
+                "Screed drying active",
+                "Estrichtrocknung aktiv",
+            ),
+            ("hygiene_active", 15, "Hygiene active", "Hygienefunktion aktiv"),
+        ):
+            entities.append(
+                OperatingModeBinarySensor(
+                    hass,
+                    heatpump,
+                    config_entry,
+                    key,
+                    code,
+                    german if heatpump.langid == 1 else english,
+                )
+            )
 
     async_add_entities(entities)
 
@@ -185,3 +222,34 @@ class HeatPumpBinarySensor(BinarySensorEntity):
             self._attr_is_on = new_state
             self.async_write_ha_state()
             _LOGGER.debug("State updated: %s -> %s", self._reg_name, new_state)
+
+
+class OperatingModeBinarySensor(HeatPumpBinarySensor):
+    """Read-only view of the existing decoded operating mode."""
+
+    def __init__(self, hass, heatpump, config_entry, key, code, name):
+        super().__init__(hass, heatpump, config_entry, key, "5001", True, name)
+        self._code = code
+        self._attr_available = False
+
+    @property
+    def device_class(self):
+        return None
+
+    def _refresh_mode(self):
+        value = self._heatpump.get_value("5001")
+        # The stable decoder returns a localized label, not the raw hex code.
+        codes = [
+            code
+            for code in range(17)
+            if value == remko_reg_translation[f"opmode{code}"][self._heatpump.langid]
+        ]
+        self._attr_available = len(codes) == 1
+        self._attr_is_on = codes[0] == self._code if self._attr_available else None
+
+    async def async_update(self):
+        self._refresh_mode()
+
+    async def _async_update_from_event(self, event):
+        self._refresh_mode()
+        self.async_write_ha_state()

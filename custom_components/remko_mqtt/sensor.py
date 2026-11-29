@@ -15,6 +15,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+from .documented_codes import NUMERIC_CODES
 from .const import CONF_ID, CONF_NAME, CONF_VER, DOMAIN
 from .heatpump import HeatPump
 from .remko_regs import (
@@ -100,12 +101,25 @@ async def async_setup_entry(
         if reg_name in remko_reg_translation:
             try:
                 friendly_name = remko_reg_translation[reg_name][heatpump.langid]
-            except IndexError, KeyError:
+            except (IndexError, KeyError):
                 _LOGGER.warning(
                     "Could not get translation for %s at language index %s",
                     reg_name,
                     heatpump.langid,
                 )
+
+        if heatpump.model == "wkf" and reg_id in ("5048", "5077"):
+            names = {
+                "5048": (
+                    "Mixed circuit actual room temperature",
+                    "Raum Ist-Temp. gemischt",
+                ),
+                "5077": (
+                    "Mixed circuit target room temperature",
+                    "Raum Soll-Temp. gemischt",
+                ),
+            }
+            friendly_name = names[reg_id][heatpump.langid]
 
         entities.append(
             HeatPumpSensor(
@@ -192,6 +206,11 @@ class HeatPumpSensor(SensorEntity):
             "remko_code": self._reg_id,
         }
 
+        if self._heatpump.model == "wkf" and self._reg_id in NUMERIC_CODES:
+            attributes["configuration_code"] = self._heatpump.get_value(self._reg_id)
+            if self._reg_id == "1287":
+                attributes["room_control_code"] = attributes["configuration_code"]
+
         if self._reg_type == "timeprogram":
             timeprogram = self._heatpump.get_value(self._reg_id)
             if isinstance(timeprogram, dict) and "mon" in timeprogram:
@@ -207,6 +226,9 @@ class HeatPumpSensor(SensorEntity):
         elif reg_type not in ("generated_sensor", "sensor_mode", "timeprogram"):
             self._attr_state_class = SensorStateClass.MEASUREMENT
 
+        if self._heatpump.model == "wkf" and self._reg_id in NUMERIC_CODES:
+            self._attr_state_class = None
+
         # Icon
         self._attr_icon = _ICON_MAPPING.get(reg_type, _DEFAULT_ICON)
 
@@ -215,6 +237,10 @@ class HeatPumpSensor(SensorEntity):
             self._attr_native_unit_of_measurement = _UNIT_MAPPING[reg_type]
         else:
             self._attr_native_unit_of_measurement = reg_unit or None
+
+    def _room_control_label(self, value: Any) -> str:
+        labels = NUMERIC_CODES[self._reg_id][self._heatpump.langid]
+        return labels.get(value, f"Unknown ({value})")
 
     async def async_added_to_hass(self) -> None:
         """Register event listeners when entity is added to Home Assistant."""
@@ -253,9 +279,16 @@ class HeatPumpSensor(SensorEntity):
 
         value = self._heatpump.get_value(self._reg_id)
 
-        if value is None:
-            _LOGGER.debug("Could not retrieve data for %s", self._reg_name)
+        if value is None or (
+            self._reg_id == "5027"
+            and (not isinstance(value, (int, float)) or not -60 <= value <= 250)
+        ):
+            if self._attr_available:
+                self._attr_available = False
+                self.async_write_ha_state()
             return
+        was_available = self._attr_available
+        self._attr_available = True
 
         # For timeprogram, set state to "loaded" instead of the dict
         if self._reg_type == "timeprogram":
@@ -263,10 +296,12 @@ class HeatPumpSensor(SensorEntity):
                 new_state = "loaded"
             else:
                 return
+        elif self._heatpump.model == "wkf" and self._reg_id in NUMERIC_CODES:
+            new_state = self._room_control_label(value)
         else:
             new_state = value
 
-        if self._state != new_state:
+        if self._state != new_state or not was_available:
             self._state = new_state
             self.async_write_ha_state()
             _LOGGER.debug("State updated: %s -> %s", self._reg_name, new_state)
@@ -316,8 +351,11 @@ class HeatPumpSensor(SensorEntity):
 
         value = self._heatpump.get_value(self._reg_id)
 
-        if value is None:
-            _LOGGER.warning("Could not retrieve value for %s", self._reg_name)
+        if value is None or (
+            self._reg_id == "5027"
+            and (not isinstance(value, (int, float)) or not -60 <= value <= 250)
+        ):
+            _LOGGER.debug("Could not retrieve valid value for %s", self._reg_name)
             self._attr_available = False
             return
 
@@ -327,5 +365,7 @@ class HeatPumpSensor(SensorEntity):
         if self._reg_type == "timeprogram":
             if isinstance(value, dict):
                 self._state = "loaded"
+        elif self._heatpump.model == "wkf" and self._reg_id in NUMERIC_CODES:
+            self._state = self._room_control_label(value)
         else:
             self._state = value

@@ -14,6 +14,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
 
+from .documented_codes import MODE_CODES, RAW_ERROR_CODES
 from .const import (
     AVAILABLE_LANGUAGES,
     CONF_FREQ,
@@ -115,6 +116,8 @@ class HeatPump:
     def _build_reverse_lookup(self) -> None:
         """Build reverse lookup dictionary for register mapping."""
         for name, data in self._remko_reg.items():
+            if name == "heating_circ_mode_hc1_status":
+                continue
             self._reg_name[data[0]] = name
             self._hpstate[data[0]] = "unknown"
 
@@ -133,7 +136,7 @@ class HeatPump:
                     if remko_code is not None:
                         current_active_regs.append(int(remko_code))
 
-        current_active_regs.sort()
+        current_active_regs = sorted(set(current_active_regs))
 
         if current_active_regs != self._active_regs:
             _LOGGER.info("Build new Remko query list")
@@ -143,12 +146,7 @@ class HeatPump:
     async def message_received(self, message) -> None:
         """Handle new MQTT messages."""
         _LOGGER.debug("[%s] MQTT message received: topic=%s", self._id, message.topic)
-        try:
-            await self._process_message(message)
-        except ValueError:
-            _LOGGER.error(
-                "MQTT payload could not be parsed as JSON: %s", message.payload
-            )
+        await self._process_message(message)
 
     async def _process_message(self, message) -> None:
         """Process MQTT message by topic."""
@@ -163,12 +161,31 @@ class HeatPump:
 
         # Process data from heat pump
         if message.topic == self._data_topic:
+            try:
+                decoded = json.loads(message.payload.strip())
+            except (ValueError, UnicodeError) as exc:
+                _LOGGER.warning("Invalid MQTT JSON: %s", exc)
+                return
+            if not isinstance(decoded, dict) or not isinstance(
+                decoded.get("values"), dict
+            ):
+                _LOGGER.debug("MQTT message without register values")
+                return
+            json_dict = decoded["values"]
             self._last_time = time.time()
-            json_dict = json.loads(message.payload.strip()).get("values", {})
 
             for register_id, value in json_dict.items():
                 if register_id in self._reg_name:
-                    self._update_hpstate(register_id, value)
+                    try:
+                        if not isinstance(value, str) or not value.strip():
+                            self._hpstate[register_id] = "unknown"
+                            continue
+                        self._update_hpstate(register_id, value)
+                    except (ValueError, TypeError, KeyError, IndexError) as exc:
+                        self._hpstate[register_id] = "unknown"
+                        _LOGGER.debug(
+                            "Invalid register %s value %r: %s", register_id, value, exc
+                        )
 
             # Check if all registries have been send. Else resend request.
             active_regs_str = {str(reg) for reg in self._active_regs}
@@ -185,7 +202,9 @@ class HeatPump:
         _LOGGER.debug("[%s] Register %s: %s", self._id, reg_id, value)
         reg_type = self._remko_reg[self._reg_name[reg_id]][1]
 
-        if reg_type == "switch":
+        if reg_id == "1972" and self._model == "wkf":
+            self._hpstate[reg_id] = int(value, 16)
+        elif reg_type == "switch":
             self._hpstate[reg_id] = int(value, 16) > 0
         elif reg_type == "timeprogram":
             self._hpstate[reg_id] = RemkoTimeProgramConverter.hex_to_timeprogram(value)
@@ -221,8 +240,48 @@ class HeatPump:
                 raw = int(value, 16)
                 self._hpstate[reg_id] = (raw - 0x10000 if raw >= 0x8000 else raw) / 10.0
         elif reg_type == "sensor_mode":
-            mode = f"opmode{int(value, 16)}"
-            self._hpstate[reg_id] = remko_reg_translation[mode][self._langid]
+            code = int(value, 16)
+            wkf_modes = {
+                "5049": (
+                    [
+                        "Ready",
+                        "Enabled + delay",
+                        "Blocked",
+                        "Blocked + delay",
+                        "Locked",
+                        "Disabled",
+                        "Released",
+                        "Active",
+                    ],
+                    [
+                        "Bereit",
+                        "Vorlaufzeit",
+                        "Gesperrt",
+                        "Sperrzeit",
+                        "Verriegelt",
+                        "Deaktiviert",
+                        "Freigegeben",
+                        "Aktiv",
+                    ],
+                ),
+                "5006": (["Cooling", "Heating"], ["Kühlen", "Heizen"]),
+            }
+            if self._model == "wkf" and reg_id in MODE_CODES:
+                self._hpstate[reg_id] = MODE_CODES[reg_id][self._langid].get(
+                    code, f"Unknown ({code})"
+                )
+            elif self._model == "wkf" and reg_id in RAW_ERROR_CODES:
+                self._hpstate[reg_id] = str(code)
+            elif self._model == "wkf" and reg_id in wkf_modes:
+                labels = wkf_modes[reg_id][self._langid]
+                self._hpstate[reg_id] = (
+                    labels[code] if 0 <= code < len(labels) else f"Unknown ({code})"
+                )
+            else:
+                mode = f"opmode{code}"
+                self._hpstate[reg_id] = remko_reg_translation.get(
+                    mode, [f"Unknown ({code})", f"Unbekannt ({code})"]
+                )[self._langid]
         elif reg_type == "select_input":
             self._hpstate[reg_id] = self._get_select_mode(self._reg_name[reg_id], value)
         elif reg_type == "binary_sensor":

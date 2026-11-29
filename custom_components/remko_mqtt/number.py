@@ -66,7 +66,7 @@ async def async_setup_entry(
         if reg_name in remko_reg_translation:
             try:
                 friendly_name = remko_reg_translation[reg_name][heatpump.langid]
-            except IndexError, KeyError:
+            except (IndexError, KeyError):
                 _LOGGER.warning(
                     "Could not get translation for %s at language index %s",
                     reg_name,
@@ -118,7 +118,7 @@ class HeatPumpNumber(NumberEntity):
         self._heatpump = heatpump
 
         # Entity metadata
-        self._attr_unique_id = f"{heatpump.id}_{reg_name}"
+        self._attr_unique_id = f"{heatpump.id}_{reg_name.removesuffix('_set') if reg_name == 'unmixed_room_influence_set' else reg_name}"
         self._attr_name = friendly_name
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, heatpump.id)},
@@ -154,6 +154,8 @@ class HeatPumpNumber(NumberEntity):
         self._attr_native_max_value = reg_max
         if reg_type == "sensor_percent_inp":
             self._attr_native_step = 1.0
+        elif str(reg_id) in {"1946", "1975"}:
+            self._attr_native_step = 0.1
         else:
             self._attr_native_step = _DEFAULT_STEP
         self._attr_native_value: float | None = None

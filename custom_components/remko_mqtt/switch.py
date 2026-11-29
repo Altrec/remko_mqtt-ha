@@ -6,6 +6,7 @@ from typing import Any
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -53,7 +54,7 @@ async def async_setup_entry(
         if reg_name in remko_reg_translation:
             try:
                 friendly_name = remko_reg_translation[reg_name][heatpump.langid]
-            except IndexError, KeyError:
+            except (IndexError, KeyError):
                 _LOGGER.warning(
                     "Could not get translation for %s at language index %s",
                     reg_name,
@@ -136,7 +137,8 @@ class HeatPumpSwitch(SwitchEntity):
             """Handle MQTT message received event."""
             value = self._heatpump.get_value(self._reg_id)
 
-            if value is None:
+            was_available = self._attr_available
+            if value is None or (self._is_hc1_mode and value not in (0, 1)):
                 _LOGGER.debug("Could not retrieve value for %s", self._reg_name)
                 self._attr_available = False
                 new_state = None
@@ -144,7 +146,7 @@ class HeatPumpSwitch(SwitchEntity):
                 self._attr_available = True
                 new_state = self._convert_to_bool(value)
 
-            if self._attr_is_on != new_state:
+            if self._attr_is_on != new_state or was_available != self._attr_available:
                 self._attr_is_on = new_state
                 self.async_write_ha_state()
                 _LOGGER.debug("State updated: %s -> %s", self._reg_name, new_state)
@@ -159,7 +161,7 @@ class HeatPumpSwitch(SwitchEntity):
         _LOGGER.debug("Updating switch state for %s", self._reg_name)
         value = self._heatpump.get_value(self._reg_id)
 
-        if value is None:
+        if value is None or (self._is_hc1_mode and value not in (0, 1)):
             _LOGGER.warning("Could not retrieve value for %s", self._reg_name)
             self._attr_available = False
             self._attr_is_on = None
@@ -168,13 +170,25 @@ class HeatPumpSwitch(SwitchEntity):
         self._attr_available = True
         self._attr_is_on = self._convert_to_bool(value)
 
+    @property
+    def _is_hc1_mode(self) -> bool:
+        return self._reg_id == "1972" and self._heatpump.model == "wkf"
+
+    def _check_hc1_write(self) -> None:
+        if self._is_hc1_mode and self._heatpump.get_value(self._reg_id) not in (0, 1):
+            raise HomeAssistantError(
+                "HC1 mode is not confirmed as heating curve or fixed setpoint"
+            )
+
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Turn the switch on by writing to the device via MQTT."""
+        self._check_hc1_write()
         _LOGGER.debug("Turning on switch: %s", self._reg_name)
         await self._heatpump.send_mqtt_reg(self._reg_name, 1)
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Turn the switch off by writing to the device via MQTT."""
+        self._check_hc1_write()
         _LOGGER.debug("Turning off switch: %s", self._reg_name)
         await self._heatpump.send_mqtt_reg(self._reg_name, 0)
 
@@ -182,7 +196,7 @@ class HeatPumpSwitch(SwitchEntity):
         """Convert register value to boolean state."""
         try:
             return int(value) > 0
-        except TypeError, ValueError:
+        except (TypeError, ValueError):
             _LOGGER.debug(
                 "Could not convert register value for %s to bool: %s",
                 self._reg_name,
