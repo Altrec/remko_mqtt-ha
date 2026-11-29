@@ -24,3 +24,9 @@
 | energy_environmental | Environmental energy         |
 | dhw_heating | 1x DHW heating               |
 | compressor_starts | compressor starts            |
+
+## WKF register improvements (proposed)
+
+See [register evidence and migration notes](docs/WKF_REGISTER_NOTES.md) and the [metadata audit](docs/WKF_REGISTER_AUDIT.csv).
+
+See also [reproducible tests and validation results](docs/WKF_VALIDATION.md).
