@@ -165,6 +165,34 @@ def get_remko_regs(selected_model: str = WKF) -> dict:
     return regs
 
 
+def get_mode_display(reg_name: str, value: str, langid: int) -> str:
+    """Get mode display name from hex register value for the given language index."""
+    int_value = int(value, 16)
+
+    if reg_name.startswith("errorcode"):
+        if int_value == 0:
+            return remko_reg_translation["noerror"][langid]
+        return f"E{int_value:02}"
+
+    mode_map = {
+        # sensor_modes
+        "energy_provider_signal": f"eps{int_value}",
+        "dhw_demand": f"standby{int_value}",
+        "hc1_op_mode": f"mode{int_value}",
+        "hp_mode": f"hpmode{int_value}",
+        "hp_state": f"hpstate{int_value}",
+        "opmode": f"opmode{int_value}",
+        # select_modes
+        "dhw_opmode": f"dhwopmode{int_value}",
+        "main_mode": f"mode{int_value}",
+        "timemode": f"timemode{int_value}",
+        "user_profile": f"user_profile{int_value}",
+    }
+
+    mode_key = mode_map.get(reg_name, f"mode{int_value}")
+    return remko_reg_translation[mode_key][langid]
+
+
 # Translation dictionary (unverändert gültig für alle Modelle)
 # ['en', 'de']
 remko_reg_translation = {
@@ -261,7 +289,7 @@ remko_reg_translation = {
     "liquid_temp": ["Liquid temp.", "Flüssigkeitstemperatur"],
     "main_mode": ["Room climate mode", "Raumklima Modus"],
     "mixed_temp": ["Mixed temp.", "Gemischte Temperatur"],
-    "noerror": ["No faulkt", "Kein Fehler"],
+    "noerror": ["No fault", "Kein Fehler"],
     "opmode": ["Operating mode", "Betriebsmodus"],
     "out_temp": ["Outside temp.", "Außentemperatur"],
     "party_mode": ["Party mode", "Partymodus"],

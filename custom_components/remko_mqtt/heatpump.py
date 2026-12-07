@@ -23,7 +23,7 @@ from .const import (
     CONF_MQTT_NODE,
     DOMAIN,
 )
-from .remko_regs import get_remko_regs, remko_reg_translation
+from .remko_regs import get_mode_display, get_remko_regs
 from .timeprogram_converter import RemkoTimeProgramConverter
 
 _LOGGER = logging.getLogger(__name__)
@@ -221,33 +221,11 @@ class HeatPump:
                 raw = int(value, 16)
                 self._hpstate[reg_id] = (raw - 0x10000 if raw >= 0x8000 else raw) / 10.0
         elif reg_type in ("sensor_mode", "select_input"):
-            self._hpstate[reg_id] = self._get_mode(self._reg_name[reg_id], value)
+            self._hpstate[reg_id] = get_mode_display(
+                self._reg_name[reg_id], value, self._langid
+            )
         elif reg_type == "binary_sensor":
             self._hpstate[reg_id] = f"{int(value, 16):02X}"
-
-    def _get_mode(self, reg_id: str, value: str) -> str:
-        """Get mode display name from register value."""
-        int_value = int(value, 16)
-        if reg_id == "errorcode":
-            if int_value == 0:
-                return remko_reg_translation["noerror"][self._langid]
-            return f"E{int_value:02}"
-        mode_map = {
-            # sensor_modes
-            "energy_provider_signal": f"eps{int_value}",
-            "dhw_demand": f"standby{int_value}",
-            "hc1_op_mode": f"mode{int_value}",
-            "hp_mode": f"hpmode{int_value}",
-            "hp_state": f"hpstate{int_value}",
-            "opmode": f"opmode{int_value}",
-            # select_modes
-            "dhw_opmode": f"dhwopmode{int_value}",
-            "main_mode": f"mode{int_value}",
-            "timemode": f"timemode{int_value}",
-            "user_profile": f"user_profile{int_value}",
-        }
-        mode = mode_map.get(reg_id, f"mode{int_value}")
-        return remko_reg_translation[mode][self._langid]
 
     async def setup_mqtt(self) -> None:
         """Initialize MQTT subscriptions and watchdog."""
