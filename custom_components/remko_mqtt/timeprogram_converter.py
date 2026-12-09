@@ -175,7 +175,7 @@ class RemkoTimeProgramConverter:
 
             slot = hours * 4 + minutes // 15
             return min(slot, SLOTS_PER_DAY - 1)
-        except ValueError, IndexError, AttributeError:
+        except (ValueError, IndexError, AttributeError):
             return 0
 
     @staticmethod

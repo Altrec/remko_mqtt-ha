@@ -23,7 +23,13 @@ from .const import (
     CONF_MQTT_NODE,
     DOMAIN,
 )
-from .remko_regs import get_mode_display, get_remko_regs
+from .remko_regs import (
+    FIELD_FACTOR,
+    FIELD_REGID,
+    FIELD_REGTYPE,
+    get_mode_display,
+    get_remko_regs,
+)
 from .timeprogram_converter import RemkoTimeProgramConverter
 
 _LOGGER = logging.getLogger(__name__)
@@ -32,7 +38,6 @@ _LOGGER = logging.getLogger(__name__)
 _KEEP_ALIVE_INTERVAL = 30  # seconds
 _WATCHDOG_TIMEOUT = 300  # 5 minutes
 _WATCHDOG_CHECK_INTERVAL = timedelta(minutes=1)
-_MQTT_SLEEP_DURATION = 5  # seconds
 
 
 class HeatPump:
@@ -115,8 +120,9 @@ class HeatPump:
     def _build_reverse_lookup(self) -> None:
         """Build reverse lookup dictionary for register mapping."""
         for name, data in self._remko_reg.items():
-            self._reg_name[data[0]] = name
-            self._hpstate[data[0]] = "unknown"
+            reg_id = data[FIELD_REGID]
+            self._reg_name[reg_id] = name
+            self._hpstate[reg_id] = "unknown"
 
     async def build_query_list(self, hass: HomeAssistant) -> None:
         """Check entity registry for entity state (enabled/disabled) and build query list."""
@@ -178,12 +184,12 @@ class HeatPump:
                 _LOGGER.debug("Missing registries in MQTT message, sending keep-alive")
                 await self.mqtt_keep_alive()
 
-            self._hass.bus.fire(f"{self._domain}_{self._id}_msg_rec_event", {})
+            self._hass.bus.async_fire(f"{self._domain}_{self._id}_msg_rec_event", {})
 
     def _update_hpstate(self, reg_id: str, value: str) -> None:
         """Update heat pump state with converted register value."""
         _LOGGER.debug("[%s] Register %s: %s", self._id, reg_id, value)
-        reg_type = self._remko_reg[self._reg_name[reg_id]][1]
+        reg_type = self._remko_reg[self._reg_name[reg_id]][FIELD_REGTYPE]
 
         if reg_type == "switch":
             self._hpstate[reg_id] = int(value, 16) > 0
@@ -208,7 +214,7 @@ class HeatPump:
                 or time.time() - self._reg_time[reg_id] > self._freq
             ):
                 self._reg_time[reg_id] = time.time()
-                factor = self._remko_reg[self._reg_name[reg_id]][5]
+                factor = self._remko_reg[self._reg_name[reg_id]][FIELD_FACTOR]
                 if factor == "" or factor is None:
                     factor = 1
                 self._hpstate[reg_id] = int(value, 16) * factor
@@ -240,10 +246,9 @@ class HeatPump:
             self.message_received,
         )
 
-        self._hass.async_create_task(self.watchdog())
+        self.watchdog()
 
-        await asyncio.sleep(_MQTT_SLEEP_DURATION)
-        self._hass.bus.fire(f"{self._domain}_{self._id}_msg_rec_event", {})
+        self._hass.bus.async_fire(f"{self._domain}_{self._id}_msg_rec_event", {})
 
     async def remove_mqtt(self) -> None:
         """Remove all MQTT subscriptions."""
@@ -306,8 +311,8 @@ class HeatPump:
             _LOGGER.error("Cannot send register - value is None: %s", reg_name)
             return
 
-        reg_id = self._remko_reg[reg_name][0]
-        reg_type = self._remko_reg[reg_name][1]
+        reg_id = self._remko_reg[reg_name][FIELD_REGID]
+        reg_type = self._remko_reg[reg_name][FIELD_REGTYPE]
         if reg_id not in self._reg_name:
             _LOGGER.error("Unknown register: %s", reg_id)
             return
@@ -318,14 +323,11 @@ class HeatPump:
 
         _LOGGER.debug("MQTT topic: %s, payload: %s", self._cmd_topic, payload)
 
-        self._hass.async_create_task(
-            mqtt.async_publish(
-                self._hass, self._cmd_topic, payload, qos=2, retain=False
-            )
+        await mqtt.async_publish(
+            self._hass, self._cmd_topic, payload, qos=2, retain=False
         )
 
-        await asyncio.sleep(_MQTT_SLEEP_DURATION)
-        self._hass.bus.fire(f"{self._domain}_{self._id}_msg_rec_event", {})
+        # self._hass.bus.async_fire(f"{self._domain}_{self._id}_msg_rec_event", {})
 
     def _build_mqtt_payload(
         self, reg_id: str, reg_type: str, reg_name: str, value: Any
@@ -368,23 +370,20 @@ class HeatPump:
 
         _LOGGER.debug("Sending keep-alive message to heat pump")
 
-        self._hass.async_create_task(
-            mqtt.async_publish(
-                self._hass, self._cmd_topic, payload, qos=2, retain=False
-            )
+        await mqtt.async_publish(
+            self._hass, self._cmd_topic, payload, qos=2, retain=False
         )
 
-    async def watchdog(self) -> None:
+    def watchdog(self) -> None:
         """Monitor MQTT connection, trigger keep-alive when needed and check for entity registry changes."""
 
-        @callback
-        def _check(now) -> None:
+        async def _check(now) -> None:
             """Check if keep-alive is needed."""
             if time.time() - self._last_time >= _WATCHDOG_TIMEOUT:
                 _LOGGER.debug("No MQTT message for 5 minutes, triggering keep-alive")
-                self._hass.async_create_task(self.mqtt_keep_alive())
+                await self.mqtt_keep_alive()
 
-            self._hass.async_create_task(self.build_query_list(self._hass))
+            await self.build_query_list(self._hass)
 
         self._watchdog_unsub = async_track_time_interval(
             self._hass, _check, _WATCHDOG_CHECK_INTERVAL

@@ -50,16 +50,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(unload_update_listener)
 
     async def handle_hass_started(_event: Event) -> None:
-        await hass.async_create_task(heatpump.setup_mqtt())
+        await heatpump.setup_mqtt()
 
     # Load the platforms for heatpump
-    hass.async_create_task(
-        hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-    )
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     if hass.is_running:
         # Immediately start MQTT setup if HA already running
-        await hass.async_create_task(heatpump.setup_mqtt())
+        await heatpump.setup_mqtt()
     else:
         # Wait for hass to start and then setup mqtt
         hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, handle_hass_started)
@@ -152,7 +150,7 @@ class RemkoWorker:
         heatpump = HeatPump(self._hass, config_entry)
         await heatpump.update_config(config_entry)
         self._heatpumps[config_entry.data[CONF_ID]] = heatpump
-        self._hass.bus.fire(
+        self._hass.bus.async_fire(
             f"{DOMAIN}_changed",
             {"action": "add", "heatpump": config_entry.data[CONF_ID]},
         )
@@ -160,7 +158,7 @@ class RemkoWorker:
 
     def remove_entry(self, config_entry: ConfigEntry) -> None:
         """Remove entry if present."""
-        self._hass.bus.fire(
+        self._hass.bus.async_fire(
             f"{DOMAIN}_changed",
             {"action": "remove", "heatpump": config_entry.data[CONF_ID]},
         )
@@ -173,7 +171,7 @@ class RemkoWorker:
         if not hp:
             return
         await hp.update_config(config_entry)
-        await self._hass.async_create_task(hp.setup_mqtt())
+        await hp.setup_mqtt()
 
     def is_idle(self) -> bool:
         """Return whether the worker has no active heat pumps."""
