@@ -1,0 +1,511 @@
+{
+  "title": "Remko MQTT",
+  "config": {
+    "flow_title": "Flowtitel",
+    "abort": {
+      "already_configured": "De opgegeven ID is al in gebruik."
+    },
+    "error": {
+      "invalid_nodename": "De opgegeven MQTT-nodenaam is ongeldig",
+      "creation_id": "De ID is niet uniek of geldig",
+      "creation_error": "Er is een fout opgetreden bij het aanmaken van de configuratie"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "id_name": "Unieke ID",
+          "model": "Warmtepompmodel",
+          "mqtt_node": "MQTT-nodenaam",
+          "freq": "Maximaal update-interval (in seconden)"
+        },
+        "title": "Warmtepompconfiguratie",
+        "description": "Maak een nieuwe Remko_MQTT-instantie aan"
+      }
+    },
+    "progress": {
+      "slow_task": "Dit bericht wordt weergegeven als `slow_task` wordt geretourneerd als `progress_action` voor `async_show_progress`."
+    }
+  },
+  "options": {
+    "abort": {
+      "already_configured": "De opgegeven ID is al in gebruik."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "model": "Warmtepompmodel",
+          "mqtt_node": "MQTT-nodenaam",
+          "freq": "Maximaal update-interval (in seconden)"
+        },
+        "title": "Opties"
+      }
+    }
+  },
+  "selector": {
+    "select": {
+      "options": {
+        "wkf": "WKF-serie",
+        "wsp": "WSP-serie"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "circulation_pump": {
+        "name": "Circulatiepomp"
+      },
+      "compressor_cutoff": {
+        "name": "Compressor blokkering"
+      },
+      "compressor_status": {
+        "name": "Compressor status"
+      },
+      "error_status": {
+        "name": "Fout status"
+      },
+      "hc1_pump_demand": {
+        "name": "VK1 Pompvraag"
+      },
+      "heat_gen_status": {
+        "name": "Extra warmtebron status"
+      },
+      "release_signal": {
+        "name": "Vrijgave signaal"
+      },
+      "source_pump": {
+        "name": "Bronnenpomp"
+      },
+      "switch_valve": {
+        "name": "Omschakelklep"
+      }
+    },
+    "button": {
+      "dhw_heating": {
+        "name": "1x SWW-opwarming"
+      },
+      "timeprogram_circ": {
+        "name": "Tijdsprogramma circ."
+      },
+      "timeprogram_dhw_a": {
+        "name": "Tijdsprogramma SWW A"
+      },
+      "timeprogram_dhw_b": {
+        "name": "Tijdsprogramma SWW B"
+      },
+      "timeprogram_dhw_c": {
+        "name": "Tijdsprogramma SWW C"
+      },
+      "timeprogram_hc_a": {
+        "name": "Tijdsprogramma VK A"
+      },
+      "timeprogram_hc_b": {
+        "name": "Tijdsprogramma VK B"
+      },
+      "timeprogram_hc_c": {
+        "name": "Tijdsprogramma VK C"
+      }
+    },
+    "number": {
+      "fixed_temp_req": {
+        "name": "Vaste waarde temp."
+      },
+      "heat_water_temp_req": {
+        "name": "Gewenste verwarmingswatertemp."
+      },
+      "heating_power_limit_normal": {
+        "name": "Vermogengrens Verw."
+      },
+      "heating_power_limit_reduced": {
+        "name": "Vermogensgrens verw. (gereduceerd)"
+      },
+      "temp_adjust": {
+        "name": "Kouder / Warmer"
+      },
+      "water_temp_req": {
+        "name": "Gewenste watertemp."
+      }
+    },
+    "select": {
+      "dhw_opmode": {
+        "name": "SWW-modus",
+        "state": {
+          "0": "Automatisch comfort",
+          "1": "Automatisch eco",
+          "2": "Alleen zon/PV",
+          "3": "Uit"
+        }
+      },
+      "main_mode": {
+        "name": "Ruimteklimaat-Modus",
+        "state": {
+          "0": "Onbekend",
+          "1": "Auto",
+          "2": "Verwarmen",
+          "3": "Stand-by",
+          "4": "Koelen"
+        }
+      },
+      "timemode": {
+        "name": "Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
+      "user_profile": {
+        "name": "Gebruikersprofiel",
+        "state": {
+          "0": "Profiel A",
+          "1": "Profiel B",
+          "2": "Profiel C"
+        }
+      }
+    },
+    "sensor": {
+      "actual_temp": {
+        "name": "VK act. temp."
+      },
+      "air_temp_mod": {
+        "name": "Luchttemperatuurmodule"
+      },
+      "block_time_remaining": {
+        "name": "Resterende spertijd"
+      },
+      "brine_inlet_temp": {
+        "name": "Ingangstemp. Bron"
+      },
+      "brine_outlet_temp": {
+        "name": "Uitgangstemp. Bron"
+      },
+      "buff_temp": {
+        "name": "Buffer temp. Midden"
+      },
+      "buffer_target_temp": {
+        "name": "Instelpunt buffervat"
+      },
+      "circulation_demand": {
+        "name": "Vraag naar circulatie"
+      },
+      "circulation_enabled": {
+        "name": "Sanitair warm water circulatie"
+      },
+      "circulation_target_temp": {
+        "name": "Circulatie gew. temp."
+      },
+      "circulation_temp": {
+        "name": "Circulatie temp."
+      },
+      "circulation_type": {
+        "name": "Type circulatie"
+      },
+      "compressor_frequency": {
+        "name": "Compressor frequentie"
+      },
+      "compressor_hours": {
+        "name": "Compressor uren"
+      },
+      "compressor_starts": {
+        "name": "Compressor opstarts"
+      },
+      "condensing_pressure": {
+        "name": "Condensatiedruk"
+      },
+      "damped_out_temp": {
+        "name": "Gedempte buitentemp."
+      },
+      "dhw_demand": {
+        "name": "SWW vraag",
+        "state": {
+          "0": "Stand-by",
+          "1": "Actief"
+        }
+      },
+      "dhw_enabled": {
+        "name": "Sanitair warm water verwarming"
+      },
+      "dhw_tank_target_temp": {
+        "name": "SWW buffer gew. temp."
+      },
+      "dhw_tank_temp": {
+        "name": "SWW buffer act. temp."
+      },
+      "discharge_temp": {
+        "name": "Perstemperatuur"
+      },
+      "el_consumption": {
+        "name": "Elektr. vermogen"
+      },
+      "energy_dhw_heating": {
+        "name": "Energie warm water"
+      },
+      "energy_electric": {
+        "name": "Elektr. energie warmtepomp"
+      },
+      "energy_environmental": {
+        "name": "Vermogen omgeving"
+      },
+      "energy_heating": {
+        "name": "Energie verwarmen"
+      },
+      "energy_provider_signal": {
+        "name": "Blokkeringssignaal",
+        "state": {
+          "0": "Geblokkeerd",
+          "1": "Vrijgegeven"
+        }
+      },
+      "energy_thermal": {
+        "name": "Therm. Energie warmtepomp"
+      },
+      "errorcode": {
+        "name": "Foutcode",
+        "state": {
+          "0": "Geen fout"
+        }
+      },
+      "errorcode_indoor": {
+        "name": "Foutcode (binnen)",
+        "state": {
+          "0": "Geen fout"
+        }
+      },
+      "errorcode_outdoor": {
+        "name": "Foutcode (buiten)",
+        "state": {
+          "0": "Geen fout"
+        }
+      },
+      "evaporating_pressure": {
+        "name": "Verdampingsdruk"
+      },
+      "expansion_valve": {
+        "name": "Openingsgraad expansieventiel"
+      },
+      "hc1_absence": {
+        "name": "VK1 Afwezigheidsstatus"
+      },
+      "hc1_actual_temp": {
+        "name": "VK1 Werkelijke temperatuur"
+      },
+      "hc1_dewpoint": {
+        "name": "VK1 Dauwpunt"
+      },
+      "hc1_dewpoint_control": {
+        "name": "VK1 Dauwpuntbewaking"
+      },
+      "hc1_enabled": {
+        "name": "VK1 1e gemengde kring"
+      },
+      "hc1_energy_cooling": {
+        "name": "VK1 Energie koelen"
+      },
+      "hc1_energy_heating": {
+        "name": "VK1 Energie verwarmen"
+      },
+      "hc1_flow_rate": {
+        "name": "VK1 Debiet"
+      },
+      "hc1_flow_temp": {
+        "name": "VK1 Aanvoertemp."
+      },
+      "hc1_hvac_mode": {
+        "name": "VK1 HVAC-modus"
+      },
+      "hc1_mixer_position": {
+        "name": "VK1 Mengkleppositie"
+      },
+      "hc1_mixer_status": {
+        "name": "VK1 Mengklepstatus"
+      },
+      "hc1_op_mode": {
+        "name": "VK1 Bedrijfsmodus",
+        "state": {
+          "0": "Onbekend",
+          "1": "Auto",
+          "2": "Verwarmen",
+          "3": "Stand-by",
+          "4": "Koelen"
+        }
+      },
+      "hc1_power": {
+        "name": "VK1 Huidig vermogen"
+      },
+      "hc1_pump_speed_abs": {
+        "name": "VK1 Pomptoerental abs."
+      },
+      "hc1_pump_speed_rel": {
+        "name": "VK1 Pomptoerental rel."
+      },
+      "hc1_return_temp": {
+        "name": "VK1 Retourtemp."
+      },
+      "hc1_room_climate": {
+        "name": "VK1 Ruimteklimaat"
+      },
+      "hc1_room_device": {
+        "name": "VK1 Ruimteregeling"
+      },
+      "hc1_room_humidity": {
+        "name": "VK1 Werkelijke luchtvochtigheid"
+      },
+      "hc1_room_target_temp": {
+        "name": "VK1 Gewenste ruimtetemp."
+      },
+      "hc1_room_temp": {
+        "name": "VK1 Werkelijke ruimtetemp."
+      },
+      "hc1_setpoint_adjust": {
+        "name": "VK1 Instelpunt aanpassing"
+      },
+      "hc1_setpoint_offset": {
+        "name": "VK1 Instelpunt offset"
+      },
+      "hc1_target_temp": {
+        "name": "VK1 Doeltemperatuur"
+      },
+      "hc1_timeprog_mode": {
+        "name": "VK1 Modus"
+      },
+      "heating_actual_temp": {
+        "name": "Verw. watertemp (act. waarde)"
+      },
+      "heating_flow_rate": {
+        "name": "Actueel debiet"
+      },
+      "heatpump": {
+        "name": "Warmtepomp"
+      },
+      "hp_flow_temp": {
+        "name": "Vertrektemp."
+      },
+      "hp_mode": {
+        "name": "Warmtepomp modus",
+        "state": {
+          "0": "Koelen",
+          "1": "Verwarmen"
+        }
+      },
+      "hp_return_temp": {
+        "name": "Retourtemp."
+      },
+      "hp_state": {
+        "name": "Warmtepomp status",
+        "state": {
+          "0": "Gereed",
+          "1": "Vrijgegeven + Vertraging",
+          "2": "Geblokkeerd",
+          "3": "Geblokkeerd + Vertraging",
+          "4": "Vergrendeld",
+          "5": "Uitgeschakeld",
+          "6": "Vrijgave",
+          "7": "Actief"
+        }
+      },
+      "hp_target_temp": {
+        "name": "Verlangde temperatuur"
+      },
+      "hygiene_mode": {
+        "name": "Hygiëne functie"
+      },
+      "hygiene_status": {
+        "name": "Hygiëne functie"
+      },
+      "indoor_units_mode": {
+        "name": "Alle binnenunits"
+      },
+      "liquid_temp": {
+        "name": "Vloeistoftemp."
+      },
+      "mixed_temp": {
+        "name": "Gemengde temp."
+      },
+      "opmode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "0": "Onbekend / Uit",
+          "1": "Geforceerd uit",
+          "2": "Ontdooien",
+          "3": "Ontdooibuffer laden",
+          "4": "SWW laden",
+          "5": "Buffer energie",
+          "6": "Verwarmen",
+          "7": "Koelen",
+          "8": "Zwembadverwarming",
+          "9": "Inactief",
+          "10": "Stand-by",
+          "11": "Vloerdroging",
+          "12": "Vorstbeveiliging",
+          "13": "Testmodus",
+          "14": "Blokkeringssignaal",
+          "15": "Hygiëne functie",
+          "16": "Stille modus"
+        }
+      },
+      "out_temp": {
+        "name": "Buitentemp."
+      },
+      "pid_status": {
+        "name": "PID-status"
+      },
+      "power_own_use": {
+        "name": "Vermogen eigengebruik"
+      },
+      "pump_speed_rel": {
+        "name": "Toerental pomp rel."
+      },
+      "pump_speed_sec_rel": {
+        "name": "Toerental pomp sec. rel."
+      },
+      "refrigerant": {
+        "name": "Koudemiddel"
+      },
+      "source_flow_rate": {
+        "name": "Actueel debiet"
+      },
+      "source_inlet_temp": {
+        "name": "Ingangstemperatuur bron"
+      },
+      "source_outlet_temp": {
+        "name": "Uitgangstemperatuur bron"
+      },
+      "source_pump_speed": {
+        "name": "Toerental bronnenpomp"
+      },
+      "storage_tank_status": {
+        "name": "Buffer energie"
+      },
+      "storage_tank_type": {
+        "name": "Buffer energie"
+      },
+      "suction_temp": {
+        "name": "Aanzuigtemperatuur"
+      },
+      "th_consumption": {
+        "name": "Therm. vermogen"
+      },
+      "utility_block_signal": {
+        "name": "Blokkeringssignaal"
+      },
+      "water_inlet_temp": {
+        "name": "Water inlaat temp."
+      },
+      "water_outlet_temp": {
+        "name": "Water uitlaat temp."
+      },
+      "water_temp": {
+        "name": "Watertemp."
+      }
+    },
+    "switch": {
+      "absence_mode": {
+        "name": "Afwezigheidsmodus"
+      },
+      "heating_circ_mode": {
+        "name": "Verwarmingscircuit modus"
+      },
+      "party_mode": {
+        "name": "Partymodus"
+      }
+    }
+  }
+}

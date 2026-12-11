@@ -1,0 +1,511 @@
+{
+  "title": "Remko MQTT",
+  "config": {
+    "flow_title": "Titre du flux",
+    "abort": {
+      "already_configured": "L'ID spécifié est déjà utilisé."
+    },
+    "error": {
+      "invalid_nodename": "Le nom du nœud MQTT fourni n'est pas valide",
+      "creation_id": "L'ID n'est pas unique ou valide",
+      "creation_error": "Une erreur s'est produite lors de la création de la configuration"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "id_name": "ID unique",
+          "model": "Modèle de pompe à chaleur",
+          "mqtt_node": "Nom du nœud MQTT",
+          "freq": "Intervalle de mise à jour maximal (en secondes)"
+        },
+        "title": "Configuration de la pompe à chaleur",
+        "description": "Créer une nouvelle instance Remko_MQTT"
+      }
+    },
+    "progress": {
+      "slow_task": "Ce message s'affichera si `slow_task` est renvoyé comme `progress_action` pour `async_show_progress`."
+    }
+  },
+  "options": {
+    "abort": {
+      "already_configured": "L'ID spécifié est déjà utilisé."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "model": "Modèle de pompe à chaleur",
+          "mqtt_node": "Nom du nœud MQTT",
+          "freq": "Intervalle de mise à jour maximal (en secondes)"
+        },
+        "title": "Options"
+      }
+    }
+  },
+  "selector": {
+    "select": {
+      "options": {
+        "wkf": "Série WKF",
+        "wsp": "Série WSP"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "circulation_pump": {
+        "name": "Etat de pompe de circulation"
+      },
+      "compressor_cutoff": {
+        "name": "Blocage du compresseur"
+      },
+      "compressor_status": {
+        "name": "Statut du compresseur"
+      },
+      "error_status": {
+        "name": "Statut de défaut"
+      },
+      "hc1_pump_demand": {
+        "name": "CC1 Demande de pompe"
+      },
+      "heat_gen_status": {
+        "name": "Statut générateur de chaleur"
+      },
+      "release_signal": {
+        "name": "Signal d'autorisation"
+      },
+      "source_pump": {
+        "name": "Pompe de saumure"
+      },
+      "switch_valve": {
+        "name": "Vanne d'inversion"
+      }
+    },
+    "button": {
+      "dhw_heating": {
+        "name": "1x chauffage ECS"
+      },
+      "timeprogram_circ": {
+        "name": "Programme horaire circ."
+      },
+      "timeprogram_dhw_a": {
+        "name": "Programme horaire ECS A"
+      },
+      "timeprogram_dhw_b": {
+        "name": "Programme horaire ECS B"
+      },
+      "timeprogram_dhw_c": {
+        "name": "Programme horaire ECS C"
+      },
+      "timeprogram_hc_a": {
+        "name": "Programme horaire CC A"
+      },
+      "timeprogram_hc_b": {
+        "name": "Programme horaire CC B"
+      },
+      "timeprogram_hc_c": {
+        "name": "Programme horaire CC C"
+      }
+    },
+    "number": {
+      "fixed_temp_req": {
+        "name": "Temp. valeur fixe"
+      },
+      "heat_water_temp_req": {
+        "name": "Consigne temp. eau de chauffage"
+      },
+      "heating_power_limit_normal": {
+        "name": "Lim. de puiss. chauf."
+      },
+      "heating_power_limit_reduced": {
+        "name": "Lim. de puiss. chauf. (réduit)"
+      },
+      "temp_adjust": {
+        "name": "Plus froid / Plus chaud"
+      },
+      "water_temp_req": {
+        "name": "Consigne temp. eau"
+      }
+    },
+    "select": {
+      "dhw_opmode": {
+        "name": "Mode ECS",
+        "state": {
+          "0": "Automatique confort",
+          "1": "Automatique éco",
+          "2": "Solaire/PV uniquement",
+          "3": "Arrêt"
+        }
+      },
+      "main_mode": {
+        "name": "Mode de climat ambiant",
+        "state": {
+          "0": "Inconnu",
+          "1": "Auto",
+          "2": "Chauffage",
+          "3": "Veille",
+          "4": "Refroidissement"
+        }
+      },
+      "timemode": {
+        "name": "Fonction programme temporisé",
+        "state": {
+          "0": "Abaissement",
+          "1": "Désactivation"
+        }
+      },
+      "user_profile": {
+        "name": "Profil utilisateur",
+        "state": {
+          "0": "Profil A",
+          "1": "Profil B",
+          "2": "Profil C"
+        }
+      }
+    },
+    "sensor": {
+      "actual_temp": {
+        "name": "Température réelle"
+      },
+      "air_temp_mod": {
+        "name": "Module température d'air"
+      },
+      "block_time_remaining": {
+        "name": "Temps de blocage restant"
+      },
+      "brine_inlet_temp": {
+        "name": "Temp. d’entrée Source"
+      },
+      "brine_outlet_temp": {
+        "name": "Temp. de sortie Source"
+      },
+      "buff_temp": {
+        "name": "Temp. ballon tampon"
+      },
+      "buffer_target_temp": {
+        "name": "Consigne ballon tampon"
+      },
+      "circulation_demand": {
+        "name": "Demande de circulation"
+      },
+      "circulation_enabled": {
+        "name": "Circulation eau chaude sanitaire"
+      },
+      "circulation_target_temp": {
+        "name": "Temp. de consigne circulation"
+      },
+      "circulation_temp": {
+        "name": "Temp. circulation"
+      },
+      "circulation_type": {
+        "name": "Type de circulation"
+      },
+      "compressor_frequency": {
+        "name": "Fréquence du compresseur"
+      },
+      "compressor_hours": {
+        "name": "Heures compresseur"
+      },
+      "compressor_starts": {
+        "name": "Démarrages de compresseurs"
+      },
+      "condensing_pressure": {
+        "name": "Pression de condensation"
+      },
+      "damped_out_temp": {
+        "name": "Temp. extérieure amortie"
+      },
+      "dhw_demand": {
+        "name": "Demande en eau chaude",
+        "state": {
+          "0": "Veille",
+          "1": "Actif"
+        }
+      },
+      "dhw_enabled": {
+        "name": "Chauffage eau chaude sanitaire"
+      },
+      "dhw_tank_target_temp": {
+        "name": "T° consigne ballon ECS"
+      },
+      "dhw_tank_temp": {
+        "name": "T° réelle ballon ECS"
+      },
+      "discharge_temp": {
+        "name": "Temp. de refoulement"
+      },
+      "el_consumption": {
+        "name": "Puissance électr."
+      },
+      "energy_dhw_heating": {
+        "name": "Énergie - Eau chaude"
+      },
+      "energy_electric": {
+        "name": "Énergie él. thermopompe"
+      },
+      "energy_environmental": {
+        "name": "Énergie Environnement"
+      },
+      "energy_heating": {
+        "name": "Énergie Chauffer"
+      },
+      "energy_provider_signal": {
+        "name": "Signal de blocage",
+        "state": {
+          "0": "Bloqué",
+          "1": "Autorisé"
+        }
+      },
+      "energy_thermal": {
+        "name": "Énergie therm. thermopompe"
+      },
+      "errorcode": {
+        "name": "Code d’erreur",
+        "state": {
+          "0": "Aucun défaut"
+        }
+      },
+      "errorcode_indoor": {
+        "name": "Code de défaut (interne)",
+        "state": {
+          "0": "Aucun défaut"
+        }
+      },
+      "errorcode_outdoor": {
+        "name": "Code de défaut (externe)",
+        "state": {
+          "0": "Aucun défaut"
+        }
+      },
+      "evaporating_pressure": {
+        "name": "Pression d’évaporation"
+      },
+      "expansion_valve": {
+        "name": "Degré d'ouvert. vanne détente"
+      },
+      "hc1_absence": {
+        "name": "CC1 Statut d'absence"
+      },
+      "hc1_actual_temp": {
+        "name": "CC1 Température réelle"
+      },
+      "hc1_dewpoint": {
+        "name": "CC1 Point de rosée"
+      },
+      "hc1_dewpoint_control": {
+        "name": "CC1 Surveillance point de rosée"
+      },
+      "hc1_enabled": {
+        "name": "CC1 1er circuit mixte"
+      },
+      "hc1_energy_cooling": {
+        "name": "CC1 Énergie refroidissement"
+      },
+      "hc1_energy_heating": {
+        "name": "CC1 Énergie chauffage"
+      },
+      "hc1_flow_rate": {
+        "name": "CC1 Débit"
+      },
+      "hc1_flow_temp": {
+        "name": "CC1 Temp. départ"
+      },
+      "hc1_hvac_mode": {
+        "name": "CC1 Mode CVC"
+      },
+      "hc1_mixer_position": {
+        "name": "CC1 Position mélangeur"
+      },
+      "hc1_mixer_status": {
+        "name": "CC1 Statut mélangeur"
+      },
+      "hc1_op_mode": {
+        "name": "CC1 Mode de fonctionnement",
+        "state": {
+          "0": "Inconnu",
+          "1": "Auto",
+          "2": "Chauffage",
+          "3": "Veille",
+          "4": "Refroidissement"
+        }
+      },
+      "hc1_power": {
+        "name": "CC1 Puissance actuelle"
+      },
+      "hc1_pump_speed_abs": {
+        "name": "CC1 Vitesse pompe abs."
+      },
+      "hc1_pump_speed_rel": {
+        "name": "CC1 Vitesse pompe rel."
+      },
+      "hc1_return_temp": {
+        "name": "CC1 Temp. retour"
+      },
+      "hc1_room_climate": {
+        "name": "CC1 Climat ambiant"
+      },
+      "hc1_room_device": {
+        "name": "CC1 Commande ambiante"
+      },
+      "hc1_room_humidity": {
+        "name": "CC1 Humidité réelle"
+      },
+      "hc1_room_target_temp": {
+        "name": "CC1 Temp. ambiante consigne"
+      },
+      "hc1_room_temp": {
+        "name": "CC1 Temp. ambiante réelle"
+      },
+      "hc1_setpoint_adjust": {
+        "name": "CC1 Ajustement consigne"
+      },
+      "hc1_setpoint_offset": {
+        "name": "CC1 Décalage consigne"
+      },
+      "hc1_target_temp": {
+        "name": "CC1 Température cible"
+      },
+      "hc1_timeprog_mode": {
+        "name": "CC1 Mode"
+      },
+      "heating_actual_temp": {
+        "name": "Temp. eau chaude (Val. réelle)"
+      },
+      "heating_flow_rate": {
+        "name": "Débit volumique réel"
+      },
+      "heatpump": {
+        "name": "Pompe à chaleur"
+      },
+      "hp_flow_temp": {
+        "name": "Temp. aller"
+      },
+      "hp_mode": {
+        "name": "Mode de la thermopompe",
+        "state": {
+          "0": "Refroidissement",
+          "1": "Chauffage"
+        }
+      },
+      "hp_return_temp": {
+        "name": "Temp. retour"
+      },
+      "hp_state": {
+        "name": "Statut thermopompe",
+        "state": {
+          "0": "Prêt",
+          "1": "Autorisé + Délai",
+          "2": "Bloqué",
+          "3": "Bloqué + Délai",
+          "4": "Verrouillé",
+          "5": "Désactivé",
+          "6": "Autorisation",
+          "7": "Actif"
+        }
+      },
+      "hp_target_temp": {
+        "name": "Température cible"
+      },
+      "hygiene_mode": {
+        "name": "Fonction d'hygiène"
+      },
+      "hygiene_status": {
+        "name": "Fonction d'hygiène"
+      },
+      "indoor_units_mode": {
+        "name": "Toutes les unités intérieures"
+      },
+      "liquid_temp": {
+        "name": "Temp. du liquide"
+      },
+      "mixed_temp": {
+        "name": "Temp. mélangée"
+      },
+      "opmode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "0": "Inconnu / Arrêt",
+          "1": "Arrêt forcé",
+          "2": "Dégivrage",
+          "3": "Charge tampon dégivr.",
+          "4": "Charge ECS",
+          "5": "Énergie ballon",
+          "6": "Chauffage",
+          "7": "Refroidissement",
+          "8": "Chauffage piscine",
+          "9": "Inactif",
+          "10": "Veille",
+          "11": "Séchage chape",
+          "12": "Protection antigel",
+          "13": "Mode test",
+          "14": "Signal de blocage",
+          "15": "Fonction d'hygiène",
+          "16": "Mode silencieux"
+        }
+      },
+      "out_temp": {
+        "name": "Temp. extérieure"
+      },
+      "pid_status": {
+        "name": "Statut PID"
+      },
+      "power_own_use": {
+        "name": "Consom. personnelle puissance"
+      },
+      "pump_speed_rel": {
+        "name": "Vitesse de rotation pompe rel."
+      },
+      "pump_speed_sec_rel": {
+        "name": "Vitesse pompe sec. rel."
+      },
+      "refrigerant": {
+        "name": "Réfrigérant"
+      },
+      "source_flow_rate": {
+        "name": "Débit volumique réel"
+      },
+      "source_inlet_temp": {
+        "name": "Temp. d’entrée saumure"
+      },
+      "source_outlet_temp": {
+        "name": "Temp. de sortie saumure"
+      },
+      "source_pump_speed": {
+        "name": "Vitesse de rotat. pompe saum."
+      },
+      "storage_tank_status": {
+        "name": "Énergie du ballon"
+      },
+      "storage_tank_type": {
+        "name": "Énergie du ballon"
+      },
+      "suction_temp": {
+        "name": "Temp. d’aspiration"
+      },
+      "th_consumption": {
+        "name": "Puissance therm."
+      },
+      "utility_block_signal": {
+        "name": "Signal de blocage"
+      },
+      "water_inlet_temp": {
+        "name": "Température d’entrée eau"
+      },
+      "water_outlet_temp": {
+        "name": "Température de sortie eau"
+      },
+      "water_temp": {
+        "name": "Temp. eau"
+      }
+    },
+    "switch": {
+      "absence_mode": {
+        "name": "Mode absence"
+      },
+      "heating_circ_mode": {
+        "name": "Mode circuit de chauffage"
+      },
+      "party_mode": {
+        "name": "Mode fête"
+      }
+    }
+  }
+}

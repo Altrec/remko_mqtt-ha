@@ -1,0 +1,511 @@
+{
+  "title": "Remko MQTT",
+  "config": {
+    "flow_title": "Název toku",
+    "abort": {
+      "already_configured": "Zadané ID se již používá."
+    },
+    "error": {
+      "invalid_nodename": "Zadaný název uzlu MQTT je neplatný",
+      "creation_id": "ID není jedinečné nebo platné",
+      "creation_error": "Při vytváření konfigurace došlo k chybě"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "id_name": "Jedinečné ID",
+          "model": "Model tepelného čerpadla",
+          "mqtt_node": "Název uzlu MQTT",
+          "freq": "Maximální interval aktualizace (v sekundách)"
+        },
+        "title": "Konfigurace tepelného čerpadla",
+        "description": "Vytvořit novou instanci Remko_MQTT"
+      }
+    },
+    "progress": {
+      "slow_task": "Tato zpráva se zobrazí, pokud je `slow_task` vráceno jako `progress_action` pro `async_show_progress`."
+    }
+  },
+  "options": {
+    "abort": {
+      "already_configured": "Zadané ID se již používá."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "model": "Model tepelného čerpadla",
+          "mqtt_node": "Název uzlu MQTT",
+          "freq": "Maximální interval aktualizace (v sekundách)"
+        },
+        "title": "Možnosti"
+      }
+    }
+  },
+  "selector": {
+    "select": {
+      "options": {
+        "wkf": "Řada WKF",
+        "wsp": "Řada WSP"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "circulation_pump": {
+        "name": "Cirkulační čerpadlo"
+      },
+      "compressor_cutoff": {
+        "name": "Blokování kompresoru"
+      },
+      "compressor_status": {
+        "name": "Stav kompresoru"
+      },
+      "error_status": {
+        "name": "Stav chyby"
+      },
+      "hc1_pump_demand": {
+        "name": "TO1 Požadavek čerpadla"
+      },
+      "heat_gen_status": {
+        "name": "Stav zdroje tepla"
+      },
+      "release_signal": {
+        "name": "Signál povolení"
+      },
+      "source_pump": {
+        "name": "Čerpadlo zdroje"
+      },
+      "switch_valve": {
+        "name": "Přepínací ventil"
+      }
+    },
+    "button": {
+      "dhw_heating": {
+        "name": "1x ohřev TV"
+      },
+      "timeprogram_circ": {
+        "name": "Časový program cirk."
+      },
+      "timeprogram_dhw_a": {
+        "name": "Časový program TV A"
+      },
+      "timeprogram_dhw_b": {
+        "name": "Časový program TV B"
+      },
+      "timeprogram_dhw_c": {
+        "name": "Časový program TV C"
+      },
+      "timeprogram_hc_a": {
+        "name": "Časový program TO A"
+      },
+      "timeprogram_hc_b": {
+        "name": "Časový program TO B"
+      },
+      "timeprogram_hc_c": {
+        "name": "Časový program TO C"
+      }
+    },
+    "number": {
+      "fixed_temp_req": {
+        "name": "Tepl. pevné hodnoty"
+      },
+      "heat_water_temp_req": {
+        "name": "Požadovaná tepl. topné vody"
+      },
+      "heating_power_limit_normal": {
+        "name": "Omezení výkonu topení"
+      },
+      "heating_power_limit_reduced": {
+        "name": "Omezení výkonu topení (snížený)"
+      },
+      "temp_adjust": {
+        "name": "Chladnější / teplejší"
+      },
+      "water_temp_req": {
+        "name": "Požadovaná tepl. vody"
+      }
+    },
+    "select": {
+      "dhw_opmode": {
+        "name": "Režim TV",
+        "state": {
+          "0": "Automatický komfort",
+          "1": "Automatický eko",
+          "2": "Pouze solár/FV",
+          "3": "Vypnuto"
+        }
+      },
+      "main_mode": {
+        "name": "Režim prostorové klima",
+        "state": {
+          "0": "Neznámý",
+          "1": "Auto",
+          "2": "Topení",
+          "3": "Pohotovostní režim",
+          "4": "Chlazení"
+        }
+      },
+      "timemode": {
+        "name": "Časový program funkce",
+        "state": {
+          "0": "Útlum",
+          "1": "Vypnutí"
+        }
+      },
+      "user_profile": {
+        "name": "Uživatelský profil",
+        "state": {
+          "0": "Profil A",
+          "1": "Profil B",
+          "2": "Profil C"
+        }
+      }
+    },
+    "sensor": {
+      "actual_temp": {
+        "name": "Skutečná teplota TO"
+      },
+      "air_temp_mod": {
+        "name": "Modul teploty vzduchu"
+      },
+      "block_time_remaining": {
+        "name": "Zbývající čas blokování"
+      },
+      "brine_inlet_temp": {
+        "name": "Vstupní tepl. zdroje"
+      },
+      "brine_outlet_temp": {
+        "name": "Výstupní tepl. zdroje"
+      },
+      "buff_temp": {
+        "name": "Teplota zásobníku Střed"
+      },
+      "buffer_target_temp": {
+        "name": "Požadovaná hodnota akumulátoru"
+      },
+      "circulation_demand": {
+        "name": "Požadavek na cirkulaci"
+      },
+      "circulation_enabled": {
+        "name": "Cirkulace teplé vody"
+      },
+      "circulation_target_temp": {
+        "name": "Požadovaná teplota cirkulace"
+      },
+      "circulation_temp": {
+        "name": "Tepl. cirkulace"
+      },
+      "circulation_type": {
+        "name": "Typ cirkulace"
+      },
+      "compressor_frequency": {
+        "name": "Frekvence pro kompresor"
+      },
+      "compressor_hours": {
+        "name": "Provozní hodiny kompresoru"
+      },
+      "compressor_starts": {
+        "name": "Start kompresoru"
+      },
+      "condensing_pressure": {
+        "name": "Tlak zkapalnění"
+      },
+      "damped_out_temp": {
+        "name": "Zatlumená vnější teplota"
+      },
+      "dhw_demand": {
+        "name": "Požadavek na teplou vodu",
+        "state": {
+          "0": "Pohotovostní režim",
+          "1": "Aktivní"
+        }
+      },
+      "dhw_enabled": {
+        "name": "Ohřev teplé užitkové vody"
+      },
+      "dhw_tank_target_temp": {
+        "name": "Požadovaná teplota zás. TV"
+      },
+      "dhw_tank_temp": {
+        "name": "Skutečná teplota zás. TV"
+      },
+      "discharge_temp": {
+        "name": "Teplota expanze"
+      },
+      "el_consumption": {
+        "name": "Elektr. výkon"
+      },
+      "energy_dhw_heating": {
+        "name": "Energie teplé vody"
+      },
+      "energy_electric": {
+        "name": "Elektr. energie tepelného čerpadla"
+      },
+      "energy_environmental": {
+        "name": "Ekologická energie"
+      },
+      "energy_heating": {
+        "name": "Energie topení"
+      },
+      "energy_provider_signal": {
+        "name": "Blokovací signál",
+        "state": {
+          "0": "Blokováno",
+          "1": "Uvolněno"
+        }
+      },
+      "energy_thermal": {
+        "name": "Tepelná energie tep. čerpadla"
+      },
+      "errorcode": {
+        "name": "Kód závady",
+        "state": {
+          "0": "Bez závady"
+        }
+      },
+      "errorcode_indoor": {
+        "name": "Kód závady (vnitřní)",
+        "state": {
+          "0": "Bez závady"
+        }
+      },
+      "errorcode_outdoor": {
+        "name": "Kód závady (vnější)",
+        "state": {
+          "0": "Bez závady"
+        }
+      },
+      "evaporating_pressure": {
+        "name": "Tlak odpařování"
+      },
+      "expansion_valve": {
+        "name": "Stupeň otevření expanzního ventilu"
+      },
+      "hc1_absence": {
+        "name": "TO1 Stav nepřítomnosti"
+      },
+      "hc1_actual_temp": {
+        "name": "TO1 Skutečná teplota"
+      },
+      "hc1_dewpoint": {
+        "name": "TO1 Rosný bod"
+      },
+      "hc1_dewpoint_control": {
+        "name": "TO1 Sledování rosného bodu"
+      },
+      "hc1_enabled": {
+        "name": "TO1 1. směšovaný okruh"
+      },
+      "hc1_energy_cooling": {
+        "name": "TO1 Energie chlazení"
+      },
+      "hc1_energy_heating": {
+        "name": "TO1 Energie topení"
+      },
+      "hc1_flow_rate": {
+        "name": "TO1 Průtok"
+      },
+      "hc1_flow_temp": {
+        "name": "TO1 Tepl. přívodu"
+      },
+      "hc1_hvac_mode": {
+        "name": "TO1 Režim HVAC"
+      },
+      "hc1_mixer_position": {
+        "name": "TO1 Poloha směšovače"
+      },
+      "hc1_mixer_status": {
+        "name": "TO1 Stav směšovače"
+      },
+      "hc1_op_mode": {
+        "name": "TO1 Provozní režim",
+        "state": {
+          "0": "Neznámý",
+          "1": "Auto",
+          "2": "Topení",
+          "3": "Pohotovostní režim",
+          "4": "Chlazení"
+        }
+      },
+      "hc1_power": {
+        "name": "TO1 Aktuální výkon"
+      },
+      "hc1_pump_speed_abs": {
+        "name": "TO1 Otáčky čerpadla abs."
+      },
+      "hc1_pump_speed_rel": {
+        "name": "TO1 Otáčky čerpadla rel."
+      },
+      "hc1_return_temp": {
+        "name": "TO1 Tepl. zpátečky"
+      },
+      "hc1_room_climate": {
+        "name": "TO1 Prostorové klima"
+      },
+      "hc1_room_device": {
+        "name": "TO1 Prostorová jednotka"
+      },
+      "hc1_room_humidity": {
+        "name": "TO1 Skutečná vlhkost"
+      },
+      "hc1_room_target_temp": {
+        "name": "TO1 Požadovaná prostorová tepl."
+      },
+      "hc1_room_temp": {
+        "name": "TO1 Skutečná prostorová tepl."
+      },
+      "hc1_setpoint_adjust": {
+        "name": "TO1 Úprava požadované hodnoty"
+      },
+      "hc1_setpoint_offset": {
+        "name": "TO1 Posun požadované hodnoty"
+      },
+      "hc1_target_temp": {
+        "name": "TO1 Cílová teplota"
+      },
+      "hc1_timeprog_mode": {
+        "name": "TO1 Režim"
+      },
+      "heating_actual_temp": {
+        "name": "Tepl. topné vody (skut. hodn.)"
+      },
+      "heating_flow_rate": {
+        "name": "Skutečný objemový průtok"
+      },
+      "heatpump": {
+        "name": "Tepelné čerpadlo"
+      },
+      "hp_flow_temp": {
+        "name": "Teplota v náběhu"
+      },
+      "hp_mode": {
+        "name": "Režim tepelného čerpadla",
+        "state": {
+          "0": "Chlazení",
+          "1": "Topení"
+        }
+      },
+      "hp_return_temp": {
+        "name": "Teplota zpětného vedení"
+      },
+      "hp_state": {
+        "name": "Stav tepelného čerpadla",
+        "state": {
+          "0": "Připraveno",
+          "1": "Povoleno + Zpoždění",
+          "2": "Blokováno",
+          "3": "Blokováno + Zpoždění",
+          "4": "Uzamčeno",
+          "5": "Deaktivováno",
+          "6": "Uvolnění",
+          "7": "Aktivní"
+        }
+      },
+      "hp_target_temp": {
+        "name": "Cílová teplota"
+      },
+      "hygiene_mode": {
+        "name": "Hygienická funkce"
+      },
+      "hygiene_status": {
+        "name": "Hygienická funkce"
+      },
+      "indoor_units_mode": {
+        "name": "Všechny vnitřní jednotky"
+      },
+      "liquid_temp": {
+        "name": "Teplota kapaliny"
+      },
+      "mixed_temp": {
+        "name": "Smíšená tepl."
+      },
+      "opmode": {
+        "name": "Provozní režim",
+        "state": {
+          "0": "Neznámý / Vypnuto",
+          "1": "Nucené vypnutí",
+          "2": "Odmrazování",
+          "3": "Nabíjení odmrazovacího zásobníku",
+          "4": "Nabíjení TV",
+          "5": "Uložená energie",
+          "6": "Topení",
+          "7": "Chlazení",
+          "8": "Ohřev bazénu",
+          "9": "Nečinnost",
+          "10": "Pohotovostní režim",
+          "11": "Vysoušení potěru",
+          "12": "Protimrazová ochrana",
+          "13": "Testovací režim",
+          "14": "Blokovací signál",
+          "15": "Hygienická funkce",
+          "16": "Tichý režim"
+        }
+      },
+      "out_temp": {
+        "name": "Venkovní tepl."
+      },
+      "pid_status": {
+        "name": "Stav PID"
+      },
+      "power_own_use": {
+        "name": "Výkon pro vlastní spotřebu"
+      },
+      "pump_speed_rel": {
+        "name": "Relativní otáčky čerpadla"
+      },
+      "pump_speed_sec_rel": {
+        "name": "Otáčky čerpadla - sekundár relativní"
+      },
+      "refrigerant": {
+        "name": "Chladivo"
+      },
+      "source_flow_rate": {
+        "name": "Skutečný objemový průtok"
+      },
+      "source_inlet_temp": {
+        "name": "Vstupní teplota zdroje"
+      },
+      "source_outlet_temp": {
+        "name": "Výstupní teplota zdroje"
+      },
+      "source_pump_speed": {
+        "name": "Otáčky čerpadla zdroje"
+      },
+      "storage_tank_status": {
+        "name": "Uložená energie"
+      },
+      "storage_tank_type": {
+        "name": "Uložená energie"
+      },
+      "suction_temp": {
+        "name": "Teplota nasávaného plynu"
+      },
+      "th_consumption": {
+        "name": "Tepelný výkon"
+      },
+      "utility_block_signal": {
+        "name": "Blokovací signál"
+      },
+      "water_inlet_temp": {
+        "name": "Vstupní teplota vody"
+      },
+      "water_outlet_temp": {
+        "name": "Výstupní teplota vody"
+      },
+      "water_temp": {
+        "name": "Tepl. vody"
+      }
+    },
+    "switch": {
+      "absence_mode": {
+        "name": "Režim nepřítomnosti"
+      },
+      "heating_circ_mode": {
+        "name": "Režim topného okruhu"
+      },
+      "party_mode": {
+        "name": "Režim pro party"
+      }
+    }
+  }
+}
