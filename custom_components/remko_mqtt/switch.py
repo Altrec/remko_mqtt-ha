@@ -11,13 +11,7 @@ from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import CONF_ID, CONF_NAME, CONF_VER, DOMAIN
-from .remko_regs import (
-    FIELD_ACTIVE,
-    FIELD_REGID,
-    FIELD_REGTYPE,
-    get_remko_regs,
-    remko_reg_translation,
-)
+from .remko_regs import FIELD_ACTIVE, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -49,25 +43,14 @@ async def async_setup_entry(
         if reg_type not in _SWITCH_TYPES:
             continue
 
-        friendly_name = None
-        if reg_name in remko_reg_translation:
-            try:
-                friendly_name = remko_reg_translation[reg_name][heatpump.langid]
-            except (IndexError, KeyError):
-                _LOGGER.warning(
-                    "Could not get translation for %s at language index %s",
-                    reg_name,
-                    heatpump.lang_id,
-                )
-
         entities.append(
             HeatPumpSwitch(
                 hass=hass,
                 heatpump=heatpump,
+                config_entry=config_entry,
                 reg_name=reg_name,
                 reg_id=reg_id,
                 active=active,
-                friendly_name=friendly_name,
             )
         )
 
@@ -77,30 +60,30 @@ async def async_setup_entry(
 class HeatPumpSwitch(SwitchEntity):
     """Switch entity for Remko heat pump on/off registers."""
 
-    _attr_has_entity_name = False
+    _attr_has_entity_name = True
     _attr_available = True
 
     def __init__(
         self,
         hass: HomeAssistant,
         heatpump: Any,
+        config_entry: ConfigEntry,
         reg_name: str,
         reg_id: str,
         active: bool,
-        friendly_name: str | None,
     ) -> None:
         """Initialize switch entity."""
         self.hass = hass
         self._heatpump = heatpump
 
         self._attr_unique_id = f"{heatpump.id}_{reg_name}"
-        self._attr_name = friendly_name
+        self._attr_translation_key = reg_name
         self._attr_icon = _ICON_MAPPING.get(reg_name, _DEFAULT_ICON)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, heatpump.id)},
-            name=CONF_NAME,
+            name=config_entry.data.get(CONF_NAME, "Remko MQTT"),
             manufacturer="Remko",
-            model=CONF_VER,
+            model=config_entry.data.get(CONF_VER, "WKF"),
             entry_type=DeviceEntryType.SERVICE,
         )
 

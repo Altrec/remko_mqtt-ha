@@ -1,6 +1,5 @@
 """Remko MQTT heat pump main code."""
 
-import asyncio
 from collections.abc import Callable
 from datetime import timedelta
 import json
@@ -10,26 +9,12 @@ from typing import Any
 
 from homeassistant.components import mqtt
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
 
-from .const import (
-    AVAILABLE_LANGUAGES,
-    CONF_FREQ,
-    CONF_ID,
-    CONF_LANGUAGE,
-    CONF_MODEL,
-    CONF_MQTT_NODE,
-    DOMAIN,
-)
-from .remko_regs import (
-    FIELD_FACTOR,
-    FIELD_REGID,
-    FIELD_REGTYPE,
-    get_mode_display,
-    get_remko_regs,
-)
+from .const import CONF_FREQ, CONF_ID, CONF_MODEL, CONF_MQTT_NODE, DOMAIN
+from .remko_regs import FIELD_FACTOR, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
 from .timeprogram_converter import RemkoTimeProgramConverter
 
 _LOGGER = logging.getLogger(__name__)
@@ -59,10 +44,6 @@ class HeatPump:
 
         # Configuration
         self._freq = entry.options.get(CONF_FREQ, entry.data[CONF_FREQ])
-
-        # Language setup
-        lang = entry.options.get(CONF_LANGUAGE, entry.data[CONF_LANGUAGE])
-        self._langid = AVAILABLE_LANGUAGES.index(lang)
 
         # MQTT configuration
         mqtt_node = entry.options.get(CONF_MQTT_NODE, entry.data[CONF_MQTT_NODE])
@@ -104,11 +85,6 @@ class HeatPump:
     def model(self) -> str:
         """Return the heat pump model."""
         return self._model
-
-    @property
-    def langid(self) -> int:
-        """Return the active language index."""
-        return self._langid
 
     @property
     def hpstate(self) -> dict[str, Any]:
@@ -227,11 +203,15 @@ class HeatPump:
                 raw = int(value, 16)
                 self._hpstate[reg_id] = (raw - 0x10000 if raw >= 0x8000 else raw) / 10.0
         elif reg_type in ("sensor_mode", "select_input"):
-            self._hpstate[reg_id] = get_mode_display(
-                self._reg_name[reg_id], value, self._langid
-            )
+            self._hpstate[reg_id] = int(value, 16)
         elif reg_type == "binary_sensor":
             self._hpstate[reg_id] = f"{int(value, 16):02X}"
+        elif reg_type == "sensor_err":
+            raw = int(value, 16)
+            if raw == 0:
+                self._hpstate[reg_id] = "0"
+            else:
+                self._hpstate[reg_id] = f"E{raw:02d}"
 
     async def setup_mqtt(self) -> None:
         """Initialize MQTT subscriptions and watchdog."""
@@ -268,9 +248,6 @@ class HeatPump:
         """Update configuration from config entry."""
         await self.remove_mqtt()
 
-        lang = entry.options.get(CONF_LANGUAGE, entry.data[CONF_LANGUAGE])
-        self._langid = AVAILABLE_LANGUAGES.index(lang)
-
         mqtt_node = entry.options.get(CONF_MQTT_NODE, entry.data[CONF_MQTT_NODE])
         self._mqtt_base = mqtt_node + "/SMTID/"
         self._data_topic = self._mqtt_base + "HOST2CLIENT"
@@ -282,10 +259,10 @@ class HeatPump:
         self._remko_reg = get_remko_regs(self._model)
 
         _LOGGER.debug(
-            "Heat pump %s configured with MQTT node: %s, language: %s",
+            "Heat pump %s configured with MQTT node: %s, model: %s",
             self._id,
             mqtt_node,
-            self._langid,
+            self._model,
         )
 
         await self.setup_mqtt()

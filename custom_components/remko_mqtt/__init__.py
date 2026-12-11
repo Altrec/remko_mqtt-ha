@@ -6,8 +6,9 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import Event, HomeAssistant
+from homeassistant.helpers import entity_registry as er
 
-from .const import CONF_ID, DOMAIN
+from .const import CONF_ID, DOMAIN, ENTITY_VER
 from .heatpump import HeatPump
 
 _LOGGER = logging.getLogger(__name__)
@@ -32,6 +33,30 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
 async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
     """Migrate configuration entry if needed."""
+    if config_entry.version != ENTITY_VER:
+        _LOGGER.debug(
+            "Migrating config entry %s from version %s to version %s",
+            config_entry.entry_id,
+            config_entry.version,
+            ENTITY_VER,
+        )
+        ent_reg = er.async_get(hass)
+        entry_entities = er.async_entries_for_config_entry(
+            ent_reg, config_entry.entry_id
+        )
+
+        removed_count = 0
+        for entity_entry in list(entry_entities):
+            ent_reg.async_remove(entity_entry.entity_id)
+            removed_count += 1
+
+        _LOGGER.info(
+            "Removed %s entity registry entries during migration to entity_ver=%s",
+            removed_count,
+            ENTITY_VER,
+        )
+
+        hass.config_entries.async_update_entry(config_entry, version=ENTITY_VER)
     return True
 
 

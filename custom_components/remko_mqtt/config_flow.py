@@ -3,22 +3,14 @@
 import logging
 from typing import Any
 
-import voluptuous as vol
+import probatio as vol
 
 from homeassistant import config_entries, exceptions
 from homeassistant.components.mqtt import valid_subscribe_topic
 from homeassistant.core import callback
 from homeassistant.helpers import config_validation as cv, selector
 
-from .const import (
-    AVAILABLE_LANGUAGES,
-    CONF_FREQ,
-    CONF_ID,
-    CONF_LANGUAGE,
-    CONF_MODEL,
-    CONF_MQTT_NODE,
-    DOMAIN,
-)
+from .const import CONF_FREQ, CONF_ID, CONF_MODEL, CONF_MQTT_NODE, DOMAIN, ENTITY_VER
 from .remko_regs import WKF, WSP
 
 _LOGGER = logging.getLogger(__name__)
@@ -41,7 +33,7 @@ class InvalidDomainName(exceptions.HomeAssistantError):
 class DomainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Component config flow."""
 
-    VERSION = 1
+    VERSION = ENTITY_VER
 
     async def validate_input(self, data: dict[str, Any]) -> dict[str, Any]:
         """Validate input in step user."""
@@ -59,12 +51,6 @@ class DomainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     ),
                 ),
                 vol.Required(CONF_MQTT_NODE, default="V04P28"): cv.string,
-                vol.Required(CONF_LANGUAGE, default="en"): selector.SelectSelector(
-                    selector.SelectSelectorConfig(
-                        options=["en", "de"],
-                        mode=selector.SelectSelectorMode.DROPDOWN,
-                    ),
-                ),
                 vol.Required(CONF_FREQ, default=60): cv.positive_int,
             }
         )
@@ -96,14 +82,6 @@ class DomainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     CONF_MQTT_NODE, default=user_input.get(CONF_MQTT_NODE, "")
                 ): cv.string,
                 vol.Required(
-                    CONF_LANGUAGE, default=user_input.get(CONF_LANGUAGE, "en")
-                ): selector.SelectSelector(
-                    selector.SelectSelectorConfig(
-                        options=["en", "de"],
-                        mode=selector.SelectSelectorMode.DROPDOWN,
-                    ),
-                ),
-                vol.Required(
                     CONF_FREQ, default=user_input.get(CONF_FREQ, 60)
                 ): cv.positive_int,
             }
@@ -134,19 +112,6 @@ class DomainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors={"base": "invalid_nodename"},
             )
 
-        # Validate language
-        try:
-            AVAILABLE_LANGUAGES.index(user_input.get(CONF_LANGUAGE, "en"))
-        except ValueError:
-            _LOGGER.debug(
-                "Invalid language provided: %s", user_input.get(CONF_LANGUAGE)
-            )
-            return self.async_show_form(
-                step_id="user",
-                data_schema=error_schema,
-                errors={"base": "invalid_language"},
-            )
-
         # All validations passed; create the entry
         try:
             return self.async_create_entry(
@@ -155,7 +120,6 @@ class DomainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     CONF_ID: id_name,
                     CONF_MODEL: user_input.get(CONF_MODEL, WKF),
                     CONF_MQTT_NODE: prefix,
-                    CONF_LANGUAGE: user_input.get(CONF_LANGUAGE),
                     CONF_FREQ: user_input.get(CONF_FREQ, 60),
                 },
                 options={},
@@ -206,15 +170,6 @@ class OptionsFlow(config_entries.OptionsFlow):
                     default=self.config_entry.data.get(CONF_MQTT_NODE),
                 ): cv.string,
                 vol.Required(
-                    CONF_LANGUAGE,
-                    default=self.config_entry.data.get(CONF_LANGUAGE),
-                ): selector.SelectSelector(
-                    selector.SelectSelectorConfig(
-                        options=["en", "de"],
-                        mode=selector.SelectSelectorMode.DROPDOWN,
-                    ),
-                ),
-                vol.Required(
                     CONF_FREQ, default=self.config_entry.data.get(CONF_FREQ)
                 ): cv.positive_int,
             }
@@ -236,14 +191,6 @@ class OptionsFlow(config_entries.OptionsFlow):
                 vol.Required(
                     CONF_MQTT_NODE, default=user_input[CONF_MQTT_NODE]
                 ): cv.string,
-                vol.Required(
-                    CONF_LANGUAGE, default=user_input[CONF_LANGUAGE]
-                ): selector.SelectSelector(
-                    selector.SelectSelectorConfig(
-                        options=["en", "de"],
-                        mode=selector.SelectSelectorMode.DROPDOWN,
-                    ),
-                ),
                 vol.Required(CONF_FREQ, default=user_input[CONF_FREQ]): cv.positive_int,
             }
         )
@@ -274,25 +221,10 @@ class OptionsFlow(config_entries.OptionsFlow):
             )
 
         try:
-            AVAILABLE_LANGUAGES.index(user_input[CONF_LANGUAGE])
-        except (ValueError, IndexError) as ex:
-            _LOGGER.debug(
-                "Invalid language provided: %s, error: %s",
-                user_input[CONF_LANGUAGE],
-                ex,
-            )
-            return self.async_show_form(
-                step_id="user",
-                data_schema=error_schema,
-                errors={"base": "invalid_language"},
-            )
-
-        try:
             data = {
                 CONF_ID: id_name,
                 CONF_MODEL: user_input[CONF_MODEL],
                 CONF_MQTT_NODE: prefix,
-                CONF_LANGUAGE: user_input[CONF_LANGUAGE],
                 CONF_FREQ: user_input[CONF_FREQ],
             }
 

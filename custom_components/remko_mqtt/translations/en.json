@@ -8,8 +8,7 @@
     "error": {
       "invalid_nodename": "The provided MQTT node name is invalid",
       "creation_id": "The ID is not unique or valid",
-      "creation_error": "An error occurred while creating the configuration",
-      "invalid_language": "Invalid language selected"
+      "creation_error": "An error occurred while creating the configuration"
     },
     "step": {
       "user": {
@@ -17,7 +16,6 @@
           "id_name": "Unique ID",
           "model": "Heat Pump Model",
           "mqtt_node": "MQTT Node Name",
-          "language": "Language",
           "freq": "Maximum Update Interval (in seconds)"
         },
         "title": "Heat Pump Configuration",
@@ -37,10 +35,476 @@
         "data": {
           "model": "Heat Pump Model",
           "mqtt_node": "MQTT Node Name",
-          "language": "Language",
           "freq": "Maximum Update Interval (in seconds)"
         },
         "title": "Options"
+      }
+    }
+  },
+  "selector": {
+    "select": {
+      "options": {
+        "wkf": "WKF Series",
+        "wsp": "WSP Series"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "circulation_pump": {
+        "name": "Circulation pump status"
+      },
+      "compressor_cutoff": {
+        "name": "Compressor cut-off"
+      },
+      "compressor_status": {
+        "name": "Compressor status"
+      },
+      "error_status": {
+        "name": "Error status"
+      },
+      "hc1_pump_demand": {
+        "name": "HC1 Pump demand"
+      },
+      "heat_gen_status": {
+        "name": "Heat generator status"
+      },
+      "release_signal": {
+        "name": "Release signal"
+      },
+      "source_pump": {
+        "name": "Source pump"
+      },
+      "switch_valve": {
+        "name": "Switch valve"
+      }
+    },
+    "button": {
+      "dhw_heating": {
+        "name": "1x DHW heating"
+      },
+      "timeprogram_circ": {
+        "name": "Time program circ."
+      },
+      "timeprogram_dhw_a": {
+        "name": "Time program DHW A"
+      },
+      "timeprogram_dhw_b": {
+        "name": "Time program DHW B"
+      },
+      "timeprogram_dhw_c": {
+        "name": "Time program DHW C"
+      },
+      "timeprogram_hc_a": {
+        "name": "Time program HC A"
+      },
+      "timeprogram_hc_b": {
+        "name": "Time program HC B"
+      },
+      "timeprogram_hc_c": {
+        "name": "Time program HC C"
+      }
+    },
+    "number": {
+      "fixed_temp_req": {
+        "name": "Fixed value temp."
+      },
+      "heat_water_temp_req": {
+        "name": "Heating water temp. req."
+      },
+      "heating_power_limit_normal": {
+        "name": "Capacity limit HTG"
+      },
+      "heating_power_limit_reduced": {
+        "name": "Capacity limit HTG (reduced)"
+      },
+      "temp_adjust": {
+        "name": "Colder / hotter"
+      },
+      "water_temp_req": {
+        "name": "Water temp. req."
+      }
+    },
+    "select": {
+      "dhw_opmode": {
+        "name": "DHW mode",
+        "state": {
+          "0": "Automatic comfort",
+          "1": "Automatic eco",
+          "2": "Solar/PV only",
+          "3": "Off"
+        }
+      },
+      "main_mode": {
+        "name": "Room climate mode",
+        "state": {
+          "0": "Unknown",
+          "1": "Auto",
+          "2": "Heating",
+          "3": "Standby",
+          "4": "Cooling"
+        }
+      },
+      "timemode": {
+        "name": "Timeprogram function",
+        "state": {
+          "0": "Reduction",
+          "1": "Deactivation"
+        }
+      },
+      "user_profile": {
+        "name": "User profile",
+        "state": {
+          "0": "Profile A",
+          "1": "Profile B",
+          "2": "Profile C"
+        }
+      }
+    },
+    "sensor": {
+      "actual_temp": {
+        "name": "Actual temperature"
+      },
+      "air_temp_mod": {
+        "name": "Air temperature module"
+      },
+      "block_time_remaining": {
+        "name": "Remaining blocking time"
+      },
+      "brine_inlet_temp": {
+        "name": "Inlet temp. source"
+      },
+      "brine_outlet_temp": {
+        "name": "Outlet temp. source"
+      },
+      "buff_temp": {
+        "name": "Buffer tank temp."
+      },
+      "buffer_target_temp": {
+        "name": "Storage tank setpoint"
+      },
+      "circulation_demand": {
+        "name": "Circulation demand"
+      },
+      "circulation_enabled": {
+        "name": "Domestic hot water circulation"
+      },
+      "circulation_target_temp": {
+        "name": "Circulation target temp."
+      },
+      "circulation_temp": {
+        "name": "Circulation temp."
+      },
+      "circulation_type": {
+        "name": "Type of circulation"
+      },
+      "compressor_frequency": {
+        "name": "Compressor frequency"
+      },
+      "compressor_hours": {
+        "name": "Compressor hours"
+      },
+      "compressor_starts": {
+        "name": "compressor starts"
+      },
+      "condensing_pressure": {
+        "name": "Condensing pressure"
+      },
+      "damped_out_temp": {
+        "name": "Damped outside temp."
+      },
+      "dhw_demand": {
+        "name": "Demand for domestic hot water",
+        "state": {
+          "0": "Standby",
+          "1": "Active"
+        }
+      },
+      "dhw_enabled": {
+        "name": "Domestic hot water heating"
+      },
+      "dhw_tank_target_temp": {
+        "name": "DHW tank target temp."
+      },
+      "dhw_tank_temp": {
+        "name": "DHW tank actual temp."
+      },
+      "discharge_temp": {
+        "name": "Discharge pipe temp."
+      },
+      "el_consumption": {
+        "name": "Electr. power"
+      },
+      "energy_DHW_heating": {
+        "name": "Energy DHW heating"
+      },
+      "energy_electric": {
+        "name": "Electr. energy heatpump "
+      },
+      "energy_environmental": {
+        "name": "Environmental energy"
+      },
+      "energy_heating": {
+        "name": "Energy heating"
+      },
+      "energy_provider_signal": {
+        "name": "Blocking signal",
+        "state": {
+          "0": "Blocked",
+          "1": "Released"
+        }
+      },
+      "energy_thermal": {
+        "name": "Therm. energy heatpump "
+      },
+      "errorcode": {
+        "name": "Error code",
+        "state": {
+          "0": "No fault"
+        }
+      },
+      "errorcode_indoor": {
+        "name": "Error code (indoor)",
+        "state": {
+          "0": "No fault"
+        }
+      },
+      "errorcode_outdoor": {
+        "name": "Error code (outdoor)",
+        "state": {
+          "0": "No fault"
+        }
+      },
+      "evaporating_pressure": {
+        "name": "Evaporating pressure"
+      },
+      "expansion_valve": {
+        "name": "Opening perc. expansion valve"
+      },
+      "hc1_absence": {
+        "name": "HC1 Absence status"
+      },
+      "hc1_actual_temp": {
+        "name": "HC1 Actual temperature"
+      },
+      "hc1_dewpoint": {
+        "name": "HC1 Dewpoint"
+      },
+      "hc1_dewpoint_control": {
+        "name": "HC1 Dewpoint control"
+      },
+      "hc1_enabled": {
+        "name": "HC1 1st mixed circuit"
+      },
+      "hc1_energy_cooling": {
+        "name": "HC1 Energy cooling"
+      },
+      "hc1_energy_heating": {
+        "name": "HC1 Energy heating"
+      },
+      "hc1_flow_rate": {
+        "name": "HC1 Flow rate"
+      },
+      "hc1_flow_temp": {
+        "name": "HC1 Flow temp."
+      },
+      "hc1_hvac_mode": {
+        "name": "HC1 HVAC mode"
+      },
+      "hc1_mixer_position": {
+        "name": "HC1 Mixer position"
+      },
+      "hc1_mixer_status": {
+        "name": "HC1 Mixer status"
+      },
+      "hc1_op_mode": {
+        "name": "HC1 Operation Mode",
+        "state": {
+          "0": "Unknown",
+          "1": "Auto",
+          "2": "Heating",
+          "3": "Standby",
+          "4": "Cooling"
+        }
+      },
+      "hc1_power": {
+        "name": "HC1 Current power"
+      },
+      "hc1_pump_speed_abs": {
+        "name": "HC1 Pump speed abs."
+      },
+      "hc1_pump_speed_rel": {
+        "name": "HC1 Pump speed rel."
+      },
+      "hc1_return_temp": {
+        "name": "HC1 Return temp."
+      },
+      "hc1_room_climate": {
+        "name": "HC1 Room climate"
+      },
+      "hc1_room_device": {
+        "name": "HC1 Room control"
+      },
+      "hc1_room_humidity": {
+        "name": "HC1 Actual humidity"
+      },
+      "hc1_room_target_temp": {
+        "name": "HC1 Target room temp."
+      },
+      "hc1_room_temp": {
+        "name": "HC1 Actual room temp."
+      },
+      "hc1_setpoint_adjust": {
+        "name": "HC1 Setpoint Adjustment"
+      },
+      "hc1_setpoint_offset": {
+        "name": "HC1 Setpoint Offset"
+      },
+      "hc1_target_temp": {
+        "name": "HC1 Target temperature"
+      },
+      "hc1_timeprog_mode": {
+        "name": "HC1 Mode"
+      },
+      "heating_actual_temp": {
+        "name": "Heating water temp. (actual)"
+      },
+      "heating_flow_rate": {
+        "name": "Actual flow rate"
+      },
+      "heatpump": {
+        "name": "Heat pump"
+      },
+      "hp_flow_temp": {
+        "name": "Flow temp."
+      },
+      "hp_mode": {
+        "name": "Heat pump mode",
+        "state": {
+          "0": "Cooling",
+          "1": "Heating"
+        }
+      },
+      "hp_return_temp": {
+        "name": "Return temp."
+      },
+      "hp_state": {
+        "name": "Heat pump status",
+        "state": {
+          "0": "Ready",
+          "1": "Enabled + Delay",
+          "2": "Blocked",
+          "3": "Blocked + Delay",
+          "4": "Locked",
+          "5": "Disabled",
+          "6": "Release",
+          "7": "Active"
+        }
+      },
+      "hp_target_temp": {
+        "name": "Target temperature"
+      },
+      "hygiene_mode": {
+        "name": "Hygiene function"
+      },
+      "hygiene_status": {
+        "name": "hygiene function"
+      },
+      "indoor_units_mode": {
+        "name": "All indoor units"
+      },
+      "liquid_temp": {
+        "name": "Liquid temp."
+      },
+      "mixed_temp": {
+        "name": "Mixed temp."
+      },
+      "opmode": {
+        "name": "Operating mode",
+        "state": {
+          "0": "Unknown / Off",
+          "1": "Forced off",
+          "2": "Defrosting",
+          "3": "Load defr. puffer",
+          "4": "DHW loading",
+          "5": "Storage energy",
+          "6": "Heating",
+          "7": "Cooling",
+          "8": "Pool heating",
+          "9": "Idle",
+          "10": "Standby",
+          "11": "Screed drying",
+          "12": "Frost protection",
+          "13": "Test mode",
+          "14": "Blocking signal",
+          "15": "Hygiene function",
+          "16": "Silent mode"
+        }
+      },
+      "out_temp": {
+        "name": "Outside temp."
+      },
+      "pid_status": {
+        "name": "PID status"
+      },
+      "power_own_use": {
+        "name": "Power own use"
+      },
+      "pump_speed_rel": {
+        "name": "Pump speed rel."
+      },
+      "pump_speed_sec_rel": {
+        "name": "Pump speed sec. rel."
+      },
+      "refrigerant": {
+        "name": "Refrigerant"
+      },
+      "source_flow_rate": {
+        "name": "Actual flow rate"
+      },
+      "source_inlet_temp": {
+        "name": "Inlet temperature source"
+      },
+      "source_outlet_temp": {
+        "name": "Outlet temperature source"
+      },
+      "source_pump_speed": {
+        "name": "Source pump speed"
+      },
+      "storage_tank_status": {
+        "name": "Storage energy"
+      },
+      "storage_tank_type": {
+        "name": "Storage energy"
+      },
+      "suction_temp": {
+        "name": "Suction line temperature"
+      },
+      "th_consumption": {
+        "name": "Therm. power"
+      },
+      "utility_block_signal": {
+        "name": "Blocking signal"
+      },
+      "water_inlet_temp": {
+        "name": "Water inlet temperature"
+      },
+      "water_outlet_temp": {
+        "name": "Water outlet temperature"
+      },
+      "water_temp": {
+        "name": "Water temp."
+      }
+    },
+    "switch": {
+      "absence_mode": {
+        "name": "Absence mode"
+      },
+      "heating_circ_mode": {
+        "name": "Heating circuit mode"
+      },
+      "party_mode": {
+        "name": "Party mode"
       }
     }
   }

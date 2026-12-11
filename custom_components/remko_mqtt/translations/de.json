@@ -8,8 +8,7 @@
     "error": {
       "invalid_nodename": "Der eingegebene MQTT Nodename ist nicht gültig",
       "creation_id": "Die ID ist nicht einzigartig oder gültig",
-      "creation_error": "Während der Erstellung der Konfiguration ist ein Fehler aufgetreten",
-      "invalid_language": "Ungültige Sprache"
+      "creation_error": "Während der Erstellung der Konfiguration ist ein Fehler aufgetreten"
     },
     "step": {
       "user": {
@@ -17,7 +16,6 @@
           "id_name": "Unique ID",
           "model": "Wärmepumpen Modell",
           "mqtt_node": "MQTT Nodename",
-          "language": "Sprache",
           "freq": "Maximaler Aktualisierungsintervall (in Sek.)"
         },
         "title": "Wärmepumpenkonfiguration",
@@ -37,7 +35,6 @@
         "data": {
           "model": "Wärmepumpen Modell",
           "mqtt_node": "MQTT Nodename",
-          "language": "Sprache",
           "freq": "Maximaler Aktualisierungsintervall (in Sek.)"
         },
         "title": "Optionen"
@@ -49,6 +46,465 @@
       "options": {
         "wkf": "WKF Serie",
         "wsp": "WSP Serie"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "circulation_pump": {
+        "name": "Zirkulationspumpe"
+      },
+      "compressor_cutoff": {
+        "name": "Verdichtersperre"
+      },
+      "compressor_status": {
+        "name": "Kompressorstatus"
+      },
+      "error_status": {
+        "name": "Fehlerstatus"
+      },
+      "hc1_pump_demand": {
+        "name": "HK1 Pumpenanforderung"
+      },
+      "heat_gen_status": {
+        "name": "Wärmeerzeuger Status"
+      },
+      "release_signal": {
+        "name": "Freigabesignal"
+      },
+      "source_pump": {
+        "name": "Quellenpumpe"
+      },
+      "switch_valve": {
+        "name": "Umschaltventil"
+      }
+    },
+    "button": {
+      "dhw_heating": {
+        "name": "1x WW aufheizen"
+      },
+      "timeprogram_circ": {
+        "name": "Zeitprogramm Zirk."
+      },
+      "timeprogram_dhw_a": {
+        "name": "Zeitprogramm WW A"
+      },
+      "timeprogram_dhw_b": {
+        "name": "Zeitprogramm WW B"
+      },
+      "timeprogram_dhw_c": {
+        "name": "Zeitprogramm WW C"
+      },
+      "timeprogram_hc_a": {
+        "name": "Zeitprogramm HK A"
+      },
+      "timeprogram_hc_b": {
+        "name": "Zeitprogramm HK B"
+      },
+      "timeprogram_hc_c": {
+        "name": "Zeitprogramm HK C"
+      }
+    },
+    "number": {
+      "fixed_temp_req": {
+        "name": "Festwert Temp."
+      },
+      "heat_water_temp_req": {
+        "name": "Heizwasser soll"
+      },
+      "heating_power_limit_normal": {
+        "name": "Leistungsbegr. HZG"
+      },
+      "heating_power_limit_reduced": {
+        "name": "Leistungsbegr. HZG (reduziert)"
+      },
+      "temp_adjust": {
+        "name": "Kälter / Wärmer"
+      },
+      "water_temp_req": {
+        "name": "Warmwasser soll"
+      }
+    },
+    "select": {
+      "dhw_opmode": {
+        "name": "WW Modus",
+        "state": {
+          "0": "Automatik Komfort",
+          "1": "Automatik Eco",
+          "2": "Nur Solar/PV",
+          "3": "Aus"
+        }
+      },
+      "main_mode": {
+        "name": "Raumklima Modus",
+        "state": {
+          "0": "Unbekannt",
+          "1": "Auto",
+          "2": "Heizen",
+          "3": "Standby",
+          "4": "Kühlen"
+        }
+      },
+      "timemode": {
+        "name": "Funktion Zeitprogramm",
+        "state": {
+          "0": "Absenkung",
+          "1": "Abschaltung"
+        }
+      },
+      "user_profile": {
+        "name": "Benutzerprofil",
+        "state": {
+          "0": "Profil A",
+          "1": "Profil B",
+          "2": "Profil C"
+        }
+      }
+    },
+    "sensor": {
+      "actual_temp": {
+        "name": "Ist-Temperatur"
+      },
+      "air_temp_mod": {
+        "name": "Lufttemperatur Modul"
+      },
+      "block_time_remaining": {
+        "name": "Verbleibende Sperrzeit"
+      },
+      "brine_inlet_temp": {
+        "name": "Eintrittstemp. Quelle"
+      },
+      "brine_outlet_temp": {
+        "name": "Austrittstemp. Quelle"
+      },
+      "buff_temp": {
+        "name": "Pufferspeicher Temp."
+      },
+      "buffer_target_temp": {
+        "name": "Speicher Soll-Temp."
+      },
+      "circulation_demand": {
+        "name": "Anforderung Zirkulation"
+      },
+      "circulation_enabled": {
+        "name": "Warmwasser Zirkulation"
+      },
+      "circulation_target_temp": {
+        "name": "Zirk. Soll-Temp."
+      },
+      "circulation_temp": {
+        "name": "Zirkulation Temp."
+      },
+      "circulation_type": {
+        "name": "Zirkulationstyp"
+      },
+      "compressor_frequency": {
+        "name": "Verdichterfrequenz"
+      },
+      "compressor_hours": {
+        "name": "Verdichterstunden"
+      },
+      "compressor_starts": {
+        "name": "Kompressorstarts"
+      },
+      "condensing_pressure": {
+        "name": "Verflüssigungsdruck"
+      },
+      "damped_out_temp": {
+        "name": "Gedämpfte Außentemp."
+      },
+      "dhw_demand": {
+        "name": "WW Anforderung",
+        "state": {
+          "0": "Standby",
+          "1": "Aktiv"
+        }
+      },
+      "dhw_enabled": {
+        "name": "Trinkwassererwärmung"
+      },
+      "dhw_tank_target_temp": {
+        "name": "WW Speicher Soll-Temp."
+      },
+      "dhw_tank_temp": {
+        "name": "WW Speicher Ist-Temp."
+      },
+      "discharge_temp": {
+        "name": "Heißgastemperatur"
+      },
+      "el_consumption": {
+        "name": "Leistung elektrisch"
+      },
+      "energy_DHW_heating": {
+        "name": "Energie Warmwasser"
+      },
+      "energy_electric": {
+        "name": "Elektrische Energie"
+      },
+      "energy_environmental": {
+        "name": "Umweltenergie"
+      },
+      "energy_heating": {
+        "name": "Energie Heizen"
+      },
+      "energy_provider_signal": {
+        "name": "Sperrsignal",
+        "state": {
+          "0": "Sperre",
+          "1": "Freigabe"
+        }
+      },
+      "energy_thermal": {
+        "name": "Thermische Energie"
+      },
+      "errorcode": {
+        "name": "Fehlercode",
+        "state": {
+          "0": "Kein Fehler"
+        }
+      },
+      "errorcode_indoor": {
+        "name": "Fehlercode (innen)",
+        "state": {
+          "0": "Kein Fehler"
+        }
+      },
+      "errorcode_outdoor": {
+        "name": "Fehlercode (außen)",
+        "state": {
+          "0": "Kein Fehler"
+        }
+      },
+      "evaporating_pressure": {
+        "name": "Verdampfungsdruck"
+      },
+      "expansion_valve": {
+        "name": "Öffnungsgrad Expansionsventil"
+      },
+      "hc1_absence": {
+        "name": "HK1 Abwesenheitsstatus"
+      },
+      "hc1_actual_temp": {
+        "name": "HK1 Ist-Temperatur"
+      },
+      "hc1_dewpoint": {
+        "name": "HK1 Taupunkt"
+      },
+      "hc1_dewpoint_control": {
+        "name": "HK1 Taupunktüberwachung"
+      },
+      "hc1_enabled": {
+        "name": "HK1 gemischter Kreis"
+      },
+      "hc1_energy_cooling": {
+        "name": "HK1 Energie Kühlen"
+      },
+      "hc1_energy_heating": {
+        "name": "HK1 Energie Heizen"
+      },
+      "hc1_flow_rate": {
+        "name": "HK1 Volumenstrom"
+      },
+      "hc1_flow_temp": {
+        "name": "HK1 Vorlauftemp."
+      },
+      "hc1_hvac_mode": {
+        "name": "HK1 HVAC-Modus"
+      },
+      "hc1_mixer_position": {
+        "name": "HK1 Mischer Position"
+      },
+      "hc1_mixer_status": {
+        "name": "HK1 Mischer Status"
+      },
+      "hc1_op_mode": {
+        "name": "HK1 Betriebsmodus",
+        "state": {
+          "0": "Unbekannt",
+          "1": "Auto",
+          "2": "Heizen",
+          "3": "Standby",
+          "4": "Kühlen"
+        }
+      },
+      "hc1_power": {
+        "name": "HK1 Aktuelle Leistung"
+      },
+      "hc1_pump_speed_abs": {
+        "name": "HK1 Pumpendrehzahl abs."
+      },
+      "hc1_pump_speed_rel": {
+        "name": "HK1 Pumpendrehzahl rel."
+      },
+      "hc1_return_temp": {
+        "name": "HK1 Rücklauftemp."
+      },
+      "hc1_room_climate": {
+        "name": "HK1 Raumklima"
+      },
+      "hc1_room_device": {
+        "name": "HK1 Raumgerät"
+      },
+      "hc1_room_humidity": {
+        "name": "HK1 Raum Luftfeuchte"
+      },
+      "hc1_room_target_temp": {
+        "name": "HK1 Raum Soll-Temp."
+      },
+      "hc1_room_temp": {
+        "name": "HK1 Raum Ist-Temp."
+      },
+      "hc1_setpoint_adjust": {
+        "name": "HK1 Sollwertanpassung"
+      },
+      "hc1_setpoint_offset": {
+        "name": "HK1 Sollwertverschiebung"
+      },
+      "hc1_target_temp": {
+        "name": "HK1 Soll-Temperatur"
+      },
+      "hc1_timeprog_mode": {
+        "name": "HK1 Modus"
+      },
+      "heating_actual_temp": {
+        "name": "Heizwasser Ist-Temp."
+      },
+      "heating_flow_rate": {
+        "name": "Ist-Volumenstrom"
+      },
+      "heatpump": {
+        "name": "Wärmepumpe"
+      },
+      "hp_flow_temp": {
+        "name": "Vorlauftemp."
+      },
+      "hp_mode": {
+        "name": "Wärmepumpenmodus",
+        "state": {
+          "0": "Kühlen",
+          "1": "Heizen"
+        }
+      },
+      "hp_return_temp": {
+        "name": "Rücklauftemp."
+      },
+      "hp_state": {
+        "name": "Wärmepumpe Status",
+        "state": {
+          "0": "Bereit",
+          "1": "Vorlaufzeit",
+          "2": "Gesperrt",
+          "3": "Sperrzeit",
+          "4": "Verriegelt",
+          "5": "Deaktiviert",
+          "6": "Freigegeben",
+          "7": "Aktiv"
+        }
+      },
+      "hp_target_temp": {
+        "name": "Zieltemperatur"
+      },
+      "hygiene_mode": {
+        "name": "Hygienefunktion"
+      },
+      "hygiene_status": {
+        "name": "Hygienefunktion"
+      },
+      "indoor_units_mode": {
+        "name": "Geräteübersicht"
+      },
+      "liquid_temp": {
+        "name": "Flüssigkeitstemperatur"
+      },
+      "mixed_temp": {
+        "name": "Gemischte Temperatur"
+      },
+      "opmode": {
+        "name": "Betriebsmodus",
+        "state": {
+          "0": "Unbekannt / Aus",
+          "1": "Störung",
+          "2": "Abtauen",
+          "3": "Abtaupuffer",
+          "4": "WW Puffer",
+          "5": "Speicherenergie",
+          "6": "Heizen",
+          "7": "Kühlen",
+          "8": "Pool",
+          "9": "Umwälzung",
+          "10": "Standby",
+          "11": "Estrichtrockung",
+          "12": "Frostschutz",
+          "13": "Prüfbetrieb",
+          "14": "Sperrsignal",
+          "15": "Hygienefunktion",
+          "16": "Stiller Modus"
+        }
+      },
+      "out_temp": {
+        "name": "Außentemperatur"
+      },
+      "pid_status": {
+        "name": "PID Status"
+      },
+      "power_own_use": {
+        "name": "Leistung Eigenverbrauch"
+      },
+      "pump_speed_rel": {
+        "name": "Pumpendrehz. rel."
+      },
+      "pump_speed_sec_rel": {
+        "name": "Pumpendrehz. sek. rel."
+      },
+      "refrigerant": {
+        "name": "Kältemittel"
+      },
+      "source_flow_rate": {
+        "name": "Ist-Volumenstrom"
+      },
+      "source_inlet_temp": {
+        "name": "Eintrittstemperatur Quelle"
+      },
+      "source_outlet_temp": {
+        "name": "Austrittstemperatur Quelle"
+      },
+      "source_pump_speed": {
+        "name": "Drehzahl Quellenpumpe"
+      },
+      "storage_tank_status": {
+        "name": "Speicherenergie"
+      },
+      "storage_tank_type": {
+        "name": "Speicherenergie"
+      },
+      "suction_temp": {
+        "name": "Sauggastemperatur"
+      },
+      "th_consumption": {
+        "name": "Leistung thermisch"
+      },
+      "utility_block_signal": {
+        "name": "Sperrsignal"
+      },
+      "water_inlet_temp": {
+        "name": "Wasser Eintrittstemperatur"
+      },
+      "water_outlet_temp": {
+        "name": "Wasser Austrittstemperatur"
+      },
+      "water_temp": {
+        "name": "Warmwasser Temp."
+      }
+    },
+    "switch": {
+      "absence_mode": {
+        "name": "Abwesenheitssmodus"
+      },
+      "heating_circ_mode": {
+        "name": "Heizkreis Modus"
+      },
+      "party_mode": {
+        "name": "Partymodus"
       }
     }
   }

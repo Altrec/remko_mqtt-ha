@@ -12,13 +12,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import CONF_ID, CONF_NAME, CONF_VER, DOMAIN
 from .heatpump import HeatPump
-from .remko_regs import (
-    FIELD_ACTIVE,
-    FIELD_REGID,
-    FIELD_REGTYPE,
-    get_remko_regs,
-    remko_reg_translation,
-)
+from .remko_regs import FIELD_ACTIVE, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -26,12 +20,12 @@ _LOGGER = logging.getLogger(__name__)
 _SELECT_TYPES = {"select_input"}
 _DEFAULT_ICON = "mdi:gauge"
 
-# Option ranges for each select register
+# Option ranges for each select register (option keys match translations.*.json state keys)
 _OPTION_CONFIG = {
-    "main_mode": {"count": 4, "prefix": "mode", "start": 1},
-    "dhw_opmode": {"count": 4, "prefix": "dhwopmode", "start": 0},
-    "timemode": {"count": 2, "prefix": "timemode", "start": 0},
-    "user_profile": {"count": 3, "prefix": "user_profile", "start": 0},
+    "main_mode": {"count": 4, "start": 1},
+    "dhw_opmode": {"count": 4, "start": 0},
+    "timemode": {"count": 2, "start": 0},
+    "user_profile": {"count": 3, "start": 0},
 }
 
 
@@ -60,20 +54,8 @@ async def async_setup_entry(
         if reg_type not in _SELECT_TYPES:
             continue
 
-        # Get friendly name from translation
-        friendly_name = None
-        if reg_name in remko_reg_translation:
-            try:
-                friendly_name = remko_reg_translation[reg_name][heatpump.langid]
-            except (IndexError, KeyError):
-                _LOGGER.warning(
-                    "Could not get translation for %s at language index %s",
-                    reg_name,
-                    heatpump.langid,
-                )
-
         # Get options for this select
-        options = _get_select_options(reg_name, heatpump.langid)
+        options = _get_select_options(reg_name)
 
         entities.append(
             HeatPumpSelect(
@@ -83,7 +65,6 @@ async def async_setup_entry(
                 reg_name=reg_name,
                 reg_id=reg_id,
                 active=active,
-                friendly_name=friendly_name,
                 options=options,
             )
         )
@@ -91,33 +72,19 @@ async def async_setup_entry(
     async_add_entities(entities)
 
 
-def _get_select_options(reg_name: str, langid: int) -> list[str]:
-    """Get translated options for a select register."""
+def _get_select_options(reg_name: str) -> list[str]:
+    """Return numeric option keys for a select register."""
     if reg_name not in _OPTION_CONFIG:
         return []
 
     config = _OPTION_CONFIG[reg_name]
-    options = []
-
-    for i in range(config["start"], config["start"] + config["count"]):
-        option_key = f"{config['prefix']}{i}"
-        try:
-            option_text = remko_reg_translation[option_key][langid]
-            options.append(option_text)
-        except (KeyError, IndexError):
-            _LOGGER.warning(
-                "Could not get translation for option %s at language index %s",
-                option_key,
-                langid,
-            )
-
-    return options
+    return [str(i) for i in range(config["start"], config["start"] + config["count"])]
 
 
 class HeatPumpSelect(SelectEntity):
     """Select entity for Remko heat pump option registers."""
 
-    _attr_has_entity_name = False
+    _attr_has_entity_name = True
     _attr_available = True
 
     def __init__(
@@ -128,7 +95,6 @@ class HeatPumpSelect(SelectEntity):
         reg_name: str,
         reg_id: str,
         active: bool,
-        friendly_name: str | None,
         options: list[str],
     ) -> None:
         """Initialize select entity."""
@@ -137,11 +103,11 @@ class HeatPumpSelect(SelectEntity):
 
         # Entity metadata
         self._attr_unique_id = f"{heatpump.id}_{reg_name}"
-        self._attr_name = friendly_name
+        self._attr_translation_key = reg_name
         self._attr_icon = _DEFAULT_ICON
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, heatpump.id)},
-            name=config_entry.data.get(CONF_NAME, "Remko Wärmepumpe"),
+            name=config_entry.data.get(CONF_NAME, "Remko MQTT"),
             manufacturer="Remko",
             model=config_entry.data.get(CONF_VER, "WKF"),
             entry_type=DeviceEntryType.SERVICE,
@@ -201,19 +167,17 @@ class HeatPumpSelect(SelectEntity):
             _LOGGER.debug("Could not retrieve value for %s", self._reg_name)
             return
 
-        if self._attr_current_option != value:
-            self._attr_current_option = value
+        new_option = str(value) if str(value) in self._attr_options else None
+        if new_option is not None and self._attr_current_option != new_option:
+            self._attr_current_option = new_option
             self.async_write_ha_state()
-            _LOGGER.debug("State updated: %s -> %s", self._reg_name, value)
+            _LOGGER.debug("State updated: %s -> %s", self._reg_name, new_option)
 
     async def async_select_option(self, option: str) -> None:
         """Select a new option and write it to the device via MQTT."""
         _LOGGER.debug("Selecting option for %s: %s", self._reg_name, option)
 
-        # Get index of selected option
-        try:
-            option_index = self._attr_options.index(option)
-        except ValueError:
+        if option not in self._attr_options:
             _LOGGER.error(
                 "Option %s not valid for %s. Valid options: %s",
                 option,
@@ -222,26 +186,22 @@ class HeatPumpSelect(SelectEntity):
             )
             return
 
-        # Get current option/index
+        option_value = int(option)
         current = self._heatpump.get_value(self._reg_id)
-        current_index = None
-
-        if isinstance(current, str):
-            try:
-                current_index = self._attr_options.index(current)
-            except ValueError:
-                current_index = None
-        elif isinstance(current, int):
-            current_index = current
+        current_value = (
+            int(current)
+            if isinstance(current, (int, str)) and str(current).isdigit()
+            else None
+        )
 
         # Skip if no change
-        if option_index == current_index:
+        if option_value == current_value:
             _LOGGER.debug("Option unchanged for %s, skipping send", self._reg_name)
             return
 
         # Send option index to heat pump
-        await self._heatpump.send_mqtt_reg(self._reg_name, option_index)
+        await self._heatpump.send_mqtt_reg(self._reg_name, option_value)
 
         _LOGGER.info(
-            "Option sent for %s: %s (index: %d)", self._reg_name, option, option_index
+            "Option sent for %s: %s (index: %d)", self._reg_name, option, option_value
         )

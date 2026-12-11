@@ -21,7 +21,6 @@ from .remko_regs import (
     FIELD_REGTYPE,
     FIELD_UNIT,
     get_remko_regs,
-    remko_reg_translation,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -49,7 +48,7 @@ async def async_setup_entry(
     heatpump = hass.data[DOMAIN].get_heatpump(config_entry.data[CONF_ID])
     entities: list[NumberEntity] = []
 
-    # Register-Map für das spezifische Wärmepumpen-Modell abrufen
+    # get reg map for selected model
     registers = get_remko_regs(heatpump.model)
 
     for reg_name, reg_data in registers.items():
@@ -60,18 +59,6 @@ async def async_setup_entry(
         # Only create number entities for sensor_temp_inp type that are available
         if reg_type not in _NUMBER_TYPES:
             continue
-
-        # Get friendly name from translation
-        friendly_name = None
-        if reg_name in remko_reg_translation:
-            try:
-                friendly_name = remko_reg_translation[reg_name][heatpump.langid]
-            except (IndexError, KeyError):
-                _LOGGER.warning(
-                    "Could not get translation for %s at language index %s",
-                    reg_name,
-                    heatpump.langid,
-                )
 
         entities.append(
             HeatPumpNumber(
@@ -85,7 +72,6 @@ async def async_setup_entry(
                 reg_unit=reg_data.get(FIELD_UNIT),
                 reg_min=reg_data[FIELD_MINVALUE],
                 reg_max=reg_data[FIELD_MAXVALUE],
-                friendly_name=friendly_name,
             )
         )
 
@@ -95,7 +81,7 @@ async def async_setup_entry(
 class HeatPumpNumber(NumberEntity):
     """Number entity for Remko heat pump temperature input registers."""
 
-    _attr_has_entity_name = False
+    _attr_has_entity_name = True
     _attr_available = True
     _attr_mode = NumberMode.BOX
 
@@ -111,7 +97,6 @@ class HeatPumpNumber(NumberEntity):
         reg_unit: str | None,
         reg_min: float,
         reg_max: float,
-        friendly_name: str | None,
     ) -> None:
         """Initialize number entity."""
         self.hass = hass
@@ -119,10 +104,10 @@ class HeatPumpNumber(NumberEntity):
 
         # Entity metadata
         self._attr_unique_id = f"{heatpump.id}_{reg_name}"
-        self._attr_name = friendly_name
+        self._attr_translation_key = reg_name
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, heatpump.id)},
-            name=config_entry.data.get(CONF_NAME, "Remko Wärmepumpe"),
+            name=config_entry.data.get(CONF_NAME, "Remko MQTT"),
             manufacturer="Remko",
             model=config_entry.data.get(CONF_VER, "WKF"),
             entry_type=DeviceEntryType.SERVICE,

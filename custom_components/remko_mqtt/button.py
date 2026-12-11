@@ -12,13 +12,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import CONF_ID, CONF_NAME, CONF_VER, DOMAIN
 from .heatpump import HeatPump
-from .remko_regs import (
-    FIELD_ACTIVE,
-    FIELD_REGID,
-    FIELD_REGTYPE,
-    get_remko_regs,
-    remko_reg_translation,
-)
+from .remko_regs import FIELD_ACTIVE, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -44,7 +38,7 @@ async def async_setup_entry(
     heatpump = hass.data[DOMAIN].get_heatpump(config_entry.data[CONF_ID])
     entities: list[ButtonEntity] = []
 
-    # Register-Map für das spezifische Wärmepumpen-Modell abrufen
+    # get reg map for selected model
     registers = get_remko_regs(heatpump.model)
 
     for reg_name, reg_data in registers.items():
@@ -56,18 +50,6 @@ async def async_setup_entry(
         if reg_type not in _BUTTON_TYPES:
             continue
 
-        # Get friendly name from translation
-        friendly_name = None
-        if reg_name in remko_reg_translation:
-            try:
-                friendly_name = remko_reg_translation[reg_name][heatpump.langid]
-            except (IndexError, KeyError):
-                _LOGGER.warning(
-                    "Could not get translation for %s at language index %s",
-                    reg_name,
-                    heatpump.langid,
-                )
-
         entities.append(
             HeatPumpButton(
                 hass=hass,
@@ -77,7 +59,6 @@ async def async_setup_entry(
                 reg_id=reg_id,
                 reg_type=reg_type,
                 active=active,
-                friendly_name=friendly_name,
             )
         )
 
@@ -87,7 +68,7 @@ async def async_setup_entry(
 class HeatPumpButton(ButtonEntity):
     """Button entity for Remko heat pump action registers."""
 
-    _attr_has_entity_name = False
+    _attr_has_entity_name = True
     _attr_available = True
 
     def __init__(
@@ -99,7 +80,6 @@ class HeatPumpButton(ButtonEntity):
         reg_id: str,
         reg_type: str,
         active: bool,
-        friendly_name: str | None,
     ) -> None:
         """Initialize button entity."""
         self.hass = hass
@@ -107,11 +87,11 @@ class HeatPumpButton(ButtonEntity):
 
         # Entity metadata
         self._attr_unique_id = f"{heatpump.id}_{reg_name}"
-        self._attr_name = friendly_name
+        self._attr_translation_key = reg_name
         self._attr_icon = _ICON_MAPPING.get(reg_type, _DEFAULT_ICON)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, heatpump.id)},
-            name=config_entry.data.get(CONF_NAME, "Remko Wärmepumpe"),
+            name=config_entry.data.get(CONF_NAME, "Remko MQTT"),
             manufacturer="Remko",
             model=config_entry.data.get(CONF_VER, "WKF"),
             entry_type=DeviceEntryType.SERVICE,
