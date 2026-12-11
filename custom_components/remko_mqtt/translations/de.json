@@ -235,7 +235,7 @@
       "el_consumption": {
         "name": "Leistung elektrisch"
       },
-      "energy_DHW_heating": {
+      "energy_dhw_heating": {
         "name": "Energie Warmwasser"
       },
       "energy_electric": {

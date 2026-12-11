@@ -120,7 +120,7 @@ REMKO_REGISTERS = [
     ("el_consumption", ["5320", "sensor_el", "W", "", "", "", True], ALL),
     ("th_consumption", ["5321", "sensor_el", "W", "", "", "", False], ALL),
     ("energy_heating", ["5374", "sensor_en", "kWh", "", "", "", True], ALL),
-    ("energy_DHW_heating", ["5376", "sensor_en", "kWh", "", "", "", True], ALL),
+    ("energy_dhw_heating", ["5376", "sensor_en", "kWh", "", "", "", True], ALL),
     ("brine_outlet_temp", ["5466", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("hc1_setpoint_adjust", ["5520", "sensor_temp", "K", "", "", "", False], ALL),
     ("hc1_absence", ["5525", "sensor_mode", "", "", "", "", False], ALL),
