@@ -239,7 +239,7 @@
         "name": "Energy DHW heating"
       },
       "energy_electric": {
-        "name": "Electr. energy heatpump "
+        "name": "Electr. energy heatpump"
       },
       "energy_environmental": {
         "name": "Environmental energy"
@@ -255,7 +255,7 @@
         }
       },
       "energy_thermal": {
-        "name": "Therm. energy heatpump "
+        "name": "Therm. energy heatpump"
       },
       "errorcode": {
         "name": "Error code",

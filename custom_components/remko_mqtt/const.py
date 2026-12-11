@@ -6,7 +6,7 @@ DOMAIN = "remko_mqtt"
 # == Remko Const
 CONF_ID = "id_name"
 CONF_NAME = "Remko MQTT"
-CONF_VER = "v0.9.5.1"
+CONF_VER = "v0.9.5.2"
 CONF_MQTT_NODE = "mqtt_node"
 CONF_DATA = "data_msg"
 CONF_FREQ = "freq"
