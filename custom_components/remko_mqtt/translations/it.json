@@ -223,6 +223,9 @@
       "dhw_enabled": {
         "name": "Riscaldamento acqua calda sanitaria"
       },
+      "dhw_pump_speed_rel": {
+        "name": "ACS Velocità pompa rel."
+      },
       "dhw_tank_target_temp": {
         "name": "Setpoint ACS"
       },

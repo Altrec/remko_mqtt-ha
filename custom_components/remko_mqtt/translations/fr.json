@@ -223,6 +223,9 @@
       "dhw_enabled": {
         "name": "Chauffage eau chaude sanitaire"
       },
+      "dhw_pump_speed_rel": {
+        "name": "ECS Vitesse pompe rel."
+      },
       "dhw_tank_target_temp": {
         "name": "T° consigne ballon ECS"
       },

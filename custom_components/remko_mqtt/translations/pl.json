@@ -223,6 +223,9 @@
       "dhw_enabled": {
         "name": "Podgrzewanie ciepłej wody użytkowej"
       },
+      "dhw_pump_speed_rel": {
+        "name": "CWU Prędkość pompy wzgl."
+      },
       "dhw_tank_target_temp": {
         "name": "Temp. wymagana w zbiorniku CWU"
       },

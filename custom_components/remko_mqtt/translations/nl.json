@@ -223,6 +223,9 @@
       "dhw_enabled": {
         "name": "Sanitair warm water verwarming"
       },
+      "dhw_pump_speed_rel": {
+        "name": "SWW Pomptoerental rel."
+      },
       "dhw_tank_target_temp": {
         "name": "SWW buffer gew. temp."
       },

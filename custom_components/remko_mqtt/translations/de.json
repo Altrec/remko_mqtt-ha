@@ -223,6 +223,9 @@
       "dhw_enabled": {
         "name": "Trinkwassererwärmung"
       },
+      "dhw_pump_speed_rel": {
+        "name": "WW Pumpendrehzahl rel."
+      },
       "dhw_tank_target_temp": {
         "name": "WW Speicher Soll-Temp."
       },

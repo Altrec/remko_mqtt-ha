@@ -45,12 +45,10 @@ Make sure you see proper mqtt messages from the heatpump in a MQTT-Explorer befo
 
 Debug messages are not yet fully implemented.
 
-# Available data
-The data available is listed in [REGISTERS.md](https://github.com/Altrec/remko_mqtt-ha/blob/master/REGISTERS.md)
-
 # Features and Limitations
-- Currently, provides all data from the heatpump in the form of sensors and binary sensors
 - Allows control over the heatpump
+- Only a basic set of sensors is active initially; additional sensors can be enabled by the user in Home Assistant
+- When enabling additional sensors, check yourself whether your heat pump can provide the data (for example, in case of a second heating circuit), as not all sensors necessarily deliver values
 - Only works with software versions 4.26+ (earlier version are not yet tested)
 
 # Contributing
@@ -58,12 +56,3 @@ Contributions are welcome! If you'd like to contribute, feel free to pick up any
 The naming, translation and grouping of registers can be improved, your input is appreciated. Most of it is in the [remko_regs.py](https://github.com/Altrec/remko_mqtt-ha/blob/master/custom_components/remko_mqtt/remko_regs.py)  
 
 All help improving the integration is appreciated!
-
-
-
-
-
-
-
-
-

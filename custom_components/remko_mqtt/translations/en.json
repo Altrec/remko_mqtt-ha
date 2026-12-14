@@ -223,6 +223,9 @@
       "dhw_enabled": {
         "name": "Domestic hot water heating"
       },
+      "dhw_pump_speed_rel": {
+        "name": "DHW Pump speed rel."
+      },
       "dhw_tank_target_temp": {
         "name": "DHW tank target temp."
       },

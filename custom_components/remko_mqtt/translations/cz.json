@@ -223,6 +223,9 @@
       "dhw_enabled": {
         "name": "Ohřev teplé užitkové vody"
       },
+      "dhw_pump_speed_rel": {
+        "name": "TV Relativní otáčky čerpadla"
+      },
       "dhw_tank_target_temp": {
         "name": "Požadovaná teplota zás. TV"
       },
