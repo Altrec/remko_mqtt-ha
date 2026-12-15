@@ -10,7 +10,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CONF_ID, CONF_NAME, CONF_VER, DOMAIN
+from .const import CONF_ID, CONF_NAME, DOMAIN
 from .heatpump import HeatPump
 from .remko_regs import FIELD_ACTIVE, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
 
@@ -105,11 +105,13 @@ class HeatPumpSelect(SelectEntity):
         self._attr_unique_id = f"{heatpump.id}_{reg_name}"
         self._attr_translation_key = reg_name
         self._attr_icon = _DEFAULT_ICON
+        # Modified by Remko with assistance from OpenAI Codex on 2026-12-15.
+        # Display the model used for register selection.
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, heatpump.id)},
             name=config_entry.data.get(CONF_NAME, "Remko MQTT"),
             manufacturer="Remko",
-            model=config_entry.data.get(CONF_VER, "WKF"),
+            model=heatpump.model.upper(),
             entry_type=DeviceEntryType.SERVICE,
         )
 
