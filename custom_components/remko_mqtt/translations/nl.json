@@ -126,6 +126,71 @@
       }
     },
     "select": {
+      "hc0_room_control": {
+        "name": "Ongemengde kring ruimteregeling",
+        "state": {
+          "0": "Uit",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Ruimtesensor",
+          "6": "Easy-Control EC-1",
+          "7": "Ruimtesensor & Easy-Control EC-1"
+        }
+      },
+      "hc1_room_control": {
+        "name": "Gemengde kring 1 ruimteregeling",
+        "state": {
+          "0": "Uit",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Ruimtesensor",
+          "6": "Easy-Control EC-1",
+          "7": "Ruimtesensor & Easy-Control EC-1"
+        }
+      },
+      "hc2_room_control": {
+        "name": "Gemengde kring 2 ruimteregeling",
+        "state": {
+          "0": "Uit",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Ruimtesensor",
+          "6": "Easy-Control EC-1",
+          "7": "Ruimtesensor & Easy-Control EC-1"
+        }
+      },
+      "hc3_room_control": {
+        "name": "Gemengde kring 3 ruimteregeling",
+        "state": {
+          "0": "Uit",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Ruimtesensor",
+          "6": "Easy-Control EC-1",
+          "7": "Ruimtesensor & Easy-Control EC-1"
+        }
+      },
+      "hc4_room_control": {
+        "name": "Gemengde kring 4 ruimteregeling",
+        "state": {
+          "0": "Uit",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Ruimtesensor",
+          "6": "Easy-Control EC-1",
+          "7": "Ruimtesensor & Easy-Control EC-1"
+        }
+      },
       "dhw_opmode": {
         "name": "SWW-modus",
         "state": {

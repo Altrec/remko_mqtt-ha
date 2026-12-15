@@ -126,6 +126,71 @@
       }
     },
     "select": {
+      "hc0_room_control": {
+        "name": "Unmixed circuit room control",
+        "state": {
+          "0": "Off",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Room sensor",
+          "6": "Easy-Control EC-1",
+          "7": "Room sensor & Easy-Control EC-1"
+        }
+      },
+      "hc1_room_control": {
+        "name": "Mixed circuit 1 room control",
+        "state": {
+          "0": "Off",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Room sensor",
+          "6": "Easy-Control EC-1",
+          "7": "Room sensor & Easy-Control EC-1"
+        }
+      },
+      "hc2_room_control": {
+        "name": "Mixed circuit 2 room control",
+        "state": {
+          "0": "Off",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Room sensor",
+          "6": "Easy-Control EC-1",
+          "7": "Room sensor & Easy-Control EC-1"
+        }
+      },
+      "hc3_room_control": {
+        "name": "Mixed circuit 3 room control",
+        "state": {
+          "0": "Off",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Room sensor",
+          "6": "Easy-Control EC-1",
+          "7": "Room sensor & Easy-Control EC-1"
+        }
+      },
+      "hc4_room_control": {
+        "name": "Mixed circuit 4 room control",
+        "state": {
+          "0": "Off",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Room sensor",
+          "6": "Easy-Control EC-1",
+          "7": "Room sensor & Easy-Control EC-1"
+        }
+      },
       "dhw_opmode": {
         "name": "DHW mode",
         "state": {
