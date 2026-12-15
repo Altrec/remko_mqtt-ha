@@ -31,6 +31,13 @@ REMKO_REGISTERS = [
     ("hc1_dewpoint_control", ["1271", "sensor_mode", "", "", "", "", False], ALL),
     ("circulation_enabled", ["1274", "sensor_mode", "", "", "", "", False], ALL),
     ("hc1_room_device", ["1285", "sensor_mode", "", "", "", "", False], ALL),
+    # Added by Remko with assistance from OpenAI Codex on 2026-12-15.
+    # Expose WSP circuit room-device selections and retain the existing HC1 sensor.
+    ("hc0_room_control", ["1287", "select_input", "", 0, 7, "", False], {WSP}),
+    ("hc1_room_control", ["1285", "select_input", "", 0, 7, "", False], {WSP}),
+    ("hc2_room_control", ["1757", "select_input", "", 0, 7, "", False], {WSP}),
+    ("hc3_room_control", ["1343", "select_input", "", 0, 7, "", False], {WSP}),
+    ("hc4_room_control", ["2114", "select_input", "", 0, 7, "", False], {WSP}),
     ("timeprogram_circ", ["1555", "timeprogram", "", "", "", "", False], ALL),
     ("storage_tank_type", ["1561", "sensor_mode", "", "", "", "", False], ALL),
     (

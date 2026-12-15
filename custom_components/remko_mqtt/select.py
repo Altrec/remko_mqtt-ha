@@ -22,6 +22,13 @@ _DEFAULT_ICON = "mdi:gauge"
 
 # Option ranges for each select register (option keys match translations.*.json state keys)
 _OPTION_CONFIG = {
+    # Added by Remko with assistance from OpenAI Codex on 2026-12-15.
+    # Map the WSP room-control enum to select option keys.
+    "hc0_room_control": {"count": 8, "start": 0},
+    "hc1_room_control": {"count": 8, "start": 0},
+    "hc2_room_control": {"count": 8, "start": 0},
+    "hc3_room_control": {"count": 8, "start": 0},
+    "hc4_room_control": {"count": 8, "start": 0},
     "main_mode": {"count": 4, "start": 1},
     "dhw_opmode": {"count": 4, "start": 0},
     "timemode": {"count": 2, "start": 0},
@@ -163,12 +170,15 @@ class HeatPumpSelect(SelectEntity):
 
         value = self._heatpump.get_value(self._reg_id)
 
-        if value is None:
+        is_room_control = self._reg_name.endswith("_room_control")
+        if value is None and not is_room_control:
             _LOGGER.debug("Could not retrieve value for %s", self._reg_name)
             return
 
         new_option = str(value) if str(value) in self._attr_options else None
-        if new_option is not None and self._attr_current_option != new_option:
+        if self._attr_current_option != new_option and (
+            new_option is not None or is_room_control
+        ):
             self._attr_current_option = new_option
             self.async_write_ha_state()
             _LOGGER.debug("State updated: %s -> %s", self._reg_name, new_option)
