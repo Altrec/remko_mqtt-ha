@@ -135,6 +135,45 @@
           "3": "Wył."
         }
       },
+      "hc0_room_control": {
+        "name": "OG0 Jednostka pokojowa",
+        "state": {
+          "0": "Wył.",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Czujnik pokojowy",
+          "6": "Easy Control EC-1",
+          "7": "Czujnik pokojowy & Easy Control EC-1"
+        }
+      },
+      "hc1_room_control": {
+        "name": "OG1 Jednostka pokojowa",
+        "state": {
+          "0": "Wył.",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Czujnik pokojowy",
+          "6": "Easy Control EC-1",
+          "7": "Czujnik pokojowy & Easy Control EC-1"
+        }
+      },
+      "hc2_room_control": {
+        "name": "OG2 Jednostka pokojowa",
+        "state": {
+          "0": "Wył.",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Czujnik pokojowy",
+          "6": "Easy Control EC-1",
+          "7": "Czujnik pokojowy & Easy Control EC-1"
+        }
+      },
       "main_mode": {
         "name": "Tryb klimatu pomieszczenia",
         "state": {

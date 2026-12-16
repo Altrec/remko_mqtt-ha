@@ -135,6 +135,45 @@
           "3": "Aus"
         }
       },
+      "hc0_room_control": {
+        "name": "HK0 Raumkontrolle",
+        "state": {
+          "0": "aus",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Raumsensor",
+          "6": "Easy Control EC-1",
+          "7": "Raumsensor & Easy Control EC-1"
+        }
+      },
+      "hc1_room_control": {
+        "name": "HK1 Raumkontrolle",
+        "state": {
+          "0": "aus",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Raumsensor",
+          "6": "Easy Control EC-1",
+          "7": "Raumsensor & Easy Control EC-1"
+        }
+      },
+      "hc2_room_control": {
+        "name": "HK2 Raumkontrolle",
+        "state": {
+          "0": "aus",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Raumsensor",
+          "6": "Easy Control EC-1",
+          "7": "Raumsensor & Easy Control EC-1"
+        }
+      },
       "main_mode": {
         "name": "Raumklima Modus",
         "state": {

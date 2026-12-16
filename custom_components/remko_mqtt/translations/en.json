@@ -135,6 +135,45 @@
           "3": "Off"
         }
       },
+      "hc0_room_control": {
+        "name": "HC0 Room control",
+        "state": {
+          "0": "Off",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Room sensor",
+          "6": "Easy Control EC-1",
+          "7": "Room sensor & Easy Control EC-1"
+        }
+      },
+      "hc1_room_control": {
+        "name": "HC1 Room control",
+        "state": {
+          "0": "Off",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Room sensor",
+          "6": "Easy Control EC-1",
+          "7": "Room sensor & Easy Control EC-1"
+        }
+      },
+      "hc2_room_control": {
+        "name": "HC0 Room control",
+        "state": {
+          "0": "Off",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Room sensor",
+          "6": "Easy Control EC-1",
+          "7": "Room sensor & Easy Control EC-1"
+        }
+      },
       "main_mode": {
         "name": "Room climate mode",
         "state": {

@@ -22,8 +22,11 @@ _DEFAULT_ICON = "mdi:gauge"
 
 # Option ranges for each select register (option keys match translations.*.json state keys)
 _OPTION_CONFIG = {
-    "main_mode": {"count": 4, "start": 1},
     "dhw_opmode": {"count": 4, "start": 0},
+    "hc0_room_control": {"count": 8, "start": 0},
+    "hc1_room_control": {"count": 8, "start": 0},
+    "hc2_room_control": {"count": 8, "start": 0},
+    "main_mode": {"count": 4, "start": 1},
     "timemode": {"count": 2, "start": 0},
     "user_profile": {"count": 3, "start": 0},
 }
@@ -111,7 +114,7 @@ class HeatPumpSelect(SelectEntity):
             manufacturer="Remko",
             model=config_entry.data.get(CONF_MODEL, "WKF"),
             entry_type=DeviceEntryType.SERVICE,
-         )
+        )
 
         # Register metadata
         self._reg_name = reg_name
@@ -172,6 +175,13 @@ class HeatPumpSelect(SelectEntity):
             self._attr_current_option = new_option
             self.async_write_ha_state()
             _LOGGER.debug("State updated: %s -> %s", self._reg_name, new_option)
+        elif new_option is None and str(value) != "unknown":
+            _LOGGER.warning(
+                "Received unknown option value %r for %s (valid options: %s)",
+                value,
+                self._reg_name,
+                self._attr_options,
+            )
 
     async def async_select_option(self, option: str) -> None:
         """Select a new option and write it to the device via MQTT."""

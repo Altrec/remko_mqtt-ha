@@ -135,6 +135,45 @@
           "3": "Spento"
         }
       },
+      "hc0_room_control": {
+        "name": "CR0 Regolatore temp. ambiente",
+        "state": {
+          "0": "Spento",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Sonda ambiente",
+          "6": "Easy Control EC-1",
+          "7": "Sonda ambiente & Easy Control EC-1"
+        }
+      },
+      "hc1_room_control": {
+        "name": "CR1 Regolatore temp. ambiente",
+        "state": {
+          "0": "Spento",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Sonda ambiente",
+          "6": "Easy Control EC-1",
+          "7": "Sonda ambiente & Easy Control EC-1"
+        }
+      },
+      "hc2_room_control": {
+        "name": "CR2 Regolatore temp. ambiente",
+        "state": {
+          "0": "Spento",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Sonda ambiente",
+          "6": "Easy Control EC-1",
+          "7": "Sonda ambiente & Easy Control EC-1"
+        }
+      },
       "main_mode": {
         "name": "Modalità Clima ambiente",
         "state": {

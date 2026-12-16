@@ -30,7 +30,8 @@ REMKO_REGISTERS = [
     ("indoor_units_mode", ["1249", "sensor_mode", "", "", "", "", False], ALL),
     ("hc1_dewpoint_control", ["1271", "sensor_mode", "", "", "", "", False], ALL),
     ("circulation_enabled", ["1274", "sensor_mode", "", "", "", "", False], ALL),
-    ("hc1_room_device", ["1285", "sensor_mode", "", "", "", "", False], ALL),
+    ("hc1_room_control", ["1285", "select_input", "", "", "", "", False], ALL),
+    ("hc0_room_control", ["1287", "select_input", "", "", "", "", False], ALL),
     ("timeprogram_circ", ["1555", "timeprogram", "", "", "", "", False], ALL),
     ("storage_tank_type", ["1561", "sensor_mode", "", "", "", "", False], ALL),
     (
@@ -43,6 +44,7 @@ REMKO_REGISTERS = [
         ["1576", "sensor_percent_inp", "%", 30, 100, "", False],
         ALL,
     ),
+    ("hc2_room_control", ["1757", "select_input", "", "", "", "", False], ALL),
     ("timeprogram_hc_a", ["1785", "timeprogram", "", "", "", "", False], ALL),
     ("absence_mode", ["1893", "switch", "", "", "", "", True], ALL),
     ("party_mode", ["1894", "switch", "", "", "", "", True], ALL),

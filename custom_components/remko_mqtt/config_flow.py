@@ -43,7 +43,7 @@ class DomainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Handle initial step."""
         data_schema = vol.Schema(
             {
-                vol.Required(CONF_ID, default="REMKO MQTT"): cv.string,
+                vol.Required(CONF_ID, default="REMKO_MQTT"): cv.string,
                 vol.Required(CONF_MODEL, default=WKF): selector.SelectSelector(
                     selector.SelectSelectorConfig(
                         options=MODEL_OPTIONS,

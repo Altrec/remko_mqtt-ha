@@ -135,6 +135,45 @@
           "3": "Arrêt"
         }
       },
+      "hc0_room_control": {
+        "name": "CC0 Climatiseur ambiant",
+        "state": {
+          "0": "Off",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Capteur de chambre",
+          "6": "Easy Control EC-1",
+          "7": "Capteur de chambre & Easy Control EC-1"
+        }
+      },
+      "hc1_room_control": {
+        "name": "CC1 Climatiseur ambiant",
+        "state": {
+          "0": "Off",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Capteur de chambre",
+          "6": "Easy Control EC-1",
+          "7": "Capteur de chambre & Easy Control EC-1"
+        }
+      },
+      "hc2_room_control": {
+        "name": "CC2 Climatiseur ambiant",
+        "state": {
+          "0": "Off",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Capteur de chambre",
+          "6": "Easy Control EC-1",
+          "7": "Capteur de chambre & Easy Control EC-1"
+        }
+      },
       "main_mode": {
         "name": "Mode de climat ambiant",
         "state": {

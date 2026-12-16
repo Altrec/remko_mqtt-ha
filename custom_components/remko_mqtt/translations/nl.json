@@ -135,6 +135,45 @@
           "3": "Uit"
         }
       },
+      "hc0_room_control": {
+        "name": "VK0 Afstandsbediening",
+        "state": {
+          "0": "Uit",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Ruimtesensor",
+          "6": "Easy Control EC-1",
+          "7": "Ruimtesensor & Easy Control EC-1"
+        }
+      },
+      "hc1_room_control": {
+        "name": "VK1 Afstandsbediening",
+        "state": {
+          "0": "Uit",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Ruimtesensor",
+          "6": "Easy Control EC-1",
+          "7": "Ruimtesensor & Easy Control EC-1"
+        }
+      },
+      "hc2_room_control": {
+        "name": "VK2 Afstandsbediening",
+        "state": {
+          "0": "Uit",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Ruimtesensor",
+          "6": "Easy Control EC-1",
+          "7": "Ruimtesensor & Easy Control EC-1"
+        }
+      },
       "main_mode": {
         "name": "Ruimteklimaat-Modus",
         "state": {

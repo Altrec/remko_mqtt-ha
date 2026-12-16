@@ -135,6 +135,45 @@
           "3": "Vypnuto"
         }
       },
+      "hc0_room_control": {
+        "name": "TO0 Prostorová jednotka",
+        "state": {
+          "0": "pryč",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Prostorové čidlo",
+          "6": "Easy Control EC-1",
+          "7": "Prostorové čidlo & Easy Control EC-1"
+        }
+      },
+      "hc1_room_control": {
+        "name": "TO1 Prostorová jednotka",
+        "state": {
+          "0": "pryč",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Prostorové čidlo",
+          "6": "Easy Control EC-1",
+          "7": "Prostorové čidlo & Easy Control EC-1"
+        }
+      },
+      "hc2_room_control": {
+        "name": "TO2 Prostorová jednotka",
+        "state": {
+          "0": "pryč",
+          "1": "ControlPanel 1",
+          "2": "ControlPanel 2",
+          "3": "ControlPanel 3",
+          "4": "KNX",
+          "5": "Prostorové čidlo",
+          "6": "Easy Control EC-1",
+          "7": "Prostorové čidlo & Easy Control EC-1"
+        }
+      },
       "main_mode": {
         "name": "Režim prostorové klima",
         "state": {
