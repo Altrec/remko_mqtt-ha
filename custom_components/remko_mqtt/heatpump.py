@@ -39,7 +39,7 @@ class HeatPump:
         self._id = entry.data[CONF_ID]
 
         # Model setup & Register mapping
-        self._model = entry.options.get(CONF_MODEL, entry.data.get(CONF_MODEL, "wkf"))
+        self._model = entry.options.get(CONF_MODEL, entry.data.get(CONF_MODEL, "WKF"))
         self._remko_reg = get_remko_regs(self._model)
 
         # Configuration

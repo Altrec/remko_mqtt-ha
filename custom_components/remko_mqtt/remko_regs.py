@@ -1,8 +1,8 @@
 """Remko MQTT registries."""
 
 # Model definitions
-WKF = "wkf"
-WSP = "wsp"
+WKF = "WKF"
+WSP = "WSP"
 ALL = {WKF, WSP}
 
 # Remko generated register definitions

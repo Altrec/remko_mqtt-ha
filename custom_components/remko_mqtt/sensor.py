@@ -15,7 +15,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CONF_ID, CONF_NAME, CONF_VER, DOMAIN
+from .const import CONF_ID, CONF_NAME, CONF_MODEL, DOMAIN
 from .heatpump import HeatPump
 from .remko_regs import (
     FIELD_ACTIVE,
@@ -139,7 +139,7 @@ class HeatPumpSensor(SensorEntity):
             identifiers={(DOMAIN, heatpump.id)},
             name=config_entry.data.get(CONF_NAME, "Remko MQTT"),
             manufacturer="Remko",
-            model=config_entry.data.get(CONF_VER, "WKF"),
+            model=config_entry.data.get(CONF_MODEL, "WKF"),
             entry_type=DeviceEntryType.SERVICE,
         )
 
