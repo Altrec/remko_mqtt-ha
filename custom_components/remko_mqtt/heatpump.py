@@ -1,11 +1,12 @@
 """Remko MQTT heat pump main code."""
 
-from collections.abc import Callable
-from datetime import timedelta
 import json
 import logging
 import time
-from typing import Any
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
+from string import hexdigits
+from typing import Any, NamedTuple
 
 from homeassistant.components import mqtt
 from homeassistant.config_entries import ConfigEntry
@@ -14,7 +15,13 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
 
 from .const import CONF_FREQ, CONF_ID, CONF_MODEL, CONF_MQTT_NODE, DOMAIN
-from .remko_regs import FIELD_FACTOR, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
+from .remko_regs import (
+    FIELD_FACTOR,
+    FIELD_REGID,
+    FIELD_REGTYPE,
+    RECORD_TYPES,
+    get_remko_regs,
+)
 from .timeprogram_converter import RemkoTimeProgramConverter
 
 _LOGGER = logging.getLogger(__name__)
@@ -23,6 +30,31 @@ _LOGGER = logging.getLogger(__name__)
 _KEEP_ALIVE_INTERVAL = 30  # seconds
 _WATCHDOG_TIMEOUT = 300  # 5 minutes
 _WATCHDOG_CHECK_INTERVAL = timedelta(minutes=1)
+
+
+class DiagnosticRecord(NamedTuple):
+    """Controller-reported condition and time of its most recent transition."""
+
+    active: bool
+    changed: datetime | None
+
+
+def decode_record(reg_id: str, value: str) -> DiagnosticRecord | None:
+    """Decode eight bytes of hex containing epoch seconds, auxiliary word and ID."""
+    if (
+        not isinstance(value, str)
+        or len(value) != 16
+        or any(c not in hexdigits for c in value)
+    ):
+        return None
+
+    code = int(value[12:], 16)
+    if code not in (0, int(reg_id)):
+        return None
+
+    seconds = int(value[:8], 16)
+    changed = datetime.fromtimestamp(seconds, UTC) if seconds else None
+    return DiagnosticRecord(bool(code), changed)
 
 
 class HeatPump:
@@ -103,7 +135,7 @@ class HeatPump:
     async def build_query_list(self, hass: HomeAssistant) -> None:
         """Check entity registry for entity state (enabled/disabled) and build query list."""
         ent_reg = er.async_get(hass)
-        current_active_regs = []
+        current_active_regs: set[int] = set()
 
         entries = er.async_entries_for_config_entry(ent_reg, self._entry.entry_id)
 
@@ -113,13 +145,13 @@ class HeatPump:
                 if state_obj:
                     remko_code = state_obj.attributes.get("remko_code")
                     if remko_code is not None:
-                        current_active_regs.append(int(remko_code))
+                        current_active_regs.add(int(remko_code))
 
-        current_active_regs.sort()
+        query = sorted(current_active_regs)
 
-        if current_active_regs != self._active_regs:
+        if query != self._active_regs:
             _LOGGER.info("Build new Remko query list")
-            self._active_regs = current_active_regs
+            self._active_regs = query
             await self.mqtt_keep_alive()
 
     async def message_received(self, message) -> None:
@@ -167,7 +199,9 @@ class HeatPump:
         _LOGGER.debug("[%s] Register %s: %s", self._id, reg_id, value)
         reg_type = self._remko_reg[self._reg_name[reg_id]][FIELD_REGTYPE]
 
-        if reg_type == "switch":
+        if reg_type in RECORD_TYPES:
+            self._hpstate[reg_id] = decode_record(reg_id, value)
+        elif reg_type == "switch":
             self._hpstate[reg_id] = int(value, 16) > 0
         elif reg_type == "timeprogram":
             self._hpstate[reg_id] = RemkoTimeProgramConverter.hex_to_timeprogram(value)

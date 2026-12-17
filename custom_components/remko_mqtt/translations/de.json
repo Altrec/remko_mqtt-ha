@@ -63,6 +63,99 @@
       "error_status": {
         "name": "Fehlerstatus"
       },
+      "fault_7103": {
+        "name": "Phasenfehler (ID7103)"
+      },
+      "fault_7109": {
+        "name": "Kommunikationsstörung Wärmepumpe 1 (ID7109)"
+      },
+      "fault_7150": {
+        "name": "Motorfehler am elektronischen Expansionsventil (ID7150)"
+      },
+      "fault_7156": {
+        "name": "Raumthermostat des ungemischten Heizkreises offline (ID7156)"
+      },
+      "fault_7206": {
+        "name": "Leitungsunterbrechung am Außenfühler (ID7206)"
+      },
+      "fault_7246": {
+        "name": "Niederdruck (ID7246)"
+      },
+      "fault_7255": {
+        "name": "EEPROM-Fehler (ID7255)"
+      },
+      "fault_7258": {
+        "name": "Maximale Heißgastemperatur (ID7258)"
+      },
+      "fault_7259": {
+        "name": "Hochdruck (ID7259)"
+      },
+      "fault_7260": {
+        "name": "Hochdruckabschaltung über Druckmessumformer (ID7260)"
+      },
+      "fault_7263": {
+        "name": "Fehler am Soleaustrittstemperaturfühler (ID7263)"
+      },
+      "fault_7264": {
+        "name": "Fehler am Eintrittstemperaturfühler (ID7264)"
+      },
+      "fault_7267": {
+        "name": "Fehler am Austrittstemperaturfühler (ID7267)"
+      },
+      "fault_7269": {
+        "name": "Fehler am Heißgastemperaturfühler (ID7269)"
+      },
+      "fault_7270": {
+        "name": "Fehler am Sauggastemperaturfühler (ID7270)"
+      },
+      "fault_7271": {
+        "name": "Fehler am Hochdrucksensor (ID7271)"
+      },
+      "fault_7272": {
+        "name": "Fehler am Niederdrucksensor (ID7272)"
+      },
+      "fault_7278": {
+        "name": "Zu geringe Überhitzung (ID7278)"
+      },
+      "fault_7282": {
+        "name": "Zu geringe Druckdifferenz (ID7282)"
+      },
+      "fault_7285": {
+        "name": "Zu niedrige Sauggastemperatur (ID7285)"
+      },
+      "fault_7287": {
+        "name": "Zu niedrige Verdampfungstemperatur (ID7287)"
+      },
+      "fault_7288": {
+        "name": "Zu hohe Verdampfungstemperatur (ID7288)"
+      },
+      "fault_7289": {
+        "name": "Zu hohe Kondensationstemperatur (ID7289)"
+      },
+      "fault_7321": {
+        "name": "Zu geringer Solevolumenstrom (ID7321)"
+      },
+      "fault_7322": {
+        "name": "Einfrierschutz des Solekreises (ID7322)"
+      },
+      "fault_7325": {
+        "name": "Fehlstart des Verdichters (ID7325)"
+      },
+      "fault_7326": {
+        "name": "Sicherheitseinrichtung im Solekreis ausgelöst (ID7326)"
+      },
+      "fault_7332": {
+        "name": "Einfrierschutz des Wärmetauschers (ID7332)"
+      },
+      "fault_8101": {
+        "name": "Zu geringer Volumenstrom für den Wärmepumpenstart (ID8101)"
+      },
+      "fault_8109": {
+        "name": "Fehler am EVD-EVO-Fühler (ID8109)"
+      },
+      "fault_8132": {
+        "name": "Frostschutzbetrieb aktiv"
+      },
       "hc1_pump_demand": {
         "name": "HK1 Pumpenanforderung"
       },
@@ -322,6 +415,99 @@
       },
       "expansion_valve": {
         "name": "Öffnungsgrad Expansionsventil"
+      },
+      "fault_7103": {
+        "name": "Phasenfehler – letzte Änderung"
+      },
+      "fault_7109": {
+        "name": "Kommunikationsstörung Wärmepumpe 1 – letzte Änderung"
+      },
+      "fault_7150": {
+        "name": "Motorfehler am elektronischen Expansionsventil – letzte Änderung"
+      },
+      "fault_7156": {
+        "name": "Raumthermostat des ungemischten Heizkreises offline – letzte Änderung"
+      },
+      "fault_7206": {
+        "name": "Leitungsunterbrechung am Außenfühler – letzte Änderung"
+      },
+      "fault_7246": {
+        "name": "Niederdruck – letzte Änderung"
+      },
+      "fault_7255": {
+        "name": "EEPROM-Fehler – letzte Änderung"
+      },
+      "fault_7258": {
+        "name": "Maximale Heißgastemperatur – letzte Änderung"
+      },
+      "fault_7259": {
+        "name": "Hochdruck – letzte Änderung"
+      },
+      "fault_7260": {
+        "name": "Hochdruckabschaltung über Druckmessumformer – letzte Änderung"
+      },
+      "fault_7263": {
+        "name": "Fehler am Soleaustrittstemperaturfühler – letzte Änderung"
+      },
+      "fault_7264": {
+        "name": "Fehler am Eintrittstemperaturfühler – letzte Änderung"
+      },
+      "fault_7267": {
+        "name": "Fehler am Austrittstemperaturfühler – letzte Änderung"
+      },
+      "fault_7269": {
+        "name": "Fehler am Heißgastemperaturfühler – letzte Änderung"
+      },
+      "fault_7270": {
+        "name": "Fehler am Sauggastemperaturfühler – letzte Änderung"
+      },
+      "fault_7271": {
+        "name": "Fehler am Hochdrucksensor – letzte Änderung"
+      },
+      "fault_7272": {
+        "name": "Fehler am Niederdrucksensor – letzte Änderung"
+      },
+      "fault_7278": {
+        "name": "Zu geringe Überhitzung – letzte Änderung"
+      },
+      "fault_7282": {
+        "name": "Zu geringe Druckdifferenz – letzte Änderung"
+      },
+      "fault_7285": {
+        "name": "Zu niedrige Sauggastemperatur – letzte Änderung"
+      },
+      "fault_7287": {
+        "name": "Zu niedrige Verdampfungstemperatur – letzte Änderung"
+      },
+      "fault_7288": {
+        "name": "Zu hohe Verdampfungstemperatur – letzte Änderung"
+      },
+      "fault_7289": {
+        "name": "Zu hohe Kondensationstemperatur – letzte Änderung"
+      },
+      "fault_7321": {
+        "name": "Zu geringer Solevolumenstrom – letzte Änderung"
+      },
+      "fault_7322": {
+        "name": "Einfrierschutz des Solekreises – letzte Änderung"
+      },
+      "fault_7325": {
+        "name": "Fehlstart des Verdichters – letzte Änderung"
+      },
+      "fault_7326": {
+        "name": "Sicherheitseinrichtung im Solekreis ausgelöst – letzte Änderung"
+      },
+      "fault_7332": {
+        "name": "Einfrierschutz des Wärmetauschers – letzte Änderung"
+      },
+      "fault_8101": {
+        "name": "Zu geringer Volumenstrom für den Wärmepumpenstart – letzte Änderung"
+      },
+      "fault_8109": {
+        "name": "Fehler am EVD-EVO-Fühler – letzte Änderung"
+      },
+      "fault_8132": {
+        "name": "Frostschutzbetrieb – letzte Änderung"
       },
       "hc1_absence": {
         "name": "HK1 Abwesenheitsstatus"

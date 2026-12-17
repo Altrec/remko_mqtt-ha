@@ -10,9 +10,16 @@ from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CONF_ID, CONF_NAME, CONF_MODEL, DOMAIN
+from .const import CONF_ID, CONF_MODEL, CONF_NAME, DOMAIN
+from .diagnostic import RecordActive
 from .heatpump import HeatPump
-from .remko_regs import FIELD_ACTIVE, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
+from .remko_regs import (
+    FIELD_ACTIVE,
+    FIELD_REGID,
+    FIELD_REGTYPE,
+    RECORD_TYPES,
+    get_remko_regs,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -42,6 +49,10 @@ async def async_setup_entry(
         reg_type = reg_data[FIELD_REGTYPE]
         reg_id = reg_data[FIELD_REGID]
         active = reg_data[FIELD_ACTIVE]
+
+        if reg_type in RECORD_TYPES:
+            entities.append(RecordActive(heatpump, config_entry, reg_name, reg_data))
+            continue
 
         # Only create binary sensors for binary_sensor type that are available
         if reg_type not in _BINARY_SENSOR_TYPES:

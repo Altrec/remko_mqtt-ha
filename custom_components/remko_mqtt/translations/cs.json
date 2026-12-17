@@ -63,6 +63,99 @@
       "error_status": {
         "name": "Stav chyby"
       },
+      "fault_7103": {
+        "name": "Chyba fází (ID7103)"
+      },
+      "fault_7109": {
+        "name": "Chyba komunikace s tepelným čerpadlem 1 (ID7109)"
+      },
+      "fault_7150": {
+        "name": "Porucha motoru elektronického expanzního ventilu (ID7150)"
+      },
+      "fault_7156": {
+        "name": "Pokojový termostat nesměšovaného okruhu offline (ID7156)"
+      },
+      "fault_7206": {
+        "name": "Přerušený obvod venkovního čidla (ID7206)"
+      },
+      "fault_7246": {
+        "name": "Nízký tlak (ID7246)"
+      },
+      "fault_7255": {
+        "name": "Chyba paměti EEPROM (ID7255)"
+      },
+      "fault_7258": {
+        "name": "Maximální teplota výtlačného plynu (ID7258)"
+      },
+      "fault_7259": {
+        "name": "Vysoký tlak (ID7259)"
+      },
+      "fault_7260": {
+        "name": "Vypnutí při vysokém tlaku podle převodníku tlaku (ID7260)"
+      },
+      "fault_7263": {
+        "name": "Porucha čidla výstupní teploty solanky (ID7263)"
+      },
+      "fault_7264": {
+        "name": "Porucha čidla vstupní teploty (ID7264)"
+      },
+      "fault_7267": {
+        "name": "Porucha čidla výstupní teploty (ID7267)"
+      },
+      "fault_7269": {
+        "name": "Porucha čidla teploty výtlačného plynu (ID7269)"
+      },
+      "fault_7270": {
+        "name": "Porucha čidla teploty nasávaného plynu (ID7270)"
+      },
+      "fault_7271": {
+        "name": "Porucha vysokotlakého snímače (ID7271)"
+      },
+      "fault_7272": {
+        "name": "Porucha nízkotlakého snímače (ID7272)"
+      },
+      "fault_7278": {
+        "name": "Nízké přehřátí (ID7278)"
+      },
+      "fault_7282": {
+        "name": "Nízký rozdíl tlaků (ID7282)"
+      },
+      "fault_7285": {
+        "name": "Nízká teplota nasávaného plynu (ID7285)"
+      },
+      "fault_7287": {
+        "name": "Nízká teplota odpařování (ID7287)"
+      },
+      "fault_7288": {
+        "name": "Vysoká teplota odpařování (ID7288)"
+      },
+      "fault_7289": {
+        "name": "Vysoká teplota kondenzace (ID7289)"
+      },
+      "fault_7321": {
+        "name": "Nízký průtok solanky (ID7321)"
+      },
+      "fault_7322": {
+        "name": "Ochrana solankového okruhu proti zamrznutí (ID7322)"
+      },
+      "fault_7325": {
+        "name": "Chyba při spuštění kompresoru (ID7325)"
+      },
+      "fault_7326": {
+        "name": "Aktivace bezpečnostního prvku solankového okruhu (ID7326)"
+      },
+      "fault_7332": {
+        "name": "Ochrana výměníku tepla proti zamrznutí (ID7332)"
+      },
+      "fault_8101": {
+        "name": "Nedostatečný průtok pro spuštění tepelného čerpadla (ID8101)"
+      },
+      "fault_8109": {
+        "name": "Porucha čidla EVD EVO (ID8109)"
+      },
+      "fault_8132": {
+        "name": "Režim protimrazové ochrany aktivní"
+      },
       "hc1_pump_demand": {
         "name": "TO1 Požadavek čerpadla"
       },
@@ -322,6 +415,99 @@
       },
       "expansion_valve": {
         "name": "Stupeň otevření expanzního ventilu"
+      },
+      "fault_7103": {
+        "name": "Chyba fází – poslední změna"
+      },
+      "fault_7109": {
+        "name": "Chyba komunikace s tepelným čerpadlem 1 – poslední změna"
+      },
+      "fault_7150": {
+        "name": "Porucha motoru elektronického expanzního ventilu – poslední změna"
+      },
+      "fault_7156": {
+        "name": "Pokojový termostat nesměšovaného okruhu offline – poslední změna"
+      },
+      "fault_7206": {
+        "name": "Přerušený obvod venkovního čidla – poslední změna"
+      },
+      "fault_7246": {
+        "name": "Nízký tlak – poslední změna"
+      },
+      "fault_7255": {
+        "name": "Chyba paměti EEPROM – poslední změna"
+      },
+      "fault_7258": {
+        "name": "Maximální teplota výtlačného plynu – poslední změna"
+      },
+      "fault_7259": {
+        "name": "Vysoký tlak – poslední změna"
+      },
+      "fault_7260": {
+        "name": "Vypnutí při vysokém tlaku podle převodníku tlaku – poslední změna"
+      },
+      "fault_7263": {
+        "name": "Porucha čidla výstupní teploty solanky – poslední změna"
+      },
+      "fault_7264": {
+        "name": "Porucha čidla vstupní teploty – poslední změna"
+      },
+      "fault_7267": {
+        "name": "Porucha čidla výstupní teploty – poslední změna"
+      },
+      "fault_7269": {
+        "name": "Porucha čidla teploty výtlačného plynu – poslední změna"
+      },
+      "fault_7270": {
+        "name": "Porucha čidla teploty nasávaného plynu – poslední změna"
+      },
+      "fault_7271": {
+        "name": "Porucha vysokotlakého snímače – poslední změna"
+      },
+      "fault_7272": {
+        "name": "Porucha nízkotlakého snímače – poslední změna"
+      },
+      "fault_7278": {
+        "name": "Nízké přehřátí – poslední změna"
+      },
+      "fault_7282": {
+        "name": "Nízký rozdíl tlaků – poslední změna"
+      },
+      "fault_7285": {
+        "name": "Nízká teplota nasávaného plynu – poslední změna"
+      },
+      "fault_7287": {
+        "name": "Nízká teplota odpařování – poslední změna"
+      },
+      "fault_7288": {
+        "name": "Vysoká teplota odpařování – poslední změna"
+      },
+      "fault_7289": {
+        "name": "Vysoká teplota kondenzace – poslední změna"
+      },
+      "fault_7321": {
+        "name": "Nízký průtok solanky – poslední změna"
+      },
+      "fault_7322": {
+        "name": "Ochrana solankového okruhu proti zamrznutí – poslední změna"
+      },
+      "fault_7325": {
+        "name": "Chyba při spuštění kompresoru – poslední změna"
+      },
+      "fault_7326": {
+        "name": "Aktivace bezpečnostního prvku solankového okruhu – poslední změna"
+      },
+      "fault_7332": {
+        "name": "Ochrana výměníku tepla proti zamrznutí – poslední změna"
+      },
+      "fault_8101": {
+        "name": "Nedostatečný průtok pro spuštění tepelného čerpadla – poslední změna"
+      },
+      "fault_8109": {
+        "name": "Porucha čidla EVD EVO – poslední změna"
+      },
+      "fault_8132": {
+        "name": "Režim protimrazové ochrany – poslední změna"
       },
       "hc1_absence": {
         "name": "TO1 Stav nepřítomnosti"

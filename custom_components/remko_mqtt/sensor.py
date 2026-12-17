@@ -15,13 +15,15 @@ from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CONF_ID, CONF_NAME, CONF_MODEL, DOMAIN
+from .const import CONF_ID, CONF_MODEL, CONF_NAME, DOMAIN
+from .diagnostic import RecordTimestamp
 from .heatpump import HeatPump
 from .remko_regs import (
     FIELD_ACTIVE,
     FIELD_REGID,
     FIELD_REGTYPE,
     FIELD_UNIT,
+    RECORD_TYPES,
     get_remko_regs,
 )
 from .timeprogram_converter import RemkoTimeProgramConverter
@@ -90,6 +92,10 @@ async def async_setup_entry(
         reg_type = reg_data[FIELD_REGTYPE]
         reg_id = reg_data[FIELD_REGID]
         active = reg_data.get(FIELD_ACTIVE, True)
+
+        if reg_type in RECORD_TYPES:
+            entities.append(RecordTimestamp(heatpump, config_entry, reg_name, reg_data))
+            continue
 
         # Only create sensors for supported types that are available
         if reg_type not in _SENSOR_TYPES:
