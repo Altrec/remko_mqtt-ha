@@ -63,6 +63,9 @@
       "error_status": {
         "name": "Stato guasto"
       },
+      "hc0_pump_demand": {
+        "name": "CR0 Richiesta pompa"
+      },
       "hc1_pump_demand": {
         "name": "CR1 Richiesta pompa"
       },
@@ -359,6 +362,16 @@
       "hc1_mixer_status": {
         "name": "CR1 Stato miscelatore"
       },
+      "hc0_op_mode": {
+        "name": "CR0 Modalità operativa",
+        "state": {
+          "0": "Sconosciuto",
+          "1": "Auto",
+          "2": "Riscaldamento",
+          "3": "Standby",
+          "4": "Raffrescamento"
+        }
+      },
       "hc1_op_mode": {
         "name": "CR1 Modalità operativa",
         "state": {
@@ -390,8 +403,14 @@
       "hc1_room_humidity": {
         "name": "CR1 Umidità attuale"
       },
+      "hc0_room_target_temp": {
+        "name": "CR0 Temp. ambiente impostata"
+      },
       "hc1_room_target_temp": {
         "name": "CR1 Temp. ambiente impostata"
+      },
+      "hc0_room_temp": {
+        "name": "CR0 Temp. ambiente attuale"
       },
       "hc1_room_temp": {
         "name": "CR1 Temp. ambiente attuale"
@@ -401,6 +420,9 @@
       },
       "hc1_setpoint_offset": {
         "name": "CR1 Offset setpoint"
+      },
+      "hc0_target_temp": {
+        "name": "CR0 Temperatura impostata"
       },
       "hc1_target_temp": {
         "name": "CR1 Temperatura impostata"

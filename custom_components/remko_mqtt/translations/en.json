@@ -63,6 +63,9 @@
       "error_status": {
         "name": "Error status"
       },
+      "hc0_pump_demand": {
+        "name": "HC0 Pump demand"
+      },
       "hc1_pump_demand": {
         "name": "HC1 Pump demand"
       },
@@ -359,6 +362,16 @@
       "hc1_mixer_status": {
         "name": "HC1 Mixer status"
       },
+      "hc0_op_mode": {
+        "name": "HC0 Operation Mode",
+        "state": {
+          "0": "Unknown",
+          "1": "Auto",
+          "2": "Heating",
+          "3": "Standby",
+          "4": "Cooling"
+        }
+      },
       "hc1_op_mode": {
         "name": "HC1 Operation Mode",
         "state": {
@@ -390,8 +403,14 @@
       "hc1_room_humidity": {
         "name": "HC1 Actual humidity"
       },
+      "hc0_room_target_temp": {
+        "name": "HC0 Target room temp."
+      },
       "hc1_room_target_temp": {
         "name": "HC1 Target room temp."
+      },
+      "hc0_room_temp": {
+        "name": "HC0 Actual room temp."
       },
       "hc1_room_temp": {
         "name": "HC1 Actual room temp."
@@ -401,6 +420,9 @@
       },
       "hc1_setpoint_offset": {
         "name": "HC1 Setpoint Offset"
+      },
+      "hc0_target_temp": {
+        "name": "HC0 Target temperature"
       },
       "hc1_target_temp": {
         "name": "HC1 Target temperature"

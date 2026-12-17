@@ -63,6 +63,9 @@
       "error_status": {
         "name": "Stav chyby"
       },
+      "hc0_pump_demand": {
+        "name": "TO0 Požadavek čerpadla"
+      },
       "hc1_pump_demand": {
         "name": "TO1 Požadavek čerpadla"
       },
@@ -359,6 +362,16 @@
       "hc1_mixer_status": {
         "name": "TO1 Stav směšovače"
       },
+      "hc0_op_mode": {
+        "name": "TO0 Provozní režim",
+        "state": {
+          "0": "Neznámý",
+          "1": "Auto",
+          "2": "Topení",
+          "3": "Pohotovostní režim",
+          "4": "Chlazení"
+        }
+      },
       "hc1_op_mode": {
         "name": "TO1 Provozní režim",
         "state": {
@@ -390,8 +403,14 @@
       "hc1_room_humidity": {
         "name": "TO1 Skutečná vlhkost"
       },
+      "hc0_room_target_temp": {
+        "name": "TO0 Požadovaná prostorová tepl."
+      },
       "hc1_room_target_temp": {
         "name": "TO1 Požadovaná prostorová tepl."
+      },
+      "hc0_room_temp": {
+        "name": "TO0 Skutečná prostorová tepl."
       },
       "hc1_room_temp": {
         "name": "TO1 Skutečná prostorová tepl."
@@ -401,6 +420,9 @@
       },
       "hc1_setpoint_offset": {
         "name": "TO1 Posun požadované hodnoty"
+      },
+      "hc0_target_temp": {
+        "name": "TO0 Cílová teplota"
       },
       "hc1_target_temp": {
         "name": "TO1 Cílová teplota"

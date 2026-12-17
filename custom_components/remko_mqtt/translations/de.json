@@ -63,6 +63,9 @@
       "error_status": {
         "name": "Fehlerstatus"
       },
+      "hc0_pump_demand": {
+        "name": "HK0 Pumpenanforderung"
+      },
       "hc1_pump_demand": {
         "name": "HK1 Pumpenanforderung"
       },
@@ -359,6 +362,16 @@
       "hc1_mixer_status": {
         "name": "HK1 Mischer Status"
       },
+      "hc0_op_mode": {
+        "name": "HK0 Betriebsmodus",
+        "state": {
+          "0": "Unbekannt",
+          "1": "Auto",
+          "2": "Heizen",
+          "3": "Standby",
+          "4": "Kühlen"
+        }
+      },
       "hc1_op_mode": {
         "name": "HK1 Betriebsmodus",
         "state": {
@@ -390,8 +403,14 @@
       "hc1_room_humidity": {
         "name": "HK1 Raum Luftfeuchte"
       },
+      "hc0_room_target_temp": {
+        "name": "HK0 Raum Soll-Temp."
+      },
       "hc1_room_target_temp": {
         "name": "HK1 Raum Soll-Temp."
+      },
+      "hc0_room_temp": {
+        "name": "HK0 Raum Ist-Temp."
       },
       "hc1_room_temp": {
         "name": "HK1 Raum Ist-Temp."
@@ -401,6 +420,9 @@
       },
       "hc1_setpoint_offset": {
         "name": "HK1 Sollwertverschiebung"
+      },
+      "hc0_target_temp": {
+        "name": "HK0 Soll-Temperatur"
       },
       "hc1_target_temp": {
         "name": "HK1 Soll-Temperatur"
