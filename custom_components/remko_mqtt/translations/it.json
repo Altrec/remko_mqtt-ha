@@ -63,6 +63,9 @@
       "error_status": {
         "name": "Stato guasto"
       },
+      "hc0_pump_demand": {
+        "name": "CR0 Richiesta pompa"
+      },
       "hc1_pump_demand": {
         "name": "CR1 Richiesta pompa"
       },
@@ -322,6 +325,25 @@
       },
       "expansion_valve": {
         "name": "Apertura Valvola Espans."
+      },
+      "hc0_op_mode": {
+        "name": "CR0 Modalità operativa",
+        "state": {
+          "0": "Sconosciuto",
+          "1": "Auto",
+          "2": "Riscaldamento",
+          "3": "Standby",
+          "4": "Raffrescamento"
+        }
+      },
+      "hc0_room_target_temp": {
+        "name": "CR0 Temp. ambiente impostata"
+      },
+      "hc0_room_temp": {
+        "name": "CR0 Temp. ambiente attuale"
+      },
+      "hc0_target_temp": {
+        "name": "CR0 Temperatura impostata"
       },
       "hc1_absence": {
         "name": "CR1 Stato assenza"

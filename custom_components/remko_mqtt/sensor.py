@@ -203,6 +203,7 @@ class HeatPumpSensor(SensorEntity):
             option_counts = {
                 "hp_state": 8,
                 "opmode": 17,
+                "hc0_op_mode": 5,
                 "hc1_op_mode": 5,
                 "hp_mode": 2,
                 "dhw_demand": 2,

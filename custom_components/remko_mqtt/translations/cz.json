@@ -63,6 +63,9 @@
       "error_status": {
         "name": "Stav chyby"
       },
+      "hc0_pump_demand": {
+        "name": "TO0 Požadavek čerpadla"
+      },
       "hc1_pump_demand": {
         "name": "TO1 Požadavek čerpadla"
       },
@@ -322,6 +325,25 @@
       },
       "expansion_valve": {
         "name": "Stupeň otevření expanzního ventilu"
+      },
+      "hc0_op_mode": {
+        "name": "TO0 Provozní režim",
+        "state": {
+          "0": "Neznámý",
+          "1": "Auto",
+          "2": "Topení",
+          "3": "Pohotovostní režim",
+          "4": "Chlazení"
+        }
+      },
+      "hc0_room_target_temp": {
+        "name": "TO0 Požadovaná prostorová tepl."
+      },
+      "hc0_room_temp": {
+        "name": "TO0 Skutečná prostorová tepl."
+      },
+      "hc0_target_temp": {
+        "name": "TO0 Cílová teplota"
       },
       "hc1_absence": {
         "name": "TO1 Stav nepřítomnosti"

@@ -63,6 +63,9 @@
       "error_status": {
         "name": "Fout status"
       },
+      "hc0_pump_demand": {
+        "name": "VK0 Pompvraag"
+      },
       "hc1_pump_demand": {
         "name": "VK1 Pompvraag"
       },
@@ -322,6 +325,25 @@
       },
       "expansion_valve": {
         "name": "Openingsgraad expansieventiel"
+      },
+      "hc0_op_mode": {
+        "name": "VK0 Bedrijfsmodus",
+        "state": {
+          "0": "Onbekend",
+          "1": "Auto",
+          "2": "Verwarmen",
+          "3": "Stand-by",
+          "4": "Koelen"
+        }
+      },
+      "hc0_room_target_temp": {
+        "name": "VK0 Gewenste ruimtetemp."
+      },
+      "hc0_room_temp": {
+        "name": "VK0 Werkelijke ruimtetemp."
+      },
+      "hc0_target_temp": {
+        "name": "VK0 Doeltemperatuur"
       },
       "hc1_absence": {
         "name": "VK1 Afwezigheidsstatus"

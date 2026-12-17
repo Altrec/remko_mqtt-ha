@@ -63,6 +63,9 @@
       "error_status": {
         "name": "Status błędu"
       },
+      "hc0_pump_demand": {
+        "name": "OG0 Zapotrzebowanie pompy"
+      },
       "hc1_pump_demand": {
         "name": "OG1 Zapotrzebowanie pompy"
       },
@@ -322,6 +325,25 @@
       },
       "expansion_valve": {
         "name": "Stopień otwarcia zaworu rozprężnego"
+      },
+      "hc0_op_mode": {
+        "name": "OG0 Tryb pracy",
+        "state": {
+          "0": "Nieznany",
+          "1": "Auto",
+          "2": "Ogrzewanie",
+          "3": "Czuwanie",
+          "4": "Chłodzenie"
+        }
+      },
+      "hc0_room_target_temp": {
+        "name": "OG0 Docelowa temp. pokojowa"
+      },
+      "hc0_room_temp": {
+        "name": "OG0 Rzeczywista temp. pokojowa"
+      },
+      "hc0_target_temp": {
+        "name": "OG0 Temperatura docelowa"
       },
       "hc1_absence": {
         "name": "OG1 Status nieobecności"
