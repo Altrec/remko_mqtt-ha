@@ -14,8 +14,6 @@ FIELD_MAXVALUE = 4
 FIELD_FACTOR = 5
 FIELD_ACTIVE = 6
 
-RECORD_TYPES = {"fault_record", "mode_record"}
-
 # Registers definition list
 # Format: (Entity_Key, [Register_ID, Type, Unit, Min, Max, Factor, Active], Supported_Models)
 REMKO_REGISTERS = [

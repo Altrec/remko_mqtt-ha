@@ -17,13 +17,12 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import CONF_ID, CONF_MODEL, CONF_NAME, DOMAIN
 from .diagnostic import RecordTimestamp
-from .heatpump import HeatPump
+from .heatpump import RECORD_TYPES, HeatPump
 from .remko_regs import (
     FIELD_ACTIVE,
     FIELD_REGID,
     FIELD_REGTYPE,
     FIELD_UNIT,
-    RECORD_TYPES,
     get_remko_regs,
 )
 from .timeprogram_converter import RemkoTimeProgramConverter

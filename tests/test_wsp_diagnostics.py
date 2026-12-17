@@ -27,7 +27,6 @@ from custom_components.remko_mqtt.diagnostic import (
 from custom_components.remko_mqtt.remko_regs import (
     FIELD_REGID,
     FIELD_REGTYPE,
-    RECORD_TYPES,
     REMKO_REGISTERS,
     WKF,
     WSP,
@@ -56,7 +55,7 @@ class TestDiagnostics(IsolatedAsyncioTestCase):
         self.records = {
             name: data[FIELD_REGID]
             for name, data in get_remko_regs(WSP).items()
-            if data[FIELD_REGTYPE] in RECORD_TYPES
+            if data[FIELD_REGTYPE] in heatpump.RECORD_TYPES
         }
 
     async def test_platforms(self):

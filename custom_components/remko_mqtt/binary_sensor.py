@@ -12,12 +12,11 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import CONF_ID, CONF_MODEL, CONF_NAME, DOMAIN
 from .diagnostic import RecordActive
-from .heatpump import HeatPump
+from .heatpump import RECORD_TYPES, HeatPump
 from .remko_regs import (
     FIELD_ACTIVE,
     FIELD_REGID,
     FIELD_REGTYPE,
-    RECORD_TYPES,
     get_remko_regs,
 )
 
