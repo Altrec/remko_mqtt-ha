@@ -542,6 +542,9 @@
       "absence_mode": {
         "name": "Afwezigheidsmodus"
       },
+      "dhw_once": {
+        "name": "1x SWW-opwarming"
+      },
       "heating_circ_mode": {
         "name": "Verwarmingscircuit modus"
       },

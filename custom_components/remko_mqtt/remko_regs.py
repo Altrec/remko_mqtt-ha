@@ -13,6 +13,7 @@ FIELD_MINVALUE = 3
 FIELD_MAXVALUE = 4
 FIELD_FACTOR = 5
 FIELD_ACTIVE = 6
+FIELD_ACTION = 7  # Optional action key for a toggle switch
 
 # Registers definition list
 # Format: (Entity_Key, [Register_ID, Type, Unit, Min, Max, Factor, Active], Supported_Models)
@@ -79,6 +80,7 @@ REMKO_REGISTERS = [
     ("heat_gen_status", ["5051", "binary_sensor", "", "", "", "", False], ALL),
     ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("damped_out_temp", ["5056", "sensor_temp", "ºC", "", "", "", False], ALL),
+    ("dhw_once", ["5058", "toggle_switch", "", "", "", "", True, "dhw_heating"], {WSP}),
     ("hc1_flow_rate", ["5059", "sensor_num", "l/min", "", "", "", False], ALL),
     ("dhw_demand", ["5064", "sensor_mode", "", "", "", "", False], ALL),
     ("hc1_room_humidity", ["5067", "sensor_num", "%rH", "", "", "", False], ALL),
