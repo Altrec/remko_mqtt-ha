@@ -20,35 +20,6 @@ from .timeprogram_converter import RemkoTimeProgramConverter
 
 _LOGGER = logging.getLogger(__name__)
 
-# Modified by Remko with assistance from OpenAI Codex on 2026-12-17
-# to filter invalid WSP measurements without changing targets or offsets.
-_WSP_MEASURED_TEMPERATURES = {
-    "5027",
-    "5032",
-    "5034",
-    "5036",
-    "5039",
-    "5048",
-    "5055",
-    "5056",
-    "5076",
-    "5107",
-    "5123",
-    "5124",
-    "5131",
-    "5132",
-    "5139",
-    "5145",
-    "5146",
-    "5158",
-    "5190",
-    "5466",
-    "5581",
-    "5609",
-    "5610",
-    "5612",
-}
-
 # Constants
 _KEEP_ALIVE_INTERVAL = 30  # seconds
 _WATCHDOG_TIMEOUT = 300  # 5 minutes
@@ -229,7 +200,6 @@ class HeatPump:
             if (
                 self.model == WSP
                 and reg_type == "sensor_temp"
-                and reg_id in _WSP_MEASURED_TEMPERATURES
                 and raw in (0x0BB8, 0xF448)
             ):
                 # The event handler ignores None. Clear stale readings even

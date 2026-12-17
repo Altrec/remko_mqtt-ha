@@ -1,6 +1,4 @@
-"""Added by Remko with assistance from OpenAI Codex on 2026-12-17.
-Check WSP temperature decoding, stale state removal and recovery.
-"""
+"""Check WSP temperature decoding, stale state removal and recovery."""
 
 from types import SimpleNamespace
 from unittest import IsolatedAsyncioTestCase
@@ -15,7 +13,13 @@ from custom_components.remko_mqtt.const import (
     CONF_MQTT_NODE,
 )
 from custom_components.remko_mqtt.heatpump import HeatPump
-from custom_components.remko_mqtt.remko_regs import WKF, WSP
+from custom_components.remko_mqtt.remko_regs import (
+    FIELD_REGID,
+    FIELD_REGTYPE,
+    WKF,
+    WSP,
+    get_remko_regs,
+)
 from custom_components.remko_mqtt.sensor import HeatPumpSensor
 
 
@@ -59,47 +63,33 @@ class TestWspTemperatures(IsolatedAsyncioTestCase):
                 if path == "event":
                     self.assertEqual(sensor.async_write_ha_state.call_count, 5)
 
-    def test_wsp_measurements(self):
+    def test_all_read_only_wsp_temperatures(self):
         pump = make_pump()
-        for code in (
-            "5027",
-            "5032",
-            "5034",
-            "5036",
-            "5039",
-            "5048",
-            "5055",
-            "5056",
-            "5076",
-            "5107",
-            "5123",
-            "5124",
-            "5131",
-            "5132",
-            "5139",
-            "5145",
-            "5146",
-            "5158",
-            "5190",
-            "5466",
-            "5581",
-            "5609",
-            "5610",
-            "5612",
-        ):
-            with self.subTest(code=code):
+        for name, fields in get_remko_regs(WSP).items():
+            if fields[FIELD_REGTYPE] != "sensor_temp":
+                continue
+            code = fields[FIELD_REGID]
+            with self.subTest(register=name):
                 for invalid in ("0BB8", "F448"):
                     pump._update_hpstate(code, "0190")
                     self.assertEqual(pump.get_value(code), 40.0)
                     pump._update_hpstate(code, invalid)
                     self.assertEqual(pump.get_value(code), STATE_UNKNOWN)
 
-    def test_other_models_targets_inputs_and_offsets_keep_existing_scaling(self):
-        for model, code in [(WKF, "5027"), (WSP, "5003"), (WSP, "1082"), (WSP, "5718")]:
-            with self.subTest(model=model, code=code):
-                pump = make_pump(model)
-                pump._update_hpstate(code, "0BB8")
-                self.assertEqual(pump.get_value(code), 300.0)
+    def test_wkf_and_writable_temperatures_keep_existing_scaling(self):
+        for model in (WKF, WSP):
+            for name, fields in get_remko_regs(model).items():
+                kind = fields[FIELD_REGTYPE]
+                if kind != "sensor_temp_inp" and not (
+                    model == WKF and kind == "sensor_temp"
+                ):
+                    continue
+                code = fields[FIELD_REGID]
+                for raw, expected in (("0BB8", 300.0), ("F448", -300.0)):
+                    with self.subTest(model=model, register=name, raw=raw):
+                        pump = make_pump(model)
+                        pump._update_hpstate(code, raw)
+                        self.assertEqual(pump.get_value(code), expected)
 
     def test_normal_samples_still_respect_update_interval(self):
         pump = make_pump()
