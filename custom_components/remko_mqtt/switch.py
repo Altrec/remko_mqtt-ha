@@ -16,8 +16,9 @@ from .remko_regs import FIELD_ACTIVE, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
 _LOGGER = logging.getLogger(__name__)
 
 # Constants
-_SWITCH_TYPES = {"switch"}
+_SWITCH_TYPES = {"switch", "toggle_switch"}
 _ICON_MAPPING = {
+    "dhw_once": "mdi:heat-wave",
     "absence_mode": "mdi:plane-car",
     "party_mode": "mdi:party-popper",
 }

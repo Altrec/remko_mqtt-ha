@@ -542,6 +542,9 @@
       "absence_mode": {
         "name": "Abwesenheitssmodus"
       },
+      "dhw_once": {
+        "name": "1x WW aufheizen"
+      },
       "heating_circ_mode": {
         "name": "Heizkreis Modus"
       },

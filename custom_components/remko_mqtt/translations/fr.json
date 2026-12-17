@@ -542,6 +542,9 @@
       "absence_mode": {
         "name": "Mode absence"
       },
+      "dhw_once": {
+        "name": "1x chauffage ECS"
+      },
       "heating_circ_mode": {
         "name": "Mode circuit de chauffage"
       },
