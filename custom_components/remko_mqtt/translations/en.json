@@ -408,6 +408,18 @@
       "hc1_timeprog_mode": {
         "name": "HC1 Mode"
       },
+      "hc2_actual_temp": {
+        "name": "HC2 Actual temperature"
+      },
+      "hc2_flow_temp": {
+        "name": "HC2 Flow temp."
+      },
+      "hc2_return_temp": {
+        "name": "HC2 Return temp."
+      },
+      "hc2_target_temp": {
+        "name": "HC2 Target temperature"
+      },
       "heating_actual_temp": {
         "name": "Heating water temp. (actual)"
       },
