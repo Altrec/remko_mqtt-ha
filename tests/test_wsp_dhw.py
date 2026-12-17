@@ -1,4 +1,5 @@
 """Tests for toggle switches with separate action and state registers."""
+
 import asyncio
 import json
 from types import SimpleNamespace
@@ -38,14 +39,21 @@ class TestOneTimeDHW(IsolatedAsyncioTestCase):
         values = {"5058": active}
         if bit is not None:
             values["5693"] = bit
-        await self.hp._process_message(SimpleNamespace(
-            topic=self.hp._data_topic, payload=json.dumps({"values": values}), retain=retain
-        ))
+        await self.hp._process_message(
+            SimpleNamespace(
+                topic=self.hp._data_topic,
+                payload=json.dumps({"values": values}),
+                retain=retain,
+            )
+        )
         await self.switch.async_update()
 
     def writes(self):
-        return [json.loads(c.args[2])["values"] for c in self.publish.call_args_list
-                if "values" in json.loads(c.args[2])]
+        return [
+            json.loads(c.args[2])["values"]
+            for c in self.publish.call_args_list
+            if "values" in json.loads(c.args[2])
+        ]
 
     async def test_recorded_transitions(self):
         await self.sample("00", "01")
@@ -95,7 +103,8 @@ class TestOneTimeDHW(IsolatedAsyncioTestCase):
         with patch.object(heatpump, "er") as registry:
             for names in [("dhw_heating",), ("dhw_once",), ("dhw_once", "dhw_heating")]:
                 registry.async_entries_for_config_entry.return_value = [
-                    SimpleNamespace(unique_id=f"test_{name}", disabled=False) for name in names
+                    SimpleNamespace(unique_id=f"test_{name}", disabled=False)
+                    for name in names
                 ]
                 await self.hp.build_query_list(self.hp._hass)
                 self.assertEqual(self.hp._active_regs, [5058, 5693])

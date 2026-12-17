@@ -15,7 +15,13 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
 
 from .const import CONF_FREQ, CONF_ID, CONF_MODEL, CONF_MQTT_NODE, DOMAIN
-from .remko_regs import FIELD_ACTION, FIELD_FACTOR, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
+from .remko_regs import (
+    FIELD_ACTION,
+    FIELD_FACTOR,
+    FIELD_REGID,
+    FIELD_REGTYPE,
+    get_remko_regs,
+)
 from .timeprogram_converter import RemkoTimeProgramConverter
 
 _LOGGER = logging.getLogger(__name__)
@@ -58,7 +64,10 @@ class ToggleSwitch:
     def command(self, desired: bool, state: dict) -> int | None:
         """Reserve one edge before yielding to the MQTT publisher."""
         active, bit = state[self.state_id], state[self.action_id]
-        if None in (active, bit) or time.monotonic() - self.sample_time > _WATCHDOG_TIMEOUT:
+        if (
+            None in (active, bit)
+            or time.monotonic() - self.sample_time > _WATCHDOG_TIMEOUT
+        ):
             raise HomeAssistantError("No current toggle switch feedback")
         if self.pending is not None:
             if desired == self.pending[0]:
@@ -152,7 +161,9 @@ class HeatPump:
         for name, data in self._remko_reg.items():
             if data[FIELD_REGTYPE] == "toggle_switch":
                 action = data[FIELD_ACTION]
-                toggle = ToggleSwitch(data[FIELD_REGID], self._remko_reg[action][FIELD_REGID])
+                toggle = ToggleSwitch(
+                    data[FIELD_REGID], self._remko_reg[action][FIELD_REGID]
+                )
                 self._toggles[name] = self._toggles[action] = toggle
                 self._hpstate[toggle.state_id] = self._hpstate[toggle.action_id] = None
 
@@ -167,7 +178,9 @@ class HeatPump:
             if not entry.disabled:
                 name = entry.unique_id.removeprefix(f"{self.id}_")
                 if toggle := self._toggles.get(name):
-                    current_active_regs.extend((int(toggle.state_id), int(toggle.action_id)))
+                    current_active_regs.extend(
+                        (int(toggle.state_id), int(toggle.action_id))
+                    )
                     continue
                 state_obj = hass.states.get(entry.entity_id)
                 if state_obj:
