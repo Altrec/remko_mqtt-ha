@@ -9,12 +9,13 @@ from typing import Any
 
 from homeassistant.components import mqtt
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
 
 from .const import CONF_FREQ, CONF_ID, CONF_MODEL, CONF_MQTT_NODE, DOMAIN
-from .remko_regs import FIELD_FACTOR, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
+from .remko_regs import WSP, FIELD_FACTOR, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
 from .timeprogram_converter import RemkoTimeProgramConverter
 
 _LOGGER = logging.getLogger(__name__)
@@ -195,12 +196,22 @@ class HeatPump:
                     factor = 1
                 self._hpstate[reg_id] = int(value, 16) * factor
         elif reg_type in ("sensor_temp", "sensor_temp_inp"):
+            raw = int(value, 16)
+            if (
+                self.model == WSP
+                and reg_type == "sensor_temp"
+                and raw in (0x0BB8, 0xF448)
+            ):
+                # The event handler ignores None. Clear stale readings even
+                # inside the update interval and accept the next valid sample.
+                self._hpstate[reg_id] = STATE_UNKNOWN
+                self._reg_time.pop(reg_id, None)
+                return
             if (
                 reg_id not in self._reg_time
                 or time.time() - self._reg_time[reg_id] > self._freq
             ):
                 self._reg_time[reg_id] = time.time()
-                raw = int(value, 16)
                 self._hpstate[reg_id] = (raw - 0x10000 if raw >= 0x8000 else raw) / 10.0
         elif reg_type in ("sensor_mode", "select_input"):
             self._hpstate[reg_id] = int(value, 16)
