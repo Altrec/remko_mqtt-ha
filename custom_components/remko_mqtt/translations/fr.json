@@ -326,6 +326,25 @@
       "expansion_valve": {
         "name": "Degré d'ouvert. vanne détente"
       },
+      "hc0_op_mode": {
+        "name": "CC0 Mode de fonctionnement",
+        "state": {
+          "0": "Inconnu",
+          "1": "Auto",
+          "2": "Chauffage",
+          "3": "Veille",
+          "4": "Refroidissement"
+        }
+      },
+      "hc0_room_target_temp": {
+        "name": "CC0 Temp. ambiante consigne"
+      },
+      "hc0_room_temp": {
+        "name": "CC0 Temp. ambiante réelle"
+      },
+      "hc0_target_temp": {
+        "name": "CC0 Température cible"
+      },
       "hc1_absence": {
         "name": "CC1 Statut d'absence"
       },
@@ -362,16 +381,6 @@
       "hc1_mixer_status": {
         "name": "CC1 Statut mélangeur"
       },
-      "hc0_op_mode": {
-        "name": "CC0 Mode de fonctionnement",
-        "state": {
-          "0": "Inconnu",
-          "1": "Auto",
-          "2": "Chauffage",
-          "3": "Veille",
-          "4": "Refroidissement"
-        }
-      },
       "hc1_op_mode": {
         "name": "CC1 Mode de fonctionnement",
         "state": {
@@ -403,14 +412,8 @@
       "hc1_room_humidity": {
         "name": "CC1 Humidité réelle"
       },
-      "hc0_room_target_temp": {
-        "name": "CC0 Temp. ambiante consigne"
-      },
       "hc1_room_target_temp": {
         "name": "CC1 Temp. ambiante consigne"
-      },
-      "hc0_room_temp": {
-        "name": "CC0 Temp. ambiante réelle"
       },
       "hc1_room_temp": {
         "name": "CC1 Temp. ambiante réelle"
@@ -420,9 +423,6 @@
       },
       "hc1_setpoint_offset": {
         "name": "CC1 Décalage consigne"
-      },
-      "hc0_target_temp": {
-        "name": "CC0 Température cible"
       },
       "hc1_target_temp": {
         "name": "CC1 Température cible"

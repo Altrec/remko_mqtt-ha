@@ -1,5 +1,3 @@
-<!-- Added by Remko with assistance from OpenAI Codex on 2026-12-17 to document WSP HC0 monitoring. -->
-
 # Monitoring the WSP unmixed heating circuit (HC0)
 
 On the Remko MQTT device page, open the disabled entities and enable the

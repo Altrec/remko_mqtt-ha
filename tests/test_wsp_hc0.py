@@ -1,6 +1,4 @@
-"""Added by Remko with assistance from OpenAI Codex on 2026-12-17.
-Check WSP unmixed heating circuit entities and translations.
-"""
+"""Check WSP unmixed heating circuit entities and translations."""
 
 import json
 from pathlib import Path

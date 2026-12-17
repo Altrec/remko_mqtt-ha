@@ -326,6 +326,25 @@
       "expansion_valve": {
         "name": "Stopień otwarcia zaworu rozprężnego"
       },
+      "hc0_op_mode": {
+        "name": "OG0 Tryb pracy",
+        "state": {
+          "0": "Nieznany",
+          "1": "Auto",
+          "2": "Ogrzewanie",
+          "3": "Czuwanie",
+          "4": "Chłodzenie"
+        }
+      },
+      "hc0_room_target_temp": {
+        "name": "OG0 Docelowa temp. pokojowa"
+      },
+      "hc0_room_temp": {
+        "name": "OG0 Rzeczywista temp. pokojowa"
+      },
+      "hc0_target_temp": {
+        "name": "OG0 Temperatura docelowa"
+      },
       "hc1_absence": {
         "name": "OG1 Status nieobecności"
       },
@@ -362,16 +381,6 @@
       "hc1_mixer_status": {
         "name": "OG1 Status mieszacza"
       },
-      "hc0_op_mode": {
-        "name": "OG0 Tryb pracy",
-        "state": {
-          "0": "Nieznany",
-          "1": "Auto",
-          "2": "Ogrzewanie",
-          "3": "Czuwanie",
-          "4": "Chłodzenie"
-        }
-      },
       "hc1_op_mode": {
         "name": "OG1 Tryb pracy",
         "state": {
@@ -403,14 +412,8 @@
       "hc1_room_humidity": {
         "name": "OG1 Rzeczywista wilgotność"
       },
-      "hc0_room_target_temp": {
-        "name": "OG0 Docelowa temp. pokojowa"
-      },
       "hc1_room_target_temp": {
         "name": "OG1 Docelowa temp. pokojowa"
-      },
-      "hc0_room_temp": {
-        "name": "OG0 Rzeczywista temp. pokojowa"
       },
       "hc1_room_temp": {
         "name": "OG1 Rzeczywista temp. pokojowa"
@@ -420,9 +423,6 @@
       },
       "hc1_setpoint_offset": {
         "name": "OG1 Przesunięcie wartości zadanej"
-      },
-      "hc0_target_temp": {
-        "name": "OG0 Temperatura docelowa"
       },
       "hc1_target_temp": {
         "name": "OG1 Temperatura docelowa"

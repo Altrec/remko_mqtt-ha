@@ -67,7 +67,6 @@ REMKO_REGISTERS = [
     ("hp_mode", ["5006", "sensor_mode", "", "", "", "", False], ALL),
     ("circulation_temp", ["5027", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("out_temp", ["5032", "sensor_temp", "ºC", "", "", "", True], ALL),
-    # Added by Remko with assistance from OpenAI Codex on 2026-12-17 for WSP HC0 monitoring.
     ("hc0_target_temp", ["5033", "sensor_temp", "ºC", "", "", "", False], {WSP}),
     ("actual_temp", ["5034", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("hc1_target_temp", ["5035", "sensor_temp", "ºC", "", "", "", False], ALL),
@@ -78,8 +77,8 @@ REMKO_REGISTERS = [
     ("hc1_pump_speed_abs", ["5044", "sensor_num", "rpm", "", "", "", False], ALL),
     ("hc1_room_temp", ["5048", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("hp_state", ["5049", "sensor_mode", "", "", "", "", False], ALL),
-    ("heat_gen_status", ["5051", "binary_sensor", "", "", "", "", False], ALL),
     ("hc0_room_temp", ["5050", "sensor_temp", "ºC", "", "", "", False], {WSP}),
+    ("heat_gen_status", ["5051", "binary_sensor", "", "", "", "", False], ALL),
     ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("damped_out_temp", ["5056", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("hc1_flow_rate", ["5059", "sensor_num", "l/min", "", "", "", False], ALL),

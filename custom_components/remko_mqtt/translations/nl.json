@@ -326,6 +326,25 @@
       "expansion_valve": {
         "name": "Openingsgraad expansieventiel"
       },
+      "hc0_op_mode": {
+        "name": "VK0 Bedrijfsmodus",
+        "state": {
+          "0": "Onbekend",
+          "1": "Auto",
+          "2": "Verwarmen",
+          "3": "Stand-by",
+          "4": "Koelen"
+        }
+      },
+      "hc0_room_target_temp": {
+        "name": "VK0 Gewenste ruimtetemp."
+      },
+      "hc0_room_temp": {
+        "name": "VK0 Werkelijke ruimtetemp."
+      },
+      "hc0_target_temp": {
+        "name": "VK0 Doeltemperatuur"
+      },
       "hc1_absence": {
         "name": "VK1 Afwezigheidsstatus"
       },
@@ -362,16 +381,6 @@
       "hc1_mixer_status": {
         "name": "VK1 Mengklepstatus"
       },
-      "hc0_op_mode": {
-        "name": "VK0 Bedrijfsmodus",
-        "state": {
-          "0": "Onbekend",
-          "1": "Auto",
-          "2": "Verwarmen",
-          "3": "Stand-by",
-          "4": "Koelen"
-        }
-      },
       "hc1_op_mode": {
         "name": "VK1 Bedrijfsmodus",
         "state": {
@@ -403,14 +412,8 @@
       "hc1_room_humidity": {
         "name": "VK1 Werkelijke luchtvochtigheid"
       },
-      "hc0_room_target_temp": {
-        "name": "VK0 Gewenste ruimtetemp."
-      },
       "hc1_room_target_temp": {
         "name": "VK1 Gewenste ruimtetemp."
-      },
-      "hc0_room_temp": {
-        "name": "VK0 Werkelijke ruimtetemp."
       },
       "hc1_room_temp": {
         "name": "VK1 Werkelijke ruimtetemp."
@@ -420,9 +423,6 @@
       },
       "hc1_setpoint_offset": {
         "name": "VK1 Instelpunt offset"
-      },
-      "hc0_target_temp": {
-        "name": "VK0 Doeltemperatuur"
       },
       "hc1_target_temp": {
         "name": "VK1 Doeltemperatuur"
