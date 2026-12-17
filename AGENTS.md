@@ -21,7 +21,7 @@ custom_components/remko_mqtt/
 ├── switch.py                   # Switch entities
 ├── timeprogram_converter.py    # Hex <-> JSON converter for Remko time programs
 └── translations/
-    ├── cz.json
+    ├── cs.json
     ├── de.json
     ├── en.json
     ├── fr.json
@@ -38,7 +38,7 @@ custom_components/remko_mqtt/
   - Keep `REMKO_REGISTERS` **strictly sorted by `reg_id`**.
   - Do **not** reintroduce removed helpers or mappings (`MODE_KEY_MAPS`, `get_mode_key`, `get_mode_int_from_key`, or register-to-key mapping tables).
 - **Native HA translations (`translations/*.json`):**
-  - `CONF_LANGUAGE` has been completely removed; all localization is handled natively by Home Assistant across `cz.json`, `de.json`, `en.json`, `fr.json`, `it.json`, `nl.json`, and `pl.json`.
+  - `CONF_LANGUAGE` has been completely removed; all localization is handled natively by Home Assistant across `cs.json`, `de.json`, `en.json`, `fr.json`, `it.json`, `nl.json`, and `pl.json`.
   - Entities use `_attr_has_entity_name = True` and `_attr_translation_key = "<entity_key>"`. Do not hardcode display strings in Python code.
   - Keep entries in all translation files **sorted alphabetically** and structurally in sync across all 7 languages.
 - **Async & Event Handling:**

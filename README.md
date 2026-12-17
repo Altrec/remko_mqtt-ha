@@ -46,6 +46,7 @@ Make sure you see proper mqtt messages from the heatpump in a MQTT-Explorer befo
 Debug messages are not yet fully implemented.
 
 # Features and Limitations
+- [WSP diagnostics](docs/wsp-diagnostics.md) include 31 optional condition sensors and their last-change timestamps.
 - Allows control over the heatpump
 - Only a basic set of sensors is active initially; additional sensors can be enabled by the user in Home Assistant
 - When enabling additional sensors, check yourself whether your heat pump can provide the data (for example, in case of a second heating circuit), as not all sensors necessarily deliver values
