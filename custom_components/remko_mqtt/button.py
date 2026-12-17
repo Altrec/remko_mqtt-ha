@@ -12,7 +12,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import CONF_ID, CONF_NAME, CONF_MODEL, DOMAIN
 from .heatpump import HeatPump
-from .remko_regs import FIELD_ACTIVE, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
+from .remko_regs import WSP, FIELD_ACTIVE, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -124,4 +124,8 @@ class HeatPumpButton(ButtonEntity):
     async def async_press(self) -> None:
         """Handle button press by sending action command via MQTT."""
         _LOGGER.debug("Button pressed: %s", self._reg_name)
+        # Modified by Remko with assistance from OpenAI Codex on 2026-12-17 for WSP one-time DHW control.
+        if self._reg_name == "dhw_heating" and self._heatpump.model == WSP:
+            await self._heatpump.set_dhw_once(True)
+            return
         await self._heatpump.send_mqtt_reg(self._reg_name, 0)

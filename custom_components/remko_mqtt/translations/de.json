@@ -539,6 +539,9 @@
       }
     },
     "switch": {
+      "dhw_once": {
+        "name": "1x WW aufheizen"
+      },
       "absence_mode": {
         "name": "Abwesenheitssmodus"
       },

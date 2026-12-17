@@ -539,6 +539,9 @@
       }
     },
     "switch": {
+      "dhw_once": {
+        "name": "1x ohřev TV"
+      },
       "absence_mode": {
         "name": "Režim nepřítomnosti"
       },

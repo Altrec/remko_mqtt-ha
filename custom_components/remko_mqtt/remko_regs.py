@@ -143,6 +143,8 @@ REMKO_REGISTERS = [
     ("condensing_pressure", ["5614", "sensor_num", "bar", "", "", "", False], ALL),
     ("expansion_valve", ["5615", "sensor_num", "%", "", "", "", False], ALL),
     ("compressor_status", ["5625", "binary_sensor", "", "", "", "", False], ALL),
+    # Modified by Remko with assistance from OpenAI Codex on 2026-12-17 for WSP one-time DHW control.
+    ("dhw_once", ["5058", "switch", "", "", "", "", True], {WSP}),
     ("dhw_heating", ["5693", "action", "", "", "", "", False], ALL),
     ("hc1_hvac_mode", ["5711", "sensor_mode", "", "", "", "", False], ALL),
     ("hc1_setpoint_offset", ["5718", "sensor_temp", "ºC", "", "", "", False], ALL),

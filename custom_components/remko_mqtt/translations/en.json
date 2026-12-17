@@ -539,6 +539,9 @@
       }
     },
     "switch": {
+      "dhw_once": {
+        "name": "1x DHW heating"
+      },
       "absence_mode": {
         "name": "Absence mode"
       },

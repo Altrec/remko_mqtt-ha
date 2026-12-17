@@ -539,6 +539,9 @@
       }
     },
     "switch": {
+      "dhw_once": {
+        "name": "1x riscaldamento ACS"
+      },
       "absence_mode": {
         "name": "Modalità Assenza"
       },

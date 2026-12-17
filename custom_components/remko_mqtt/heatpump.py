@@ -1,5 +1,7 @@
 """Remko MQTT heat pump main code."""
 
+# Modified by Remko with assistance from OpenAI Codex on 2026-12-17 for WSP one-time DHW control.
+import asyncio
 from collections.abc import Callable
 from datetime import timedelta
 import json
@@ -10,11 +12,12 @@ from typing import Any
 from homeassistant.components import mqtt
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
 
 from .const import CONF_FREQ, CONF_ID, CONF_MODEL, CONF_MQTT_NODE, DOMAIN
-from .remko_regs import FIELD_FACTOR, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
+from .remko_regs import WSP, FIELD_FACTOR, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
 from .timeprogram_converter import RemkoTimeProgramConverter
 
 _LOGGER = logging.getLogger(__name__)
@@ -33,6 +36,8 @@ class HeatPump:
         # Core HomeAssistant references
         self._hass = hass
         self._entry = entry
+        self._dhw_lock = asyncio.Lock()
+        self._dhw_reply: asyncio.Future[tuple[bool, int]] | None = None
 
         # Device identification
         self._domain = DOMAIN
@@ -98,7 +103,7 @@ class HeatPump:
         for name, data in self._remko_reg.items():
             reg_id = data[FIELD_REGID]
             self._reg_name[reg_id] = name
-            self._hpstate[reg_id] = "unknown"
+            self._hpstate[reg_id] = None if reg_id == "5058" else "unknown"
 
     async def build_query_list(self, hass: HomeAssistant) -> None:
         """Check entity registry for entity state (enabled/disabled) and build query list."""
@@ -109,6 +114,10 @@ class HeatPump:
 
         for entry in entries:
             if not entry.disabled:
+                # Unavailable entities lose remko_code before the first reply.
+                if self.model == WSP and entry.unique_id == f"{self.id}_dhw_once":
+                    current_active_regs.append(5058)
+                    continue
                 state_obj = hass.states.get(entry.entity_id)
                 if state_obj:
                     remko_code = state_obj.attributes.get("remko_code")
@@ -148,6 +157,13 @@ class HeatPump:
             self._last_time = time.time()
             json_dict = json.loads(message.payload.strip()).get("values", {})
 
+            reply = self._dhw_reply
+            if reply is not None and not reply.done() and not message.retain:
+                state = json_dict.get("5058")
+                bit = json_dict.get("5693")
+                if state in ("00", "01") and bit in ("00", "01"):
+                    reply.set_result((state == "01", int(bit)))
+
             for register_id, value in json_dict.items():
                 if register_id in self._reg_name:
                     self._update_hpstate(register_id, value)
@@ -167,7 +183,9 @@ class HeatPump:
         _LOGGER.debug("[%s] Register %s: %s", self._id, reg_id, value)
         reg_type = self._remko_reg[self._reg_name[reg_id]][FIELD_REGTYPE]
 
-        if reg_type == "switch":
+        if reg_id == "5058":
+            self._hpstate[reg_id] = value == "01" if value in ("00", "01") else None
+        elif reg_type == "switch":
             self._hpstate[reg_id] = int(value, 16) > 0
         elif reg_type == "timeprogram":
             self._hpstate[reg_id] = RemkoTimeProgramConverter.hex_to_timeprogram(value)
@@ -281,6 +299,38 @@ class HeatPump:
     def update_state(self, command: str, state_command: str) -> None:
         """Send MQTT message to heat pump."""
         _LOGGER.debug("update_state: %s %s", command, state_command)
+
+    async def set_dhw_once(self, active: bool) -> None:
+        """Serialize WSP requests. Never resend an unconfirmed toggle."""
+        async with self._dhw_lock:
+            current, bit = await self._read_dhw_once()
+            if current == active:
+                return
+
+            # 5693 is an edge, not the desired state. Only 5058 reports activity.
+            target = 1 - bit
+            await self.send_mqtt_reg("dhw_heating", target)
+            for delay in (1, 2, 4, 8):
+                await asyncio.sleep(delay)
+                if await self._read_dhw_once() == (active, target):
+                    return
+            raise HomeAssistantError("REMKO did not confirm the requested DHW state")
+
+    async def _read_dhw_once(self) -> tuple[bool, int]:
+        """Require both bits in one fresh, non-retained controller reply."""
+        reply = asyncio.get_running_loop().create_future()
+        self._dhw_reply = reply
+        try:
+            registers = sorted(set(self._active_regs) | {5058, 5693})
+            payload = json.dumps({"FORCE_RESPONSE": True, "query_list": registers})
+            await mqtt.async_publish(
+                self._hass, self._cmd_topic, payload, qos=2, retain=False
+            )
+            return await asyncio.wait_for(reply, 6)
+        except TimeoutError as err:
+            raise HomeAssistantError("No fresh REMKO DHW status received") from err
+        finally:
+            self._dhw_reply = None
 
     async def send_mqtt_reg(self, reg_name: str, value: Any) -> None:
         """Send register value to heat pump via MQTT."""

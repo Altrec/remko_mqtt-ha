@@ -17,7 +17,9 @@ _LOGGER = logging.getLogger(__name__)
 
 # Constants
 _SWITCH_TYPES = {"switch"}
+# Modified by Remko with assistance from OpenAI Codex on 2026-12-17 for WSP one-time DHW control.
 _ICON_MAPPING = {
+    "dhw_once": "mdi:heat-wave",
     "absence_mode": "mdi:plane-car",
     "party_mode": "mdi:party-popper",
 }
@@ -154,11 +156,17 @@ class HeatPumpSwitch(SwitchEntity):
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Turn the switch on by writing to the device via MQTT."""
         _LOGGER.debug("Turning on switch: %s", self._reg_name)
+        if self._reg_name == "dhw_once":
+            await self._heatpump.set_dhw_once(True)
+            return
         await self._heatpump.send_mqtt_reg(self._reg_name, 1)
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Turn the switch off by writing to the device via MQTT."""
         _LOGGER.debug("Turning off switch: %s", self._reg_name)
+        if self._reg_name == "dhw_once":
+            await self._heatpump.set_dhw_once(False)
+            return
         await self._heatpump.send_mqtt_reg(self._reg_name, 0)
 
     def _convert_to_bool(self, value: Any) -> bool:

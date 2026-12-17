@@ -539,6 +539,9 @@
       }
     },
     "switch": {
+      "dhw_once": {
+        "name": "1x podgrzewanie CWU"
+      },
       "absence_mode": {
         "name": "Tryb nieobecności"
       },
