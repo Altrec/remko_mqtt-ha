@@ -408,6 +408,18 @@
       "hc1_timeprog_mode": {
         "name": "CR1 Modalità"
       },
+      "hc2_actual_temp": {
+        "name": "CR2 Temperatura attuale"
+      },
+      "hc2_flow_temp": {
+        "name": "CR2 Temp. mandata"
+      },
+      "hc2_return_temp": {
+        "name": "CR2 Temp. ritorno"
+      },
+      "hc2_target_temp": {
+        "name": "CR2 Temperatura impostata"
+      },
       "heating_actual_temp": {
         "name": "Temp. Produzione"
       },

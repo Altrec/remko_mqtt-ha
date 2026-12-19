@@ -408,6 +408,18 @@
       "hc1_timeprog_mode": {
         "name": "TO1 Režim"
       },
+      "hc2_actual_temp": {
+        "name": "TO2 Skutečná teplota"
+      },
+      "hc2_flow_temp": {
+        "name": "TO2 Tepl. přívodu"
+      },
+      "hc2_return_temp": {
+        "name": "TO2 Tepl. zpátečky"
+      },
+      "hc2_target_temp": {
+        "name": "TO2 Cílová teplota"
+      },
       "heating_actual_temp": {
         "name": "Tepl. topné vody (skut. hodn.)"
       },
