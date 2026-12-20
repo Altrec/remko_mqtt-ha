@@ -8,8 +8,9 @@ from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import Event, HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
-from .const import CONF_ID, DOMAIN, ENTITY_VER
+from .const import CONF_ID, CONF_MODEL, DOMAIN, ENTITY_VER
 from .heatpump import HeatPump
+from .remko_regs import WSP
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -57,6 +58,33 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
         )
 
         hass.config_entries.async_update_entry(config_entry, version=ENTITY_VER)
+
+    if config_entry.version == ENTITY_VER and config_entry.minor_version < 2:
+        model = config_entry.options.get(CONF_MODEL, config_entry.data.get(CONF_MODEL))
+        if model == WSP:
+            pump = config_entry.data[CONF_ID]
+            retired = {
+                ("number", "heating_power_limit_reduced"),
+                ("number", "heating_power_limit_normal"),
+                ("sensor", "errorcode_outdoor"),
+                ("sensor", "air_temp_mod"),
+                ("sensor", "errorcode_indoor"),
+                ("sensor", "compressor_frequency"),
+                ("sensor", "errorcode"),
+            }
+            targets = {(domain, f"{pump}_{key}") for domain, key in retired}
+            registry = er.async_get(hass)
+            entries = er.async_entries_for_config_entry(registry, config_entry.entry_id)
+            for entity in list(entries):
+                if (
+                    entity.platform == DOMAIN
+                    and (entity.domain, entity.unique_id) in targets
+                    and entity.disabled_by == er.RegistryEntryDisabler.INTEGRATION
+                    and not entity.name
+                ):
+                    registry.async_remove(entity.entity_id)
+                    _LOGGER.info("Removed obsolete WSP entity %s", entity.entity_id)
+        hass.config_entries.async_update_entry(config_entry, minor_version=2)
     return True
 
 

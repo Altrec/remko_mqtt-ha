@@ -37,12 +37,12 @@ REMKO_REGISTERS = [
     (
         "heating_power_limit_reduced",
         ["1566", "sensor_percent_inp", "%", 30, 100, "", False],
-        ALL,
+        {WKF},
     ),
     (
         "heating_power_limit_normal",
         ["1576", "sensor_percent_inp", "%", 30, 100, "", False],
-        ALL,
+        {WKF},
     ),
     ("hc2_room_control", ["1757", "select_input", "", "", "", "", False], ALL),
     ("timeprogram_hc_a", ["1785", "timeprogram", "", "", "", "", False], ALL),
@@ -86,7 +86,7 @@ REMKO_REGISTERS = [
     ("hc1_power", ["5071", "sensor_num", "kW", "", "", "", False], ALL),
     ("source_outlet_temp", ["5076", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("hc1_room_target_temp", ["5077", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("errorcode_outdoor", ["5078", "sensor_err", "", "", "", "", False], ALL),
+    ("errorcode_outdoor", ["5078", "sensor_err", "", "", "", "", False], {WKF}),
     (
         "heat_water_temp_req",
         ["5085", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False],
@@ -105,7 +105,7 @@ REMKO_REGISTERS = [
     ("hp_flow_temp", ["5132", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("circulation_demand", ["5133", "sensor_mode", "", "", "", "", False], ALL),
     ("liquid_temp", ["5139", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("air_temp_mod", ["5145", "sensor_temp", "ºC", "", "", "", False], ALL),
+    ("air_temp_mod", ["5145", "sensor_temp", "ºC", "", "", "", False], {WKF}),
     ("discharge_temp", ["5146", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("hc1_room_climate", ["5148", "sensor_mode", "", "", "", "", False], ALL),
     ("circulation_pump", ["5151", "binary_sensor", "", "", "", "", False], ALL),
@@ -115,8 +115,8 @@ REMKO_REGISTERS = [
     ("switch_valve", ["5162", "binary_sensor", "", "", "", "", False], ALL),
     ("energy_provider_signal", ["5174", "sensor_mode", "", "", "", "", False], ALL),
     ("heating_actual_temp", ["5190", "sensor_temp", "ºC", "", "", "", True], ALL),
-    ("errorcode_indoor", ["5204", "sensor_err", "", "", "", "", False], ALL),
-    ("compressor_frequency", ["5205", "sensor_freq", "Hz", "", "", "", False], ALL),
+    ("errorcode_indoor", ["5204", "sensor_err", "", "", "", "", False], {WKF}),
+    ("compressor_frequency", ["5205", "sensor_freq", "Hz", "", "", "", False], {WKF}),
     ("pid_status", ["5213", "sensor_num", "%", "", "", "", False], {WKF}),
     ("power_own_use", ["5231", "sensor_el", "W", "", "", "", False], ALL),
     ("el_consumption", ["5320", "sensor_el", "W", "", "", "", False], ALL),
@@ -152,7 +152,7 @@ REMKO_REGISTERS = [
     ("compressor_starts", ["5822", "sensor_counter", "", 0, 65535, "", False], ALL),
     ("compressor_hours", ["5824", "sensor_counter", "h", 0, "", "", False], ALL),
     ("refrigerant", ["5891", "sensor_mode", "", "", "", "", False], ALL),
-    ("errorcode", ["5892", "sensor_err", "", "", "", "", False], ALL),
+    ("errorcode", ["5892", "sensor_err", "", "", "", "", False], {WKF}),
 ]
 
 

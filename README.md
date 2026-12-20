@@ -51,6 +51,19 @@ Debug messages are not yet fully implemented.
 - When enabling additional sensors, check yourself whether your heat pump can provide the data (for example, in case of a second heating circuit), as not all sensors necessarily deliver values
 - Only works with software versions 4.26+ (earlier version are not yet tested)
 
+## WSP register availability
+
+WSP does not expose these WKF controls and sensors:
+
+| Registers | Function |
+| --- | --- |
+| 1566, 1576 | Reduced and normal heating capacity limits |
+| 5078, 5204, 5892 | Outdoor, indoor and general WKF error codes |
+| 5145 | Module air temperature |
+| 5205 | Compressor frequency |
+
+When upgrading, the integration removes these entries from the WSP entity registry only if the integration disabled them and they have no custom name. Enabled, user-disabled or renamed entries can remain in the registry without receiving updates. Check dashboards and automations that reference them. WKF discovery is unchanged.
+
 # Contributing
 Contributions are welcome! If you'd like to contribute, feel free to pick up anything on the current [GitHub issues](https://github.com/Altrec/remko_mqtt-ha/issues) list!
 The naming, translation and grouping of registers can be improved, your input is appreciated. Most of it is in the [remko_regs.py](https://github.com/Altrec/remko_mqtt-ha/blob/master/custom_components/remko_mqtt/remko_regs.py)  
