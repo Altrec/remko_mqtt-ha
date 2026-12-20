@@ -115,6 +115,15 @@
       "hc1_fixed_temp_req": {
         "name": "CR1 Temperatura fissa"
       },
+      "hc2_fixed_temp_req": {
+        "name": "CR2 Temperatura fissa"
+      },
+      "hc3_fixed_temp_req": {
+        "name": "CR3 Temperatura fissa"
+      },
+      "hc4_fixed_temp_req": {
+        "name": "CR4 Temperatura fissa"
+      },
       "heat_water_temp_req": {
         "name": "Richiesta temp. acqua risc."
       },
@@ -181,6 +190,13 @@
           "7": "Sonda ambiente & Easy Control EC-1"
         }
       },
+      "hc2_heating_circ_mode": {
+        "name": "CR2 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
       "hc2_room_control": {
         "name": "CR2 Regolatore temp. ambiente",
         "state": {
@@ -192,6 +208,20 @@
           "5": "Sonda ambiente",
           "6": "Easy Control EC-1",
           "7": "Sonda ambiente & Easy Control EC-1"
+        }
+      },
+      "hc3_heating_circ_mode": {
+        "name": "CR3 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
+      "hc4_heating_circ_mode": {
+        "name": "CR4 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
         }
       },
       "main_mode": {

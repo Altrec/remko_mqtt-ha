@@ -115,6 +115,15 @@
       "hc1_fixed_temp_req": {
         "name": "VK1 Vaste temperatuur"
       },
+      "hc2_fixed_temp_req": {
+        "name": "VK2 Vaste temperatuur"
+      },
+      "hc3_fixed_temp_req": {
+        "name": "VK3 Vaste temperatuur"
+      },
+      "hc4_fixed_temp_req": {
+        "name": "VK4 Vaste temperatuur"
+      },
       "heat_water_temp_req": {
         "name": "Gewenste verwarmingswatertemp."
       },
@@ -181,6 +190,13 @@
           "7": "Ruimtesensor & Easy Control EC-1"
         }
       },
+      "hc2_heating_circ_mode": {
+        "name": "VK2 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
       "hc2_room_control": {
         "name": "VK2 Afstandsbediening",
         "state": {
@@ -192,6 +208,20 @@
           "5": "Ruimtesensor",
           "6": "Easy Control EC-1",
           "7": "Ruimtesensor & Easy Control EC-1"
+        }
+      },
+      "hc3_heating_circ_mode": {
+        "name": "VK3 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
+      "hc4_heating_circ_mode": {
+        "name": "VK4 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
         }
       },
       "main_mode": {

@@ -115,6 +115,15 @@
       "hc1_fixed_temp_req": {
         "name": "OG1 Stała temperatura"
       },
+      "hc2_fixed_temp_req": {
+        "name": "OG2 Stała temperatura"
+      },
+      "hc3_fixed_temp_req": {
+        "name": "OG3 Stała temperatura"
+      },
+      "hc4_fixed_temp_req": {
+        "name": "OG4 Stała temperatura"
+      },
       "heat_water_temp_req": {
         "name": "Żądana temp. wody grzewczej"
       },
@@ -181,6 +190,13 @@
           "7": "Czujnik pokojowy & Easy Control EC-1"
         }
       },
+      "hc2_heating_circ_mode": {
+        "name": "OG2 Tryb ogrzewania",
+        "state": {
+          "0": "Krzywa grzewcza",
+          "1": "Stała temperatura"
+        }
+      },
       "hc2_room_control": {
         "name": "OG2 Jednostka pokojowa",
         "state": {
@@ -192,6 +208,20 @@
           "5": "Czujnik pokojowy",
           "6": "Easy Control EC-1",
           "7": "Czujnik pokojowy & Easy Control EC-1"
+        }
+      },
+      "hc3_heating_circ_mode": {
+        "name": "OG3 Tryb ogrzewania",
+        "state": {
+          "0": "Krzywa grzewcza",
+          "1": "Stała temperatura"
+        }
+      },
+      "hc4_heating_circ_mode": {
+        "name": "OG4 Tryb ogrzewania",
+        "state": {
+          "0": "Krzywa grzewcza",
+          "1": "Stała temperatura"
         }
       },
       "main_mode": {

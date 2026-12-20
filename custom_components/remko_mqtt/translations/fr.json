@@ -115,6 +115,15 @@
       "hc1_fixed_temp_req": {
         "name": "CC1 Température fixe"
       },
+      "hc2_fixed_temp_req": {
+        "name": "CC2 Température fixe"
+      },
+      "hc3_fixed_temp_req": {
+        "name": "CC3 Température fixe"
+      },
+      "hc4_fixed_temp_req": {
+        "name": "CC4 Température fixe"
+      },
       "heat_water_temp_req": {
         "name": "Consigne temp. eau de chauffage"
       },
@@ -181,6 +190,13 @@
           "7": "Capteur de chambre & Easy Control EC-1"
         }
       },
+      "hc2_heating_circ_mode": {
+        "name": "CC2 Mode de chauffage",
+        "state": {
+          "0": "Courbe de chauffe",
+          "1": "Température fixe"
+        }
+      },
       "hc2_room_control": {
         "name": "CC2 Climatiseur ambiant",
         "state": {
@@ -192,6 +208,20 @@
           "5": "Capteur de chambre",
           "6": "Easy Control EC-1",
           "7": "Capteur de chambre & Easy Control EC-1"
+        }
+      },
+      "hc3_heating_circ_mode": {
+        "name": "CC3 Mode de chauffage",
+        "state": {
+          "0": "Courbe de chauffe",
+          "1": "Température fixe"
+        }
+      },
+      "hc4_heating_circ_mode": {
+        "name": "CC4 Mode de chauffage",
+        "state": {
+          "0": "Courbe de chauffe",
+          "1": "Température fixe"
         }
       },
       "main_mode": {

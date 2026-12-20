@@ -115,6 +115,15 @@
       "hc1_fixed_temp_req": {
         "name": "HK1 Festwerttemperatur"
       },
+      "hc2_fixed_temp_req": {
+        "name": "HK2 Festwerttemperatur"
+      },
+      "hc3_fixed_temp_req": {
+        "name": "HK3 Festwerttemperatur"
+      },
+      "hc4_fixed_temp_req": {
+        "name": "HK4 Festwerttemperatur"
+      },
       "heat_water_temp_req": {
         "name": "Heizwasser soll"
       },
@@ -181,6 +190,13 @@
           "7": "Raumsensor & Easy Control EC-1"
         }
       },
+      "hc2_heating_circ_mode": {
+        "name": "HK2 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
       "hc2_room_control": {
         "name": "HK2 Raumkontrolle",
         "state": {
@@ -192,6 +208,20 @@
           "5": "Raumsensor",
           "6": "Easy Control EC-1",
           "7": "Raumsensor & Easy Control EC-1"
+        }
+      },
+      "hc3_heating_circ_mode": {
+        "name": "HK3 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
+      "hc4_heating_circ_mode": {
+        "name": "HK4 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
         }
       },
       "main_mode": {

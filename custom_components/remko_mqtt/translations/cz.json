@@ -115,6 +115,15 @@
       "hc1_fixed_temp_req": {
         "name": "TO1 Pevná teplota"
       },
+      "hc2_fixed_temp_req": {
+        "name": "TO2 Pevná teplota"
+      },
+      "hc3_fixed_temp_req": {
+        "name": "TO3 Pevná teplota"
+      },
+      "hc4_fixed_temp_req": {
+        "name": "TO4 Pevná teplota"
+      },
       "heat_water_temp_req": {
         "name": "Požadovaná tepl. topné vody"
       },
@@ -181,6 +190,13 @@
           "7": "Prostorové čidlo & Easy Control EC-1"
         }
       },
+      "hc2_heating_circ_mode": {
+        "name": "TO2 Režim vytápění",
+        "state": {
+          "0": "Topná křivka",
+          "1": "Pevná teplota"
+        }
+      },
       "hc2_room_control": {
         "name": "TO2 Prostorová jednotka",
         "state": {
@@ -192,6 +208,20 @@
           "5": "Prostorové čidlo",
           "6": "Easy Control EC-1",
           "7": "Prostorové čidlo & Easy Control EC-1"
+        }
+      },
+      "hc3_heating_circ_mode": {
+        "name": "TO3 Režim vytápění",
+        "state": {
+          "0": "Topná křivka",
+          "1": "Pevná teplota"
+        }
+      },
+      "hc4_heating_circ_mode": {
+        "name": "TO4 Režim vytápění",
+        "state": {
+          "0": "Topná křivka",
+          "1": "Pevná teplota"
         }
       },
       "main_mode": {

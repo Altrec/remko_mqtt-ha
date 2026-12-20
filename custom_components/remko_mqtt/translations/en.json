@@ -115,6 +115,15 @@
       "hc1_fixed_temp_req": {
         "name": "HC1 Fixed temperature"
       },
+      "hc2_fixed_temp_req": {
+        "name": "HC2 Fixed temperature"
+      },
+      "hc3_fixed_temp_req": {
+        "name": "HC3 Fixed temperature"
+      },
+      "hc4_fixed_temp_req": {
+        "name": "HC4 Fixed temperature"
+      },
       "heat_water_temp_req": {
         "name": "Heating water temp. req."
       },
@@ -181,6 +190,13 @@
           "7": "Room sensor & Easy Control EC-1"
         }
       },
+      "hc2_heating_circ_mode": {
+        "name": "HC2 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
+        }
+      },
       "hc2_room_control": {
         "name": "HC0 Room control",
         "state": {
@@ -192,6 +208,20 @@
           "5": "Room sensor",
           "6": "Easy Control EC-1",
           "7": "Room sensor & Easy Control EC-1"
+        }
+      },
+      "hc3_heating_circ_mode": {
+        "name": "HC3 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
+        }
+      },
+      "hc4_heating_circ_mode": {
+        "name": "HC4 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
         }
       },
       "main_mode": {

@@ -53,12 +53,17 @@ Debug messages are not yet fully implemented.
 
 ## WSP heating circuits
 
-Enable the controls for installed circuits on the device page. All four are disabled by default.
+Enable the controls for installed circuits on the device page. All ten are disabled by default.
 
 | Circuit | Heating mode | Fixed temperature |
 | --- | --- | --- |
 | Unmixed (HC0) | 1972 | 1975 (10–50 °C) |
-| Mixed 1 (HC1) | 1973 | 1974 (20–60 °C) |
+| Mixed 1 (HC1) | 1973 | 1974 (10–60 °C) |
+| Mixed 2 (HC2) | 2186 | 2187 (10–60 °C) |
+| Mixed 3 (HC3) | 1664 | 1996 (10–60 °C) |
+| Mixed 4 (HC4) | 2103 | 2105 (10–60 °C) |
+
+HC3 and HC4 require a cascade installation. The WSP minimum for HC1 changes from 20 °C to 10 °C to match firmware 4.29.37741 (parInfo.ini). The stored temperature is unchanged.
 
 The fixed temperature is unavailable until the pump reports Fixed temperature mode and a numeric setpoint. Heating curve leaves the stored setpoint unchanged. The integration polls the mode even if only the temperature control is enabled.
 
