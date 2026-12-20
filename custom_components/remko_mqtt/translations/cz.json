@@ -110,10 +110,10 @@
         "name": "Tepl. pevné hodnoty"
       },
       "hc0_fixed_temp_req": {
-        "name": "Pevná teplota nesměšovaného okruhu"
+        "name": "TO0 Pevná teplota"
       },
       "hc1_fixed_temp_req": {
-        "name": "Pevná teplota směšovaného okruhu 1"
+        "name": "TO1 Pevná teplota"
       },
       "heat_water_temp_req": {
         "name": "Požadovaná tepl. topné vody"
@@ -142,7 +142,7 @@
         }
       },
       "hc0_heating_circ_mode": {
-        "name": "Režim vytápění nesměšovaného okruhu",
+        "name": "TO0 Režim vytápění",
         "state": {
           "0": "Topná křivka",
           "1": "Pevná teplota"
@@ -162,7 +162,7 @@
         }
       },
       "hc1_heating_circ_mode": {
-        "name": "Režim vytápění směšovaného okruhu 1",
+        "name": "TO1 Režim vytápění",
         "state": {
           "0": "Topná křivka",
           "1": "Pevná teplota"

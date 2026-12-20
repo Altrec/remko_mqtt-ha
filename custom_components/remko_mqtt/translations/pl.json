@@ -110,10 +110,10 @@
         "name": "Temp. stałej wartości"
       },
       "hc0_fixed_temp_req": {
-        "name": "Stała temperatura obiegu bez mieszacza"
+        "name": "OG0 Stała temperatura"
       },
       "hc1_fixed_temp_req": {
-        "name": "Stała temperatura obiegu z mieszaczem 1"
+        "name": "OG1 Stała temperatura"
       },
       "heat_water_temp_req": {
         "name": "Żądana temp. wody grzewczej"
@@ -142,7 +142,7 @@
         }
       },
       "hc0_heating_circ_mode": {
-        "name": "Tryb ogrzewania obiegu bez mieszacza",
+        "name": "OG0 Tryb ogrzewania",
         "state": {
           "0": "Krzywa grzewcza",
           "1": "Stała temperatura"
@@ -162,7 +162,7 @@
         }
       },
       "hc1_heating_circ_mode": {
-        "name": "Tryb ogrzewania obiegu z mieszaczem 1",
+        "name": "OG1 Tryb ogrzewania",
         "state": {
           "0": "Krzywa grzewcza",
           "1": "Stała temperatura"

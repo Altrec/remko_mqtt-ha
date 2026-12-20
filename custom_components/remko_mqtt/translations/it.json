@@ -110,10 +110,10 @@
         "name": "Temp. valore fisso"
       },
       "hc0_fixed_temp_req": {
-        "name": "Temperatura fissa del circuito diretto"
+        "name": "CR0 Temperatura fissa"
       },
       "hc1_fixed_temp_req": {
-        "name": "Temperatura fissa del circuito miscelato 1"
+        "name": "CR1 Temperatura fissa"
       },
       "heat_water_temp_req": {
         "name": "Richiesta temp. acqua risc."
@@ -142,7 +142,7 @@
         }
       },
       "hc0_heating_circ_mode": {
-        "name": "Modalità di riscaldamento del circuito diretto",
+        "name": "CR0 Modalità di riscaldamento",
         "state": {
           "0": "Curva di riscaldamento",
           "1": "Temperatura fissa"
@@ -162,7 +162,7 @@
         }
       },
       "hc1_heating_circ_mode": {
-        "name": "Modalità di riscaldamento del circuito miscelato 1",
+        "name": "CR1 Modalità di riscaldamento",
         "state": {
           "0": "Curva di riscaldamento",
           "1": "Temperatura fissa"

@@ -110,10 +110,10 @@
         "name": "Fixed value temp."
       },
       "hc0_fixed_temp_req": {
-        "name": "Unmixed circuit fixed temperature"
+        "name": "HC0 Fixed temperature"
       },
       "hc1_fixed_temp_req": {
-        "name": "Mixed circuit 1 fixed temperature"
+        "name": "HC1 Fixed temperature"
       },
       "heat_water_temp_req": {
         "name": "Heating water temp. req."
@@ -142,7 +142,7 @@
         }
       },
       "hc0_heating_circ_mode": {
-        "name": "Unmixed circuit heating mode",
+        "name": "HC0 Heating mode",
         "state": {
           "0": "Heating curve",
           "1": "Fixed temperature"
@@ -162,7 +162,7 @@
         }
       },
       "hc1_heating_circ_mode": {
-        "name": "Mixed circuit 1 heating mode",
+        "name": "HC1 Heating mode",
         "state": {
           "0": "Heating curve",
           "1": "Fixed temperature"

@@ -62,7 +62,7 @@ Enable the controls for installed circuits on the device page. All four are disa
 
 The fixed temperature is unavailable until the pump reports Fixed temperature mode and a numeric setpoint. Heating curve leaves the stored setpoint unchanged. The integration polls the mode even if only the temperature control is enabled.
 
-**Upgrading WSP:** The old heating circuit mode switch is removed. Enable the unmixed circuit heating mode select and update dashboards and automations. Use `select.select_option` with option `"0"` for Heating curve or `"1"` for Fixed temperature. The existing fixed temperature entity keeps its ID and belongs to HC1. WKF controls are unchanged.
+**Upgrading WSP:** The old heating circuit mode switch is removed. Enable the HC0 Heating mode select and update dashboards and automations. Use `select.select_option` with option `"0"` for Heating curve or `"1"` for Fixed temperature. The existing fixed temperature entity keeps its ID and belongs to HC1. WKF controls are unchanged.
 
 # Contributing
 Contributions are welcome! If you'd like to contribute, feel free to pick up anything on the current [GitHub issues](https://github.com/Altrec/remko_mqtt-ha/issues) list!

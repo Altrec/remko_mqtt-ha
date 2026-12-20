@@ -110,10 +110,10 @@
         "name": "Festwert Temp."
       },
       "hc0_fixed_temp_req": {
-        "name": "Festwerttemperatur ungemischter Heizkreis"
+        "name": "HK0 Festwerttemperatur"
       },
       "hc1_fixed_temp_req": {
-        "name": "Festwerttemperatur gemischter Heizkreis 1"
+        "name": "HK1 Festwerttemperatur"
       },
       "heat_water_temp_req": {
         "name": "Heizwasser soll"
@@ -142,7 +142,7 @@
         }
       },
       "hc0_heating_circ_mode": {
-        "name": "Heizmodus ungemischter Heizkreis",
+        "name": "HK0 Heizmodus",
         "state": {
           "0": "Heizkurve",
           "1": "Festwert"
@@ -162,7 +162,7 @@
         }
       },
       "hc1_heating_circ_mode": {
-        "name": "Heizmodus gemischter Heizkreis 1",
+        "name": "HK1 Heizmodus",
         "state": {
           "0": "Heizkurve",
           "1": "Festwert"

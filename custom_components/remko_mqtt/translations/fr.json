@@ -110,10 +110,10 @@
         "name": "Temp. valeur fixe"
       },
       "hc0_fixed_temp_req": {
-        "name": "Température fixe du circuit direct"
+        "name": "CC0 Température fixe"
       },
       "hc1_fixed_temp_req": {
-        "name": "Température fixe du circuit mélangé 1"
+        "name": "CC1 Température fixe"
       },
       "heat_water_temp_req": {
         "name": "Consigne temp. eau de chauffage"
@@ -142,7 +142,7 @@
         }
       },
       "hc0_heating_circ_mode": {
-        "name": "Mode de chauffage du circuit direct",
+        "name": "CC0 Mode de chauffage",
         "state": {
           "0": "Courbe de chauffe",
           "1": "Température fixe"
@@ -162,7 +162,7 @@
         }
       },
       "hc1_heating_circ_mode": {
-        "name": "Mode de chauffage du circuit mélangé 1",
+        "name": "CC1 Mode de chauffage",
         "state": {
           "0": "Courbe de chauffe",
           "1": "Température fixe"
