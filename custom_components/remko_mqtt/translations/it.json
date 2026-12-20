@@ -161,6 +161,13 @@
           "7": "Sonda ambiente & Easy Control EC-1"
         }
       },
+      "hc1_timemode": {
+        "name": "Circuito miscelato 1 fuori dalle fasce orarie",
+        "state": {
+          "0": "Riduzione della temperatura",
+          "1": "Circuito spento"
+        }
+      },
       "hc2_room_control": {
         "name": "CR2 Regolatore temp. ambiente",
         "state": {
@@ -174,6 +181,27 @@
           "7": "Sonda ambiente & Easy Control EC-1"
         }
       },
+      "hc2_timemode": {
+        "name": "Circuito miscelato 2 fuori dalle fasce orarie",
+        "state": {
+          "0": "Riduzione della temperatura",
+          "1": "Circuito spento"
+        }
+      },
+      "hc3_timemode": {
+        "name": "Circuito miscelato 3 fuori dalle fasce orarie",
+        "state": {
+          "0": "Riduzione della temperatura",
+          "1": "Circuito spento"
+        }
+      },
+      "hc4_timemode": {
+        "name": "Circuito miscelato 4 fuori dalle fasce orarie",
+        "state": {
+          "0": "Riduzione della temperatura",
+          "1": "Circuito spento"
+        }
+      },
       "main_mode": {
         "name": "Modalità Clima ambiente",
         "state": {
@@ -185,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Funzione prog. Orario",
+        "name": "Circuito diretto fuori dalle fasce orarie",
         "state": {
-          "0": "Attenuazione",
-          "1": "Disattivazione"
+          "0": "Riduzione della temperatura",
+          "1": "Circuito spento"
         }
       },
       "user_profile": {

@@ -51,6 +51,20 @@ Debug messages are not yet fully implemented.
 - When enabling additional sensors, check yourself whether your heat pump can provide the data (for example, in case of a second heating circuit), as not all sensors necessarily deliver values
 - Only works with software versions 4.26+ (earlier version are not yet tested)
 
+## Heating circuit schedules
+
+The **Timeprogram function** select is now **Unmixed circuit outside scheduled hours** on both WSP and WKF. Existing entity IDs and numeric options stay the same. This setting controls what happens outside the scheduled hours. It does not edit the schedule itself.
+
+| Circuit | Register | Enabled by default |
+| --- | --- | --- |
+| Unmixed (HC0) | 2149 | Yes |
+| Mixed 1 (HC1, WSP) | 2150 | No |
+| Mixed 2 (HC2, WSP) | 2153 | No |
+| Mixed 3 (HC3, WSP cascade) | 2154 | No |
+| Mixed 4 (HC4, WSP cascade) | 2155 | No |
+
+Enable only the mixed circuits configured on your controller. The integration does not detect installed circuits or cascade status. For automations, use `select.select_option` with `"0"` for Temperature setback or `"1"` for Circuit off. The latter applies to that circuit only.
+
 # Contributing
 Contributions are welcome! If you'd like to contribute, feel free to pick up anything on the current [GitHub issues](https://github.com/Altrec/remko_mqtt-ha/issues) list!
 The naming, translation and grouping of registers can be improved, your input is appreciated. Most of it is in the [remko_regs.py](https://github.com/Altrec/remko_mqtt-ha/blob/master/custom_components/remko_mqtt/remko_regs.py)  

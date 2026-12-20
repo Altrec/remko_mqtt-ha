@@ -161,6 +161,13 @@
           "7": "Capteur de chambre & Easy Control EC-1"
         }
       },
+      "hc1_timemode": {
+        "name": "Circuit mélangé 1 hors plages horaires",
+        "state": {
+          "0": "Abaissement de température",
+          "1": "Circuit arrêté"
+        }
+      },
       "hc2_room_control": {
         "name": "CC2 Climatiseur ambiant",
         "state": {
@@ -174,6 +181,27 @@
           "7": "Capteur de chambre & Easy Control EC-1"
         }
       },
+      "hc2_timemode": {
+        "name": "Circuit mélangé 2 hors plages horaires",
+        "state": {
+          "0": "Abaissement de température",
+          "1": "Circuit arrêté"
+        }
+      },
+      "hc3_timemode": {
+        "name": "Circuit mélangé 3 hors plages horaires",
+        "state": {
+          "0": "Abaissement de température",
+          "1": "Circuit arrêté"
+        }
+      },
+      "hc4_timemode": {
+        "name": "Circuit mélangé 4 hors plages horaires",
+        "state": {
+          "0": "Abaissement de température",
+          "1": "Circuit arrêté"
+        }
+      },
       "main_mode": {
         "name": "Mode de climat ambiant",
         "state": {
@@ -185,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Fonction programme temporisé",
+        "name": "Circuit direct hors plages horaires",
         "state": {
-          "0": "Abaissement",
-          "1": "Désactivation"
+          "0": "Abaissement de température",
+          "1": "Circuit arrêté"
         }
       },
       "user_profile": {

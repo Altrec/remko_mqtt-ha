@@ -161,6 +161,13 @@
           "7": "Prostorové čidlo & Easy Control EC-1"
         }
       },
+      "hc1_timemode": {
+        "name": "Směšovaný okruh 1 mimo nastavené časy",
+        "state": {
+          "0": "Teplotní útlum",
+          "1": "Okruh vypnutý"
+        }
+      },
       "hc2_room_control": {
         "name": "TO2 Prostorová jednotka",
         "state": {
@@ -174,6 +181,27 @@
           "7": "Prostorové čidlo & Easy Control EC-1"
         }
       },
+      "hc2_timemode": {
+        "name": "Směšovaný okruh 2 mimo nastavené časy",
+        "state": {
+          "0": "Teplotní útlum",
+          "1": "Okruh vypnutý"
+        }
+      },
+      "hc3_timemode": {
+        "name": "Směšovaný okruh 3 mimo nastavené časy",
+        "state": {
+          "0": "Teplotní útlum",
+          "1": "Okruh vypnutý"
+        }
+      },
+      "hc4_timemode": {
+        "name": "Směšovaný okruh 4 mimo nastavené časy",
+        "state": {
+          "0": "Teplotní útlum",
+          "1": "Okruh vypnutý"
+        }
+      },
       "main_mode": {
         "name": "Režim prostorové klima",
         "state": {
@@ -185,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Časový program funkce",
+        "name": "Nesměšovaný okruh mimo nastavené časy",
         "state": {
-          "0": "Útlum",
-          "1": "Vypnutí"
+          "0": "Teplotní útlum",
+          "1": "Okruh vypnutý"
         }
       },
       "user_profile": {

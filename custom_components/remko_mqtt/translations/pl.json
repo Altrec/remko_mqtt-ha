@@ -161,6 +161,13 @@
           "7": "Czujnik pokojowy & Easy Control EC-1"
         }
       },
+      "hc1_timemode": {
+        "name": "Obieg z mieszaczem 1 poza harmonogramem",
+        "state": {
+          "0": "Obniżenie temperatury",
+          "1": "Obieg wyłączony"
+        }
+      },
       "hc2_room_control": {
         "name": "OG2 Jednostka pokojowa",
         "state": {
@@ -174,6 +181,27 @@
           "7": "Czujnik pokojowy & Easy Control EC-1"
         }
       },
+      "hc2_timemode": {
+        "name": "Obieg z mieszaczem 2 poza harmonogramem",
+        "state": {
+          "0": "Obniżenie temperatury",
+          "1": "Obieg wyłączony"
+        }
+      },
+      "hc3_timemode": {
+        "name": "Obieg z mieszaczem 3 poza harmonogramem",
+        "state": {
+          "0": "Obniżenie temperatury",
+          "1": "Obieg wyłączony"
+        }
+      },
+      "hc4_timemode": {
+        "name": "Obieg z mieszaczem 4 poza harmonogramem",
+        "state": {
+          "0": "Obniżenie temperatury",
+          "1": "Obieg wyłączony"
+        }
+      },
       "main_mode": {
         "name": "Tryb klimatu pomieszczenia",
         "state": {
@@ -185,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Funkcja programu czasowego",
+        "name": "Obieg bez mieszacza poza harmonogramem",
         "state": {
-          "0": "Obniżenie",
-          "1": "Wyłączenie"
+          "0": "Obniżenie temperatury",
+          "1": "Obieg wyłączony"
         }
       },
       "user_profile": {

@@ -161,6 +161,13 @@
           "7": "Raumsensor & Easy Control EC-1"
         }
       },
+      "hc1_timemode": {
+        "name": "Gemischter Heizkreis 1 außerhalb der Schaltzeiten",
+        "state": {
+          "0": "Temperaturabsenkung",
+          "1": "Heizkreis aus"
+        }
+      },
       "hc2_room_control": {
         "name": "HK2 Raumkontrolle",
         "state": {
@@ -174,6 +181,27 @@
           "7": "Raumsensor & Easy Control EC-1"
         }
       },
+      "hc2_timemode": {
+        "name": "Gemischter Heizkreis 2 außerhalb der Schaltzeiten",
+        "state": {
+          "0": "Temperaturabsenkung",
+          "1": "Heizkreis aus"
+        }
+      },
+      "hc3_timemode": {
+        "name": "Gemischter Heizkreis 3 außerhalb der Schaltzeiten",
+        "state": {
+          "0": "Temperaturabsenkung",
+          "1": "Heizkreis aus"
+        }
+      },
+      "hc4_timemode": {
+        "name": "Gemischter Heizkreis 4 außerhalb der Schaltzeiten",
+        "state": {
+          "0": "Temperaturabsenkung",
+          "1": "Heizkreis aus"
+        }
+      },
       "main_mode": {
         "name": "Raumklima Modus",
         "state": {
@@ -185,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Funktion Zeitprogramm",
+        "name": "Ungemischter Heizkreis außerhalb der Schaltzeiten",
         "state": {
-          "0": "Absenkung",
-          "1": "Abschaltung"
+          "0": "Temperaturabsenkung",
+          "1": "Heizkreis aus"
         }
       },
       "user_profile": {

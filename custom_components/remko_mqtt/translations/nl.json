@@ -161,6 +161,13 @@
           "7": "Ruimtesensor & Easy Control EC-1"
         }
       },
+      "hc1_timemode": {
+        "name": "Gemengde kring 1 buiten schakeltijden",
+        "state": {
+          "0": "Temperatuuraanpassing",
+          "1": "Kring uit"
+        }
+      },
       "hc2_room_control": {
         "name": "VK2 Afstandsbediening",
         "state": {
@@ -174,6 +181,27 @@
           "7": "Ruimtesensor & Easy Control EC-1"
         }
       },
+      "hc2_timemode": {
+        "name": "Gemengde kring 2 buiten schakeltijden",
+        "state": {
+          "0": "Temperatuuraanpassing",
+          "1": "Kring uit"
+        }
+      },
+      "hc3_timemode": {
+        "name": "Gemengde kring 3 buiten schakeltijden",
+        "state": {
+          "0": "Temperatuuraanpassing",
+          "1": "Kring uit"
+        }
+      },
+      "hc4_timemode": {
+        "name": "Gemengde kring 4 buiten schakeltijden",
+        "state": {
+          "0": "Temperatuuraanpassing",
+          "1": "Kring uit"
+        }
+      },
       "main_mode": {
         "name": "Ruimteklimaat-Modus",
         "state": {
@@ -185,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Functie Tijdsprogramma",
+        "name": "Ongemengde kring buiten schakeltijden",
         "state": {
-          "0": "Verlaging",
-          "1": "Uitschakeling"
+          "0": "Temperatuuraanpassing",
+          "1": "Kring uit"
         }
       },
       "user_profile": {

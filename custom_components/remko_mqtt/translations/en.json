@@ -161,6 +161,13 @@
           "7": "Room sensor & Easy Control EC-1"
         }
       },
+      "hc1_timemode": {
+        "name": "Mixed circuit 1 outside scheduled hours",
+        "state": {
+          "0": "Temperature setback",
+          "1": "Circuit off"
+        }
+      },
       "hc2_room_control": {
         "name": "HC0 Room control",
         "state": {
@@ -174,6 +181,27 @@
           "7": "Room sensor & Easy Control EC-1"
         }
       },
+      "hc2_timemode": {
+        "name": "Mixed circuit 2 outside scheduled hours",
+        "state": {
+          "0": "Temperature setback",
+          "1": "Circuit off"
+        }
+      },
+      "hc3_timemode": {
+        "name": "Mixed circuit 3 outside scheduled hours",
+        "state": {
+          "0": "Temperature setback",
+          "1": "Circuit off"
+        }
+      },
+      "hc4_timemode": {
+        "name": "Mixed circuit 4 outside scheduled hours",
+        "state": {
+          "0": "Temperature setback",
+          "1": "Circuit off"
+        }
+      },
       "main_mode": {
         "name": "Room climate mode",
         "state": {
@@ -185,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Timeprogram function",
+        "name": "Unmixed circuit outside scheduled hours",
         "state": {
-          "0": "Reduction",
-          "1": "Deactivation"
+          "0": "Temperature setback",
+          "1": "Circuit off"
         }
       },
       "user_profile": {
