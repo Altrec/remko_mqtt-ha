@@ -205,7 +205,7 @@
     },
     "sensor": {
       "actual_temp": {
-        "name": "Temp. Circ."
+        "name": "CR0 Temperatura attuale"
       },
       "air_temp_mod": {
         "name": "Modulo temperatura aria"
@@ -515,7 +515,7 @@
         "name": "Potenza autoconsumo"
       },
       "pump_speed_rel": {
-        "name": "Velocità Pompa"
+        "name": "CR0 Velocità pompa rel."
       },
       "pump_speed_sec_rel": {
         "name": "N. giri pompa sec. rel."

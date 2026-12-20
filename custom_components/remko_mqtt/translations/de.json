@@ -205,7 +205,7 @@
     },
     "sensor": {
       "actual_temp": {
-        "name": "Ist-Temperatur"
+        "name": "HK0 Ist-Temperatur"
       },
       "air_temp_mod": {
         "name": "Lufttemperatur Modul"
@@ -515,7 +515,7 @@
         "name": "Leistung Eigenverbrauch"
       },
       "pump_speed_rel": {
-        "name": "Pumpendrehz. rel."
+        "name": "HK0 Pumpendrehzahl rel."
       },
       "pump_speed_sec_rel": {
         "name": "Pumpendrehz. sek. rel."

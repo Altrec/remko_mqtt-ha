@@ -205,7 +205,7 @@
     },
     "sensor": {
       "actual_temp": {
-        "name": "Temperatura rzeczywista"
+        "name": "OG0 Temperatura rzeczywista"
       },
       "air_temp_mod": {
         "name": "Moduł temperatury powietrza"
@@ -515,7 +515,7 @@
         "name": "Moc na własny użytek"
       },
       "pump_speed_rel": {
-        "name": "Prędkość pompy wzgl."
+        "name": "OG0 Prędkość pompy wzgl."
       },
       "pump_speed_sec_rel": {
         "name": "Prędkość pompy wtór. wzgl."

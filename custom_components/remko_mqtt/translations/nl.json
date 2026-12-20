@@ -205,7 +205,7 @@
     },
     "sensor": {
       "actual_temp": {
-        "name": "VK act. temp."
+        "name": "VK0 Werkelijke temperatuur"
       },
       "air_temp_mod": {
         "name": "Luchttemperatuurmodule"
@@ -515,7 +515,7 @@
         "name": "Vermogen eigengebruik"
       },
       "pump_speed_rel": {
-        "name": "Toerental pomp rel."
+        "name": "VK0 Pomptoerental rel."
       },
       "pump_speed_sec_rel": {
         "name": "Toerental pomp sec. rel."
