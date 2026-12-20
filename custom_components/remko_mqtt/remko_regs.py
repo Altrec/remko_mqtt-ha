@@ -14,6 +14,15 @@ FIELD_MAXVALUE = 4
 FIELD_FACTOR = 5
 FIELD_ACTIVE = 6
 
+# (model, number key) -> (required mode register, expected value)
+NUMBER_CONDITIONS = {
+    (WSP, "hc0_fixed_temp_req"): ("1972", 1),
+    (WSP, "fixed_temp_req"): ("1973", 1),
+}
+
+# Preserve existing unique IDs when a model needs a more specific label.
+NUMBER_TRANSLATIONS = {(WSP, "fixed_temp_req"): "hc1_fixed_temp_req"}
+
 # Registers definition list
 # Format: (Entity_Key, [Register_ID, Type, Unit, Min, Max, Factor, Active], Supported_Models)
 REMKO_REGISTERS = [
@@ -56,8 +65,15 @@ REMKO_REGISTERS = [
     ("temp_adjust", ["1946", "sensor_temp_inp", "ºC", -10.0, 10.0, "", True], ALL),
     ("main_mode", ["1951", "select_input", "", "", "", "", True], {WKF}),
     ("system_separation", ["1967", "sensor_mode", "", "", "", "", False], ALL),
-    ("heating_circ_mode", ["1972", "switch", "", "", "", "", False], ALL),
+    ("heating_circ_mode", ["1972", "switch", "", "", "", "", False], {WKF}),
+    ("hc0_heating_circ_mode", ["1972", "select_input", "", 0, 1, "", False], {WSP}),
+    ("hc1_heating_circ_mode", ["1973", "select_input", "", 0, 1, "", False], {WSP}),
     ("fixed_temp_req", ["1974", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False], ALL),
+    (
+        "hc0_fixed_temp_req",
+        ["1975", "sensor_temp_inp", "ºC", 10.0, 50.0, "", False],
+        {WSP},
+    ),
     ("timemode", ["2149", "select_input", "", "", "", "", True], ALL),
     ("opmode", ["5001", "sensor_mode", "", "", "", "", True], ALL),
     ("error_status", ["5002", "binary_sensor", "", "", "", "", False], ALL),

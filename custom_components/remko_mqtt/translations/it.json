@@ -109,6 +109,12 @@
       "fixed_temp_req": {
         "name": "Temp. valore fisso"
       },
+      "hc0_fixed_temp_req": {
+        "name": "Temperatura fissa del circuito diretto"
+      },
+      "hc1_fixed_temp_req": {
+        "name": "Temperatura fissa del circuito miscelato 1"
+      },
       "heat_water_temp_req": {
         "name": "Richiesta temp. acqua risc."
       },
@@ -135,6 +141,13 @@
           "3": "Spento"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "Modalità di riscaldamento del circuito diretto",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
       "hc0_room_control": {
         "name": "CR0 Regolatore temp. ambiente",
         "state": {
@@ -146,6 +159,13 @@
           "5": "Sonda ambiente",
           "6": "Easy Control EC-1",
           "7": "Sonda ambiente & Easy Control EC-1"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "Modalità di riscaldamento del circuito miscelato 1",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
         }
       },
       "hc1_room_control": {
@@ -548,6 +568,11 @@
       "party_mode": {
         "name": "Modalità Party"
       }
+    }
+  },
+  "exceptions": {
+    "fixed_mode_required": {
+      "message": "Selezionare prima la modalità a temperatura fissa per questo circuito."
     }
   }
 }

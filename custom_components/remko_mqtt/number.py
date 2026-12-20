@@ -7,11 +7,12 @@ from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CONF_ID, CONF_NAME, CONF_MODEL, DOMAIN
+from .const import CONF_ID, CONF_MODEL, CONF_NAME, DOMAIN
 from .heatpump import HeatPump
 from .remko_regs import (
     FIELD_ACTIVE,
@@ -20,6 +21,8 @@ from .remko_regs import (
     FIELD_REGID,
     FIELD_REGTYPE,
     FIELD_UNIT,
+    NUMBER_CONDITIONS,
+    NUMBER_TRANSLATIONS,
     get_remko_regs,
 )
 
@@ -104,7 +107,9 @@ class HeatPumpNumber(NumberEntity):
 
         # Entity metadata
         self._attr_unique_id = f"{heatpump.id}_{reg_name}"
-        self._attr_translation_key = reg_name
+        self._attr_translation_key = NUMBER_TRANSLATIONS.get(
+            (heatpump.model, reg_name), reg_name
+        )
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, heatpump.id)},
             name=config_entry.data.get(CONF_NAME, "Remko MQTT"),
@@ -116,6 +121,9 @@ class HeatPumpNumber(NumberEntity):
         # Register metadata
         self._reg_name = reg_name
         self._reg_id = reg_id
+        self._condition = NUMBER_CONDITIONS.get((heatpump.model, reg_name))
+        if self._condition:
+            self._attr_available = False
 
         # Set entity registry enabled default based on active flag
         self._attr_entity_registry_enabled_default = active
@@ -169,11 +177,30 @@ class HeatPumpNumber(NumberEntity):
         self.async_on_remove(listener)
         _LOGGER.debug("MQTT event listener registered for %s", self.entity_id)
 
+    def _mode_allows_value(self) -> bool:
+        """Require a confirmed mode for conditional numbers."""
+        if not self._condition:
+            return True
+        register, expected = self._condition
+        return self._heatpump.get_value(register) == expected
+
+    def _refresh_conditional_value(self, value: Any) -> bool:
+        """Refresh availability even when only the mode changed."""
+        available = self._mode_allows_value() and isinstance(value, (int, float))
+        native = value if available else None
+        changed = (available, native) != (self._attr_available, self._attr_native_value)
+        self._attr_available = available
+        self._attr_native_value = native
+        return changed
+
     async def async_update(self) -> None:
         """Fetch latest value from heat pump and update state."""
         _LOGGER.debug("Updating number entity state for %s", self._reg_name)
         value = self._heatpump.get_value(self._reg_id)
 
+        if self._condition:
+            self._refresh_conditional_value(value)
+            return
         if value is None:
             _LOGGER.warning("Could not retrieve value for %s", self._reg_name)
             self._attr_available = False
@@ -187,6 +214,10 @@ class HeatPumpNumber(NumberEntity):
         _LOGGER.debug("MQTT event received for %s", self._reg_name)
         value = self._heatpump.get_value(self._reg_id)
 
+        if self._condition:
+            if self._refresh_conditional_value(value):
+                self.async_write_ha_state()
+            return
         if value is None:
             _LOGGER.debug("Could not retrieve value for %s", self._reg_name)
             return
@@ -199,6 +230,13 @@ class HeatPumpNumber(NumberEntity):
     async def async_set_native_value(self, value: float) -> None:
         """Set new value and send register write via MQTT."""
         _LOGGER.debug("Setting value for %s to %s", self._reg_name, value)
+
+        if self._condition and (
+            not self._attr_available or not self._mode_allows_value()
+        ):
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="fixed_mode_required"
+            )
 
         current = self._heatpump.get_value(self._reg_id)
 

@@ -109,6 +109,12 @@
       "fixed_temp_req": {
         "name": "Vaste waarde temp."
       },
+      "hc0_fixed_temp_req": {
+        "name": "Ongemengde kring vaste temperatuur"
+      },
+      "hc1_fixed_temp_req": {
+        "name": "Gemengde kring 1 vaste temperatuur"
+      },
       "heat_water_temp_req": {
         "name": "Gewenste verwarmingswatertemp."
       },
@@ -135,6 +141,13 @@
           "3": "Uit"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "Ongemengde kring verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
       "hc0_room_control": {
         "name": "VK0 Afstandsbediening",
         "state": {
@@ -146,6 +159,13 @@
           "5": "Ruimtesensor",
           "6": "Easy Control EC-1",
           "7": "Ruimtesensor & Easy Control EC-1"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "Gemengde kring 1 verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
         }
       },
       "hc1_room_control": {
@@ -548,6 +568,11 @@
       "party_mode": {
         "name": "Partymodus"
       }
+    }
+  },
+  "exceptions": {
+    "fixed_mode_required": {
+      "message": "Kies eerst Vaste temperatuur voor deze kring."
     }
   }
 }

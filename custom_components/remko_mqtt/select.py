@@ -10,7 +10,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CONF_ID, CONF_NAME, CONF_MODEL, DOMAIN
+from .const import CONF_ID, CONF_MODEL, CONF_NAME, DOMAIN
 from .heatpump import HeatPump
 from .remko_regs import FIELD_ACTIVE, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
 
@@ -23,7 +23,9 @@ _DEFAULT_ICON = "mdi:gauge"
 # Option ranges for each select register (option keys match translations.*.json state keys)
 _OPTION_CONFIG = {
     "dhw_opmode": {"count": 4, "start": 0},
+    "hc0_heating_circ_mode": {"count": 2, "start": 0},
     "hc0_room_control": {"count": 8, "start": 0},
+    "hc1_heating_circ_mode": {"count": 2, "start": 0},
     "hc1_room_control": {"count": 8, "start": 0},
     "hc2_room_control": {"count": 8, "start": 0},
     "main_mode": {"count": 4, "start": 1},

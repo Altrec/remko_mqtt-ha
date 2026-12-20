@@ -109,6 +109,12 @@
       "fixed_temp_req": {
         "name": "Festwert Temp."
       },
+      "hc0_fixed_temp_req": {
+        "name": "Festwerttemperatur ungemischter Heizkreis"
+      },
+      "hc1_fixed_temp_req": {
+        "name": "Festwerttemperatur gemischter Heizkreis 1"
+      },
       "heat_water_temp_req": {
         "name": "Heizwasser soll"
       },
@@ -135,6 +141,13 @@
           "3": "Aus"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "Heizmodus ungemischter Heizkreis",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
       "hc0_room_control": {
         "name": "HK0 Raumkontrolle",
         "state": {
@@ -146,6 +159,13 @@
           "5": "Raumsensor",
           "6": "Easy Control EC-1",
           "7": "Raumsensor & Easy Control EC-1"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "Heizmodus gemischter Heizkreis 1",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
         }
       },
       "hc1_room_control": {
@@ -548,6 +568,11 @@
       "party_mode": {
         "name": "Partymodus"
       }
+    }
+  },
+  "exceptions": {
+    "fixed_mode_required": {
+      "message": "Wähle zuerst Festwert für diesen Heizkreis."
     }
   }
 }

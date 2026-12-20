@@ -109,6 +109,12 @@
       "fixed_temp_req": {
         "name": "Fixed value temp."
       },
+      "hc0_fixed_temp_req": {
+        "name": "Unmixed circuit fixed temperature"
+      },
+      "hc1_fixed_temp_req": {
+        "name": "Mixed circuit 1 fixed temperature"
+      },
       "heat_water_temp_req": {
         "name": "Heating water temp. req."
       },
@@ -135,6 +141,13 @@
           "3": "Off"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "Unmixed circuit heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
+        }
+      },
       "hc0_room_control": {
         "name": "HC0 Room control",
         "state": {
@@ -146,6 +159,13 @@
           "5": "Room sensor",
           "6": "Easy Control EC-1",
           "7": "Room sensor & Easy Control EC-1"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "Mixed circuit 1 heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
         }
       },
       "hc1_room_control": {
@@ -548,6 +568,11 @@
       "party_mode": {
         "name": "Party mode"
       }
+    }
+  },
+  "exceptions": {
+    "fixed_mode_required": {
+      "message": "Select fixed temperature mode for this circuit first."
     }
   }
 }

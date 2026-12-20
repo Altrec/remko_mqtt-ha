@@ -109,6 +109,12 @@
       "fixed_temp_req": {
         "name": "Tepl. pevné hodnoty"
       },
+      "hc0_fixed_temp_req": {
+        "name": "Pevná teplota nesměšovaného okruhu"
+      },
+      "hc1_fixed_temp_req": {
+        "name": "Pevná teplota směšovaného okruhu 1"
+      },
       "heat_water_temp_req": {
         "name": "Požadovaná tepl. topné vody"
       },
@@ -135,6 +141,13 @@
           "3": "Vypnuto"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "Režim vytápění nesměšovaného okruhu",
+        "state": {
+          "0": "Topná křivka",
+          "1": "Pevná teplota"
+        }
+      },
       "hc0_room_control": {
         "name": "TO0 Prostorová jednotka",
         "state": {
@@ -146,6 +159,13 @@
           "5": "Prostorové čidlo",
           "6": "Easy Control EC-1",
           "7": "Prostorové čidlo & Easy Control EC-1"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "Režim vytápění směšovaného okruhu 1",
+        "state": {
+          "0": "Topná křivka",
+          "1": "Pevná teplota"
         }
       },
       "hc1_room_control": {
@@ -548,6 +568,11 @@
       "party_mode": {
         "name": "Režim pro party"
       }
+    }
+  },
+  "exceptions": {
+    "fixed_mode_required": {
+      "message": "Nejprve pro tento okruh zvolte režim pevné teploty."
     }
   }
 }

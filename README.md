@@ -51,6 +51,19 @@ Debug messages are not yet fully implemented.
 - When enabling additional sensors, check yourself whether your heat pump can provide the data (for example, in case of a second heating circuit), as not all sensors necessarily deliver values
 - Only works with software versions 4.26+ (earlier version are not yet tested)
 
+## WSP heating circuits
+
+Enable the controls for installed circuits on the device page. All four are disabled by default.
+
+| Circuit | Heating mode | Fixed temperature |
+| --- | --- | --- |
+| Unmixed (HC0) | 1972 | 1975 (10–50 °C) |
+| Mixed 1 (HC1) | 1973 | 1974 (20–60 °C) |
+
+The fixed temperature is unavailable until the pump reports Fixed temperature mode and a numeric setpoint. Heating curve leaves the stored setpoint unchanged. The integration polls the mode even if only the temperature control is enabled.
+
+**Upgrading WSP:** The old heating circuit mode switch is removed. Enable the unmixed circuit heating mode select and update dashboards and automations. Use `select.select_option` with option `"0"` for Heating curve or `"1"` for Fixed temperature. The existing fixed temperature entity keeps its ID and belongs to HC1. WKF controls are unchanged.
+
 # Contributing
 Contributions are welcome! If you'd like to contribute, feel free to pick up anything on the current [GitHub issues](https://github.com/Altrec/remko_mqtt-ha/issues) list!
 The naming, translation and grouping of registers can be improved, your input is appreciated. Most of it is in the [remko_regs.py](https://github.com/Altrec/remko_mqtt-ha/blob/master/custom_components/remko_mqtt/remko_regs.py)  

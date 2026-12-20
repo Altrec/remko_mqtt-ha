@@ -109,6 +109,12 @@
       "fixed_temp_req": {
         "name": "Temp. stałej wartości"
       },
+      "hc0_fixed_temp_req": {
+        "name": "Stała temperatura obiegu bez mieszacza"
+      },
+      "hc1_fixed_temp_req": {
+        "name": "Stała temperatura obiegu z mieszaczem 1"
+      },
       "heat_water_temp_req": {
         "name": "Żądana temp. wody grzewczej"
       },
@@ -135,6 +141,13 @@
           "3": "Wył."
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "Tryb ogrzewania obiegu bez mieszacza",
+        "state": {
+          "0": "Krzywa grzewcza",
+          "1": "Stała temperatura"
+        }
+      },
       "hc0_room_control": {
         "name": "OG0 Jednostka pokojowa",
         "state": {
@@ -146,6 +159,13 @@
           "5": "Czujnik pokojowy",
           "6": "Easy Control EC-1",
           "7": "Czujnik pokojowy & Easy Control EC-1"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "Tryb ogrzewania obiegu z mieszaczem 1",
+        "state": {
+          "0": "Krzywa grzewcza",
+          "1": "Stała temperatura"
         }
       },
       "hc1_room_control": {
@@ -548,6 +568,11 @@
       "party_mode": {
         "name": "Tryb imprezowy"
       }
+    }
+  },
+  "exceptions": {
+    "fixed_mode_required": {
+      "message": "Najpierw wybierz tryb stałej temperatury dla tego obiegu."
     }
   }
 }
