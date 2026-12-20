@@ -53,7 +53,7 @@ Debug messages are not yet fully implemented.
 
 ## Heating circuit schedules
 
-The **Timeprogram function** select is now **Unmixed circuit outside scheduled hours** on both WSP and WKF. Existing entity IDs and numeric options stay the same. This setting controls what happens outside the scheduled hours. It does not edit the schedule itself.
+The **Timeprogram function** select is now **HC0 Timeprogram function** on both WSP and WKF. Existing entity IDs and numeric options stay the same. This setting controls what happens outside the scheduled hours. It does not edit the schedule itself.
 
 | Circuit | Register | Enabled by default |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ The **Timeprogram function** select is now **Unmixed circuit outside scheduled h
 | Mixed 3 (HC3, WSP cascade) | 2154 | No |
 | Mixed 4 (HC4, WSP cascade) | 2155 | No |
 
-Enable only the mixed circuits configured on your controller. The integration does not detect installed circuits or cascade status. For automations, use `select.select_option` with `"0"` for Temperature setback or `"1"` for Circuit off. The latter applies to that circuit only.
+Enable only the mixed circuits configured on your controller. The integration does not detect installed circuits or cascade status. For automations, use `select.select_option` with `"0"` for Reduction or `"1"` for Deactivation. The latter applies to that circuit only.
 
 # Contributing
 Contributions are welcome! If you'd like to contribute, feel free to pick up anything on the current [GitHub issues](https://github.com/Altrec/remko_mqtt-ha/issues) list!

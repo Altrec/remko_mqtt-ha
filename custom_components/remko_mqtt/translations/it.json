@@ -162,10 +162,10 @@
         }
       },
       "hc1_timemode": {
-        "name": "Circuito miscelato 1 fuori dalle fasce orarie",
+        "name": "CR1 Funzione prog. Orario",
         "state": {
-          "0": "Riduzione della temperatura",
-          "1": "Circuito spento"
+          "0": "Attenuazione",
+          "1": "Disattivazione"
         }
       },
       "hc2_room_control": {
@@ -182,24 +182,24 @@
         }
       },
       "hc2_timemode": {
-        "name": "Circuito miscelato 2 fuori dalle fasce orarie",
+        "name": "CR2 Funzione prog. Orario",
         "state": {
-          "0": "Riduzione della temperatura",
-          "1": "Circuito spento"
+          "0": "Attenuazione",
+          "1": "Disattivazione"
         }
       },
       "hc3_timemode": {
-        "name": "Circuito miscelato 3 fuori dalle fasce orarie",
+        "name": "CR3 Funzione prog. Orario",
         "state": {
-          "0": "Riduzione della temperatura",
-          "1": "Circuito spento"
+          "0": "Attenuazione",
+          "1": "Disattivazione"
         }
       },
       "hc4_timemode": {
-        "name": "Circuito miscelato 4 fuori dalle fasce orarie",
+        "name": "CR4 Funzione prog. Orario",
         "state": {
-          "0": "Riduzione della temperatura",
-          "1": "Circuito spento"
+          "0": "Attenuazione",
+          "1": "Disattivazione"
         }
       },
       "main_mode": {
@@ -213,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Circuito diretto fuori dalle fasce orarie",
+        "name": "CR0 Funzione prog. Orario",
         "state": {
-          "0": "Riduzione della temperatura",
-          "1": "Circuito spento"
+          "0": "Attenuazione",
+          "1": "Disattivazione"
         }
       },
       "user_profile": {

@@ -162,10 +162,10 @@
         }
       },
       "hc1_timemode": {
-        "name": "Obieg z mieszaczem 1 poza harmonogramem",
+        "name": "OG1 Funkcja programu czasowego",
         "state": {
-          "0": "Obniżenie temperatury",
-          "1": "Obieg wyłączony"
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
         }
       },
       "hc2_room_control": {
@@ -182,24 +182,24 @@
         }
       },
       "hc2_timemode": {
-        "name": "Obieg z mieszaczem 2 poza harmonogramem",
+        "name": "OG2 Funkcja programu czasowego",
         "state": {
-          "0": "Obniżenie temperatury",
-          "1": "Obieg wyłączony"
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
         }
       },
       "hc3_timemode": {
-        "name": "Obieg z mieszaczem 3 poza harmonogramem",
+        "name": "OG3 Funkcja programu czasowego",
         "state": {
-          "0": "Obniżenie temperatury",
-          "1": "Obieg wyłączony"
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
         }
       },
       "hc4_timemode": {
-        "name": "Obieg z mieszaczem 4 poza harmonogramem",
+        "name": "OG4 Funkcja programu czasowego",
         "state": {
-          "0": "Obniżenie temperatury",
-          "1": "Obieg wyłączony"
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
         }
       },
       "main_mode": {
@@ -213,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Obieg bez mieszacza poza harmonogramem",
+        "name": "OG0 Funkcja programu czasowego",
         "state": {
-          "0": "Obniżenie temperatury",
-          "1": "Obieg wyłączony"
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
         }
       },
       "user_profile": {

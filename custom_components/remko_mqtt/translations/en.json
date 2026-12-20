@@ -162,10 +162,10 @@
         }
       },
       "hc1_timemode": {
-        "name": "Mixed circuit 1 outside scheduled hours",
+        "name": "HC1 Timeprogram function",
         "state": {
-          "0": "Temperature setback",
-          "1": "Circuit off"
+          "0": "Reduction",
+          "1": "Deactivation"
         }
       },
       "hc2_room_control": {
@@ -182,24 +182,24 @@
         }
       },
       "hc2_timemode": {
-        "name": "Mixed circuit 2 outside scheduled hours",
+        "name": "HC2 Timeprogram function",
         "state": {
-          "0": "Temperature setback",
-          "1": "Circuit off"
+          "0": "Reduction",
+          "1": "Deactivation"
         }
       },
       "hc3_timemode": {
-        "name": "Mixed circuit 3 outside scheduled hours",
+        "name": "HC3 Timeprogram function",
         "state": {
-          "0": "Temperature setback",
-          "1": "Circuit off"
+          "0": "Reduction",
+          "1": "Deactivation"
         }
       },
       "hc4_timemode": {
-        "name": "Mixed circuit 4 outside scheduled hours",
+        "name": "HC4 Timeprogram function",
         "state": {
-          "0": "Temperature setback",
-          "1": "Circuit off"
+          "0": "Reduction",
+          "1": "Deactivation"
         }
       },
       "main_mode": {
@@ -213,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Unmixed circuit outside scheduled hours",
+        "name": "HC0 Timeprogram function",
         "state": {
-          "0": "Temperature setback",
-          "1": "Circuit off"
+          "0": "Reduction",
+          "1": "Deactivation"
         }
       },
       "user_profile": {

@@ -162,10 +162,10 @@
         }
       },
       "hc1_timemode": {
-        "name": "Gemischter Heizkreis 1 außerhalb der Schaltzeiten",
+        "name": "HK1 Funktion Zeitprogramm",
         "state": {
-          "0": "Temperaturabsenkung",
-          "1": "Heizkreis aus"
+          "0": "Absenkung",
+          "1": "Abschaltung"
         }
       },
       "hc2_room_control": {
@@ -182,24 +182,24 @@
         }
       },
       "hc2_timemode": {
-        "name": "Gemischter Heizkreis 2 außerhalb der Schaltzeiten",
+        "name": "HK2 Funktion Zeitprogramm",
         "state": {
-          "0": "Temperaturabsenkung",
-          "1": "Heizkreis aus"
+          "0": "Absenkung",
+          "1": "Abschaltung"
         }
       },
       "hc3_timemode": {
-        "name": "Gemischter Heizkreis 3 außerhalb der Schaltzeiten",
+        "name": "HK3 Funktion Zeitprogramm",
         "state": {
-          "0": "Temperaturabsenkung",
-          "1": "Heizkreis aus"
+          "0": "Absenkung",
+          "1": "Abschaltung"
         }
       },
       "hc4_timemode": {
-        "name": "Gemischter Heizkreis 4 außerhalb der Schaltzeiten",
+        "name": "HK4 Funktion Zeitprogramm",
         "state": {
-          "0": "Temperaturabsenkung",
-          "1": "Heizkreis aus"
+          "0": "Absenkung",
+          "1": "Abschaltung"
         }
       },
       "main_mode": {
@@ -213,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Ungemischter Heizkreis außerhalb der Schaltzeiten",
+        "name": "HK0 Funktion Zeitprogramm",
         "state": {
-          "0": "Temperaturabsenkung",
-          "1": "Heizkreis aus"
+          "0": "Absenkung",
+          "1": "Abschaltung"
         }
       },
       "user_profile": {

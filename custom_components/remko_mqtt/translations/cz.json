@@ -162,10 +162,10 @@
         }
       },
       "hc1_timemode": {
-        "name": "Směšovaný okruh 1 mimo nastavené časy",
+        "name": "TO1 Časový program funkce",
         "state": {
-          "0": "Teplotní útlum",
-          "1": "Okruh vypnutý"
+          "0": "Útlum",
+          "1": "Vypnutí"
         }
       },
       "hc2_room_control": {
@@ -182,24 +182,24 @@
         }
       },
       "hc2_timemode": {
-        "name": "Směšovaný okruh 2 mimo nastavené časy",
+        "name": "TO2 Časový program funkce",
         "state": {
-          "0": "Teplotní útlum",
-          "1": "Okruh vypnutý"
+          "0": "Útlum",
+          "1": "Vypnutí"
         }
       },
       "hc3_timemode": {
-        "name": "Směšovaný okruh 3 mimo nastavené časy",
+        "name": "TO3 Časový program funkce",
         "state": {
-          "0": "Teplotní útlum",
-          "1": "Okruh vypnutý"
+          "0": "Útlum",
+          "1": "Vypnutí"
         }
       },
       "hc4_timemode": {
-        "name": "Směšovaný okruh 4 mimo nastavené časy",
+        "name": "TO4 Časový program funkce",
         "state": {
-          "0": "Teplotní útlum",
-          "1": "Okruh vypnutý"
+          "0": "Útlum",
+          "1": "Vypnutí"
         }
       },
       "main_mode": {
@@ -213,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Nesměšovaný okruh mimo nastavené časy",
+        "name": "TO0 Časový program funkce",
         "state": {
-          "0": "Teplotní útlum",
-          "1": "Okruh vypnutý"
+          "0": "Útlum",
+          "1": "Vypnutí"
         }
       },
       "user_profile": {

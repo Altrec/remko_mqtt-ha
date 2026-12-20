@@ -162,10 +162,10 @@
         }
       },
       "hc1_timemode": {
-        "name": "Gemengde kring 1 buiten schakeltijden",
+        "name": "VK1 Functie Tijdsprogramma",
         "state": {
-          "0": "Temperatuuraanpassing",
-          "1": "Kring uit"
+          "0": "Verlaging",
+          "1": "Uitschakeling"
         }
       },
       "hc2_room_control": {
@@ -182,24 +182,24 @@
         }
       },
       "hc2_timemode": {
-        "name": "Gemengde kring 2 buiten schakeltijden",
+        "name": "VK2 Functie Tijdsprogramma",
         "state": {
-          "0": "Temperatuuraanpassing",
-          "1": "Kring uit"
+          "0": "Verlaging",
+          "1": "Uitschakeling"
         }
       },
       "hc3_timemode": {
-        "name": "Gemengde kring 3 buiten schakeltijden",
+        "name": "VK3 Functie Tijdsprogramma",
         "state": {
-          "0": "Temperatuuraanpassing",
-          "1": "Kring uit"
+          "0": "Verlaging",
+          "1": "Uitschakeling"
         }
       },
       "hc4_timemode": {
-        "name": "Gemengde kring 4 buiten schakeltijden",
+        "name": "VK4 Functie Tijdsprogramma",
         "state": {
-          "0": "Temperatuuraanpassing",
-          "1": "Kring uit"
+          "0": "Verlaging",
+          "1": "Uitschakeling"
         }
       },
       "main_mode": {
@@ -213,10 +213,10 @@
         }
       },
       "timemode": {
-        "name": "Ongemengde kring buiten schakeltijden",
+        "name": "VK0 Functie Tijdsprogramma",
         "state": {
-          "0": "Temperatuuraanpassing",
-          "1": "Kring uit"
+          "0": "Verlaging",
+          "1": "Uitschakeling"
         }
       },
       "user_profile": {
