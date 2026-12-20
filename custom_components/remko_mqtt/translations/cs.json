@@ -73,7 +73,7 @@
         "name": "Porucha motoru elektronického expanzního ventilu (ID7150)"
       },
       "fault_7156": {
-        "name": "Pokojový termostat nesměšovaného okruhu offline (ID7156)"
+        "name": "TO0 Pokojový termostat offline (ID7156)"
       },
       "fault_7206": {
         "name": "Přerušený obvod venkovního čidla (ID7206)"
@@ -426,7 +426,7 @@
         "name": "Porucha motoru elektronického expanzního ventilu – poslední změna"
       },
       "fault_7156": {
-        "name": "Pokojový termostat nesměšovaného okruhu offline – poslední změna"
+        "name": "TO0 Pokojový termostat offline – poslední změna"
       },
       "fault_7206": {
         "name": "Přerušený obvod venkovního čidla – poslední změna"

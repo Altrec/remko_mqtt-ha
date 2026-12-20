@@ -73,7 +73,7 @@
         "name": "Motorstoring elektronisch expansieventiel (ID7150)"
       },
       "fault_7156": {
-        "name": "Ruimtethermostaat ongemengde verwarmingskring offline (ID7156)"
+        "name": "VK0 Ruimtethermostaat offline (ID7156)"
       },
       "fault_7206": {
         "name": "Buitenvoeler onderbroken (ID7206)"
@@ -426,7 +426,7 @@
         "name": "Motorstoring elektronisch expansieventiel laatste wijziging"
       },
       "fault_7156": {
-        "name": "Ruimtethermostaat ongemengde verwarmingskring offline laatste wijziging"
+        "name": "VK0 Ruimtethermostaat offline laatste wijziging"
       },
       "fault_7206": {
         "name": "Buitenvoeler onderbroken laatste wijziging"

@@ -73,7 +73,7 @@
         "name": "EEV motor error (ID7150)"
       },
       "fault_7156": {
-        "name": "Unmixed circuit room thermostat offline (ID7156)"
+        "name": "HC0 Room thermostat offline (ID7156)"
       },
       "fault_7206": {
         "name": "Outdoor sensor open circuit (ID7206)"
@@ -426,7 +426,7 @@
         "name": "EEV motor error last change"
       },
       "fault_7156": {
-        "name": "Unmixed circuit room thermostat offline last change"
+        "name": "HC0 Room thermostat offline last change"
       },
       "fault_7206": {
         "name": "Outdoor sensor open circuit last change"

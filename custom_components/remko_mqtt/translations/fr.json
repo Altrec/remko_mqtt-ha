@@ -73,7 +73,7 @@
         "name": "Défaut du moteur du détendeur électronique (ID7150)"
       },
       "fault_7156": {
-        "name": "Thermostat d’ambiance du circuit non mélangé hors ligne (ID7156)"
+        "name": "CC0 Thermostat d’ambiance hors ligne (ID7156)"
       },
       "fault_7206": {
         "name": "Circuit ouvert de la sonde extérieure (ID7206)"
@@ -426,7 +426,7 @@
         "name": "Défaut du moteur du détendeur électronique – dernière modification"
       },
       "fault_7156": {
-        "name": "Thermostat d’ambiance du circuit non mélangé hors ligne – dernière modification"
+        "name": "CC0 Thermostat d’ambiance hors ligne – dernière modification"
       },
       "fault_7206": {
         "name": "Circuit ouvert de la sonde extérieure – dernière modification"

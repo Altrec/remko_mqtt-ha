@@ -73,7 +73,7 @@
         "name": "Motorfehler am elektronischen Expansionsventil (ID7150)"
       },
       "fault_7156": {
-        "name": "Raumthermostat des ungemischten Heizkreises offline (ID7156)"
+        "name": "HK0 Raumthermostat offline (ID7156)"
       },
       "fault_7206": {
         "name": "Leitungsunterbrechung am Außenfühler (ID7206)"
@@ -426,7 +426,7 @@
         "name": "Motorfehler am elektronischen Expansionsventil – letzte Änderung"
       },
       "fault_7156": {
-        "name": "Raumthermostat des ungemischten Heizkreises offline – letzte Änderung"
+        "name": "HK0 Raumthermostat offline – letzte Änderung"
       },
       "fault_7206": {
         "name": "Leitungsunterbrechung am Außenfühler – letzte Änderung"

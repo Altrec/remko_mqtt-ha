@@ -73,7 +73,7 @@
         "name": "Awaria silnika elektronicznego zaworu rozprężnego (ID7150)"
       },
       "fault_7156": {
-        "name": "Termostat pokojowy obiegu bez mieszacza offline (ID7156)"
+        "name": "OG0 Termostat pokojowy offline (ID7156)"
       },
       "fault_7206": {
         "name": "Przerwa w obwodzie czujnika zewnętrznego (ID7206)"
@@ -426,7 +426,7 @@
         "name": "Awaria silnika elektronicznego zaworu rozprężnego – ostatnia zmiana"
       },
       "fault_7156": {
-        "name": "Termostat pokojowy obiegu bez mieszacza offline – ostatnia zmiana"
+        "name": "OG0 Termostat pokojowy offline – ostatnia zmiana"
       },
       "fault_7206": {
         "name": "Przerwa w obwodzie czujnika zewnętrznego – ostatnia zmiana"

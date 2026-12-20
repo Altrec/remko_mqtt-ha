@@ -73,7 +73,7 @@
         "name": "Guasto al motore della valvola di espansione elettronica (ID7150)"
       },
       "fault_7156": {
-        "name": "Termostato ambiente del circuito non miscelato offline (ID7156)"
+        "name": "CR0 Termostato ambiente offline (ID7156)"
       },
       "fault_7206": {
         "name": "Circuito aperto della sonda esterna (ID7206)"
@@ -426,7 +426,7 @@
         "name": "Guasto al motore della valvola di espansione elettronica – ultima modifica"
       },
       "fault_7156": {
-        "name": "Termostato ambiente del circuito non miscelato offline – ultima modifica"
+        "name": "CR0 Termostato ambiente offline – ultima modifica"
       },
       "fault_7206": {
         "name": "Circuito aperto della sonda esterna – ultima modifica"
