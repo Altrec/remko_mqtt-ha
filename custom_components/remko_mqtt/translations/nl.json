@@ -96,13 +96,13 @@
         "name": "Tijdsprogramma SWW C"
       },
       "timeprogram_hc_a": {
-        "name": "Tijdsprogramma VK A"
+        "name": "VK0 Tijdsprogramma A"
       },
       "timeprogram_hc_b": {
-        "name": "Tijdsprogramma VK B"
+        "name": "VK0 Tijdsprogramma B"
       },
       "timeprogram_hc_c": {
-        "name": "Tijdsprogramma VK C"
+        "name": "VK0 Tijdsprogramma C"
       }
     },
     "number": {

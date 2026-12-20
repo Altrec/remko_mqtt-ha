@@ -96,13 +96,13 @@
         "name": "Programme horaire ECS C"
       },
       "timeprogram_hc_a": {
-        "name": "Programme horaire CC A"
+        "name": "CC0 Programme horaire A"
       },
       "timeprogram_hc_b": {
-        "name": "Programme horaire CC B"
+        "name": "CC0 Programme horaire B"
       },
       "timeprogram_hc_c": {
-        "name": "Programme horaire CC C"
+        "name": "CC0 Programme horaire C"
       }
     },
     "number": {

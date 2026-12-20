@@ -96,13 +96,13 @@
         "name": "Programma orario ACS C"
       },
       "timeprogram_hc_a": {
-        "name": "Programma orario CR A"
+        "name": "CR0 Programma orario A"
       },
       "timeprogram_hc_b": {
-        "name": "Programma orario CR B"
+        "name": "CR0 Programma orario B"
       },
       "timeprogram_hc_c": {
-        "name": "Programma orario CR C"
+        "name": "CR0 Programma orario C"
       }
     },
     "number": {

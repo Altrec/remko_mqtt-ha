@@ -96,13 +96,13 @@
         "name": "Zeitprogramm WW C"
       },
       "timeprogram_hc_a": {
-        "name": "Zeitprogramm HK A"
+        "name": "HK0 Zeitprogramm A"
       },
       "timeprogram_hc_b": {
-        "name": "Zeitprogramm HK B"
+        "name": "HK0 Zeitprogramm B"
       },
       "timeprogram_hc_c": {
-        "name": "Zeitprogramm HK C"
+        "name": "HK0 Zeitprogramm C"
       }
     },
     "number": {

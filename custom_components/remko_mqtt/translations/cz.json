@@ -96,13 +96,13 @@
         "name": "Časový program TV C"
       },
       "timeprogram_hc_a": {
-        "name": "Časový program TO A"
+        "name": "TO0 Časový program A"
       },
       "timeprogram_hc_b": {
-        "name": "Časový program TO B"
+        "name": "TO0 Časový program B"
       },
       "timeprogram_hc_c": {
-        "name": "Časový program TO C"
+        "name": "TO0 Časový program C"
       }
     },
     "number": {

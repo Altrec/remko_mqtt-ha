@@ -96,13 +96,13 @@
         "name": "Time program DHW C"
       },
       "timeprogram_hc_a": {
-        "name": "Time program HC A"
+        "name": "HC0 Time program A"
       },
       "timeprogram_hc_b": {
-        "name": "Time program HC B"
+        "name": "HC0 Time program B"
       },
       "timeprogram_hc_c": {
-        "name": "Time program HC C"
+        "name": "HC0 Time program C"
       }
     },
     "number": {
