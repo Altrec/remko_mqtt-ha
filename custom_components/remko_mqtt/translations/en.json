@@ -162,7 +162,7 @@
         }
       },
       "hc2_room_control": {
-        "name": "HC0 Room control",
+        "name": "HC2 Room control",
         "state": {
           "0": "Off",
           "1": "ControlPanel 1",
