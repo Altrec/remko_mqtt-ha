@@ -94,15 +94,6 @@
       },
       "timeprogram_dhw_c": {
         "name": "Časový program TV C"
-      },
-      "timeprogram_hc_a": {
-        "name": "TO0 Časový program A"
-      },
-      "timeprogram_hc_b": {
-        "name": "TO0 Časový program B"
-      },
-      "timeprogram_hc_c": {
-        "name": "TO0 Časový program C"
       }
     },
     "number": {
@@ -552,6 +543,51 @@
       },
       "th_consumption": {
         "name": "Tepelný výkon"
+      },
+      "timeprogram_hc1_a": {
+        "name": "TO1 Časový program A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "TO1 Časový program B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "TO1 Časový program C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "TO2 Časový program A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "TO2 Časový program B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "TO2 Časový program C"
+      },
+      "timeprogram_hc3_a": {
+        "name": "TO3 Časový program A"
+      },
+      "timeprogram_hc3_b": {
+        "name": "TO3 Časový program B"
+      },
+      "timeprogram_hc3_c": {
+        "name": "TO3 Časový program C"
+      },
+      "timeprogram_hc4_a": {
+        "name": "TO4 Časový program A"
+      },
+      "timeprogram_hc4_b": {
+        "name": "TO4 Časový program B"
+      },
+      "timeprogram_hc4_c": {
+        "name": "TO4 Časový program C"
+      },
+      "timeprogram_hc_a": {
+        "name": "TO0 Časový program A"
+      },
+      "timeprogram_hc_b": {
+        "name": "TO0 Časový program B"
+      },
+      "timeprogram_hc_c": {
+        "name": "TO0 Časový program C"
       },
       "utility_block_signal": {
         "name": "Blokovací signál"

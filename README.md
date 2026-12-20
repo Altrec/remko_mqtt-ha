@@ -55,15 +55,19 @@ Debug messages are not yet fully implemented.
 
 The **Timeprogram function** select is now **HC0 Timeprogram function** on both WSP and WKF. Existing entity IDs and numeric options stay the same. This setting controls what happens outside the scheduled hours. It does not edit the schedule itself.
 
-| Circuit | Register | Enabled by default |
-| --- | --- | --- |
-| Unmixed (HC0) | 2149 | Yes |
-| Mixed 1 (HC1, WSP) | 2150 | No |
-| Mixed 2 (HC2, WSP) | 2153 | No |
-| Mixed 3 (HC3, WSP cascade) | 2154 | No |
-| Mixed 4 (HC4, WSP cascade) | 2155 | No |
+| Circuit | Function | Program A | Program B | Program C |
+| --- | --- | --- | --- | --- |
+| HC0 | 2149 | 1785 | 1941 | 1942 |
+| HC1 | 2150 | 1784 | 1943 | 1944 |
+| HC2 | 2153 | 2194 | 2195 | 2196 |
+| HC3 | 2154 | 1559 | 1558 | 1077 |
+| HC4 | 2155 | 2108 | 2110 | 2112 |
 
-Enable only the mixed circuits configured on your controller. The integration does not detect installed circuits or cascade status. For automations, use `select.select_option` with `"0"` for Reduction or `"1"` for Deactivation. The latter applies to that circuit only.
+Each circuit stores three independent weekly schedules. The shared User profile (1936) selects A, B or C across all circuits. HC3 and HC4 require a cascade. The four new function selects and twelve new schedule sensors are WSP-only and disabled by default.
+
+Enable the relevant schedule sensor on the device page. Read its `timeprogram` attribute and use the `remko_mqtt.update_timeprogram` action with that sensor's entity ID and the complete weekly schedule. Omitted days are cleared. Editing a schedule does not select the active profile.
+
+The integration does not detect installed circuits or cascade status. For automations, use `select.select_option` with `"0"` for Reduction or `"1"` for Deactivation. The latter applies to that circuit only.
 
 # Contributing
 Contributions are welcome! If you'd like to contribute, feel free to pick up anything on the current [GitHub issues](https://github.com/Altrec/remko_mqtt-ha/issues) list!

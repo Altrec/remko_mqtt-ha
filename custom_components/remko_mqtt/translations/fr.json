@@ -94,15 +94,6 @@
       },
       "timeprogram_dhw_c": {
         "name": "Programme horaire ECS C"
-      },
-      "timeprogram_hc_a": {
-        "name": "CC0 Programme horaire A"
-      },
-      "timeprogram_hc_b": {
-        "name": "CC0 Programme horaire B"
-      },
-      "timeprogram_hc_c": {
-        "name": "CC0 Programme horaire C"
       }
     },
     "number": {
@@ -552,6 +543,51 @@
       },
       "th_consumption": {
         "name": "Puissance therm."
+      },
+      "timeprogram_hc1_a": {
+        "name": "CC1 Programme horaire A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "CC1 Programme horaire B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "CC1 Programme horaire C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "CC2 Programme horaire A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "CC2 Programme horaire B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "CC2 Programme horaire C"
+      },
+      "timeprogram_hc3_a": {
+        "name": "CC3 Programme horaire A"
+      },
+      "timeprogram_hc3_b": {
+        "name": "CC3 Programme horaire B"
+      },
+      "timeprogram_hc3_c": {
+        "name": "CC3 Programme horaire C"
+      },
+      "timeprogram_hc4_a": {
+        "name": "CC4 Programme horaire A"
+      },
+      "timeprogram_hc4_b": {
+        "name": "CC4 Programme horaire B"
+      },
+      "timeprogram_hc4_c": {
+        "name": "CC4 Programme horaire C"
+      },
+      "timeprogram_hc_a": {
+        "name": "CC0 Programme horaire A"
+      },
+      "timeprogram_hc_b": {
+        "name": "CC0 Programme horaire B"
+      },
+      "timeprogram_hc_c": {
+        "name": "CC0 Programme horaire C"
       },
       "utility_block_signal": {
         "name": "Signal de blocage"

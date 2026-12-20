@@ -94,15 +94,6 @@
       },
       "timeprogram_dhw_c": {
         "name": "Programma orario ACS C"
-      },
-      "timeprogram_hc_a": {
-        "name": "CR0 Programma orario A"
-      },
-      "timeprogram_hc_b": {
-        "name": "CR0 Programma orario B"
-      },
-      "timeprogram_hc_c": {
-        "name": "CR0 Programma orario C"
       }
     },
     "number": {
@@ -552,6 +543,51 @@
       },
       "th_consumption": {
         "name": "Potenza term."
+      },
+      "timeprogram_hc1_a": {
+        "name": "CR1 Programma orario A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "CR1 Programma orario B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "CR1 Programma orario C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "CR2 Programma orario A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "CR2 Programma orario B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "CR2 Programma orario C"
+      },
+      "timeprogram_hc3_a": {
+        "name": "CR3 Programma orario A"
+      },
+      "timeprogram_hc3_b": {
+        "name": "CR3 Programma orario B"
+      },
+      "timeprogram_hc3_c": {
+        "name": "CR3 Programma orario C"
+      },
+      "timeprogram_hc4_a": {
+        "name": "CR4 Programma orario A"
+      },
+      "timeprogram_hc4_b": {
+        "name": "CR4 Programma orario B"
+      },
+      "timeprogram_hc4_c": {
+        "name": "CR4 Programma orario C"
+      },
+      "timeprogram_hc_a": {
+        "name": "CR0 Programma orario A"
+      },
+      "timeprogram_hc_b": {
+        "name": "CR0 Programma orario B"
+      },
+      "timeprogram_hc_c": {
+        "name": "CR0 Programma orario C"
       },
       "utility_block_signal": {
         "name": "Segnale di blocco"

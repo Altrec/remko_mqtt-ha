@@ -94,15 +94,6 @@
       },
       "timeprogram_dhw_c": {
         "name": "Tijdsprogramma SWW C"
-      },
-      "timeprogram_hc_a": {
-        "name": "VK0 Tijdsprogramma A"
-      },
-      "timeprogram_hc_b": {
-        "name": "VK0 Tijdsprogramma B"
-      },
-      "timeprogram_hc_c": {
-        "name": "VK0 Tijdsprogramma C"
       }
     },
     "number": {
@@ -552,6 +543,51 @@
       },
       "th_consumption": {
         "name": "Therm. vermogen"
+      },
+      "timeprogram_hc1_a": {
+        "name": "VK1 Tijdsprogramma A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "VK1 Tijdsprogramma B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "VK1 Tijdsprogramma C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "VK2 Tijdsprogramma A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "VK2 Tijdsprogramma B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "VK2 Tijdsprogramma C"
+      },
+      "timeprogram_hc3_a": {
+        "name": "VK3 Tijdsprogramma A"
+      },
+      "timeprogram_hc3_b": {
+        "name": "VK3 Tijdsprogramma B"
+      },
+      "timeprogram_hc3_c": {
+        "name": "VK3 Tijdsprogramma C"
+      },
+      "timeprogram_hc4_a": {
+        "name": "VK4 Tijdsprogramma A"
+      },
+      "timeprogram_hc4_b": {
+        "name": "VK4 Tijdsprogramma B"
+      },
+      "timeprogram_hc4_c": {
+        "name": "VK4 Tijdsprogramma C"
+      },
+      "timeprogram_hc_a": {
+        "name": "VK0 Tijdsprogramma A"
+      },
+      "timeprogram_hc_b": {
+        "name": "VK0 Tijdsprogramma B"
+      },
+      "timeprogram_hc_c": {
+        "name": "VK0 Tijdsprogramma C"
       },
       "utility_block_signal": {
         "name": "Blokkeringssignaal"

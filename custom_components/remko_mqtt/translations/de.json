@@ -94,15 +94,6 @@
       },
       "timeprogram_dhw_c": {
         "name": "Zeitprogramm WW C"
-      },
-      "timeprogram_hc_a": {
-        "name": "HK0 Zeitprogramm A"
-      },
-      "timeprogram_hc_b": {
-        "name": "HK0 Zeitprogramm B"
-      },
-      "timeprogram_hc_c": {
-        "name": "HK0 Zeitprogramm C"
       }
     },
     "number": {
@@ -552,6 +543,51 @@
       },
       "th_consumption": {
         "name": "Leistung thermisch"
+      },
+      "timeprogram_hc1_a": {
+        "name": "HK1 Zeitprogramm A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "HK1 Zeitprogramm B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "HK1 Zeitprogramm C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "HK2 Zeitprogramm A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "HK2 Zeitprogramm B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "HK2 Zeitprogramm C"
+      },
+      "timeprogram_hc3_a": {
+        "name": "HK3 Zeitprogramm A"
+      },
+      "timeprogram_hc3_b": {
+        "name": "HK3 Zeitprogramm B"
+      },
+      "timeprogram_hc3_c": {
+        "name": "HK3 Zeitprogramm C"
+      },
+      "timeprogram_hc4_a": {
+        "name": "HK4 Zeitprogramm A"
+      },
+      "timeprogram_hc4_b": {
+        "name": "HK4 Zeitprogramm B"
+      },
+      "timeprogram_hc4_c": {
+        "name": "HK4 Zeitprogramm C"
+      },
+      "timeprogram_hc_a": {
+        "name": "HK0 Zeitprogramm A"
+      },
+      "timeprogram_hc_b": {
+        "name": "HK0 Zeitprogramm B"
+      },
+      "timeprogram_hc_c": {
+        "name": "HK0 Zeitprogramm C"
       },
       "utility_block_signal": {
         "name": "Sperrsignal"

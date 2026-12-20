@@ -94,15 +94,6 @@
       },
       "timeprogram_dhw_c": {
         "name": "Program czasowy CWU C"
-      },
-      "timeprogram_hc_a": {
-        "name": "OG0 Program czasowy A"
-      },
-      "timeprogram_hc_b": {
-        "name": "OG0 Program czasowy B"
-      },
-      "timeprogram_hc_c": {
-        "name": "OG0 Program czasowy C"
       }
     },
     "number": {
@@ -552,6 +543,51 @@
       },
       "th_consumption": {
         "name": "Moc cieplna"
+      },
+      "timeprogram_hc1_a": {
+        "name": "OG1 Program czasowy A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "OG1 Program czasowy B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "OG1 Program czasowy C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "OG2 Program czasowy A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "OG2 Program czasowy B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "OG2 Program czasowy C"
+      },
+      "timeprogram_hc3_a": {
+        "name": "OG3 Program czasowy A"
+      },
+      "timeprogram_hc3_b": {
+        "name": "OG3 Program czasowy B"
+      },
+      "timeprogram_hc3_c": {
+        "name": "OG3 Program czasowy C"
+      },
+      "timeprogram_hc4_a": {
+        "name": "OG4 Program czasowy A"
+      },
+      "timeprogram_hc4_b": {
+        "name": "OG4 Program czasowy B"
+      },
+      "timeprogram_hc4_c": {
+        "name": "OG4 Program czasowy C"
+      },
+      "timeprogram_hc_a": {
+        "name": "OG0 Program czasowy A"
+      },
+      "timeprogram_hc_b": {
+        "name": "OG0 Program czasowy B"
+      },
+      "timeprogram_hc_c": {
+        "name": "OG0 Program czasowy C"
       },
       "utility_block_signal": {
         "name": "Sygnał blokady"

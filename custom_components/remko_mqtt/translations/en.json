@@ -94,15 +94,6 @@
       },
       "timeprogram_dhw_c": {
         "name": "Time program DHW C"
-      },
-      "timeprogram_hc_a": {
-        "name": "HC0 Time program A"
-      },
-      "timeprogram_hc_b": {
-        "name": "HC0 Time program B"
-      },
-      "timeprogram_hc_c": {
-        "name": "HC0 Time program C"
       }
     },
     "number": {
@@ -552,6 +543,51 @@
       },
       "th_consumption": {
         "name": "Therm. power"
+      },
+      "timeprogram_hc1_a": {
+        "name": "HC1 Time program A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "HC1 Time program B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "HC1 Time program C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "HC2 Time program A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "HC2 Time program B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "HC2 Time program C"
+      },
+      "timeprogram_hc3_a": {
+        "name": "HC3 Time program A"
+      },
+      "timeprogram_hc3_b": {
+        "name": "HC3 Time program B"
+      },
+      "timeprogram_hc3_c": {
+        "name": "HC3 Time program C"
+      },
+      "timeprogram_hc4_a": {
+        "name": "HC4 Time program A"
+      },
+      "timeprogram_hc4_b": {
+        "name": "HC4 Time program B"
+      },
+      "timeprogram_hc4_c": {
+        "name": "HC4 Time program C"
+      },
+      "timeprogram_hc_a": {
+        "name": "HC0 Time program A"
+      },
+      "timeprogram_hc_b": {
+        "name": "HC0 Time program B"
+      },
+      "timeprogram_hc_c": {
+        "name": "HC0 Time program C"
       },
       "utility_block_signal": {
         "name": "Blocking signal"
