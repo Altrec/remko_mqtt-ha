@@ -4,6 +4,7 @@ import logging
 from typing import Any
 
 import probatio as vol
+
 from homeassistant import config_entries
 from homeassistant.components.mqtt import valid_subscribe_topic
 from homeassistant.core import callback
@@ -14,11 +15,11 @@ from .remko_regs import (
     GROUP_BUFFER,
     GROUP_CIRCULATION,
     GROUP_CORE,
-    GROUP_DIAGNOSTICS,
     GROUP_DHW,
+    GROUP_DIAGNOSTICS,
     GROUP_HC0,
     GROUP_HC1,
-    GROUP_HC2,
+    # GROUP_HC2,
     GROUP_SCHEDULES,
     WKF,
     WSP,
@@ -40,7 +41,7 @@ GROUP_OPTIONS = [
     selector.SelectOptionDict(value=GROUP_BUFFER, label="Buffer"),
     selector.SelectOptionDict(value=GROUP_HC0, label="HC0"),
     selector.SelectOptionDict(value=GROUP_HC1, label="HC1"),
-    selector.SelectOptionDict(value=GROUP_HC2, label="HC2"),
+    # selector.SelectOptionDict(value=GROUP_HC2, label="HC2"),
     selector.SelectOptionDict(value=GROUP_SCHEDULES, label="Schedules"),
     selector.SelectOptionDict(value=GROUP_DIAGNOSTICS, label="Diagnostics"),
 ]

@@ -193,6 +193,13 @@ class HeatPump:
             for register_id, value in json_dict.items():
                 reg_id_str = str(register_id)
                 if reg_id_str in self._reg_name:
+                    if value is None or (
+                        isinstance(value, str) and value.strip() == ""
+                    ):
+                        _LOGGER.debug(
+                            "Skipping empty value for register %s", reg_id_str
+                        )
+                        continue
                     self._update_hpstate(reg_id_str, value)
 
             active_regs_str = {str(reg) for reg in self._active_regs}
