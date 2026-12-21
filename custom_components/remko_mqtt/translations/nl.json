@@ -160,11 +160,25 @@
           "1": "Vaste temperatuur"
         }
       },
+      "hc1_timemode": {
+        "name": "VK1 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
       "hc2_heating_circ_mode": {
         "name": "VK2 Verwarmingsmodus",
         "state": {
           "0": "Stooklijn",
           "1": "Vaste temperatuur"
+        }
+      },
+      "hc2_timemode": {
+        "name": "VK2 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
         }
       },
       "hc3_heating_circ_mode": {
@@ -174,11 +188,25 @@
           "1": "Vaste temperatuur"
         }
       },
+      "hc3_timemode": {
+        "name": "VK3 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
       "hc4_heating_circ_mode": {
         "name": "VK4 Verwarmingsmodus",
         "state": {
           "0": "Stooklijn",
           "1": "Vaste temperatuur"
+        }
+      },
+      "hc4_timemode": {
+        "name": "VK4 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
         }
       },
       "main_mode": {

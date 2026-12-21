@@ -160,11 +160,25 @@
           "1": "Stała temperatura"
         }
       },
+      "hc1_timemode": {
+        "name": "OG1 Funkcja programu czasowego",
+        "state": {
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
+        }
+      },
       "hc2_heating_circ_mode": {
         "name": "OG2 Tryb ogrzewania",
         "state": {
           "0": "Krzywa grzewcza",
           "1": "Stała temperatura"
+        }
+      },
+      "hc2_timemode": {
+        "name": "OG2 Funkcja programu czasowego",
+        "state": {
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
         }
       },
       "hc3_heating_circ_mode": {
@@ -174,11 +188,25 @@
           "1": "Stała temperatura"
         }
       },
+      "hc3_timemode": {
+        "name": "OG3 Funkcja programu czasowego",
+        "state": {
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
+        }
+      },
       "hc4_heating_circ_mode": {
         "name": "OG4 Tryb ogrzewania",
         "state": {
           "0": "Krzywa grzewcza",
           "1": "Stała temperatura"
+        }
+      },
+      "hc4_timemode": {
+        "name": "OG4 Funkcja programu czasowego",
+        "state": {
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
         }
       },
       "main_mode": {

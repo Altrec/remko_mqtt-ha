@@ -160,11 +160,25 @@
           "1": "Fixed temperature"
         }
       },
+      "hc1_timemode": {
+        "name": "HC1 Timeprogram function",
+        "state": {
+          "0": "Reduction",
+          "1": "Deactivation"
+        }
+      },
       "hc2_heating_circ_mode": {
         "name": "HC2 Heating mode",
         "state": {
           "0": "Heating curve",
           "1": "Fixed temperature"
+        }
+      },
+      "hc2_timemode": {
+        "name": "HC2 Timeprogram function",
+        "state": {
+          "0": "Reduction",
+          "1": "Deactivation"
         }
       },
       "hc3_heating_circ_mode": {
@@ -174,11 +188,25 @@
           "1": "Fixed temperature"
         }
       },
+      "hc3_timemode": {
+        "name": "HC3 Timeprogram function",
+        "state": {
+          "0": "Reduction",
+          "1": "Deactivation"
+        }
+      },
       "hc4_heating_circ_mode": {
         "name": "HC4 Heating mode",
         "state": {
           "0": "Heating curve",
           "1": "Fixed temperature"
+        }
+      },
+      "hc4_timemode": {
+        "name": "HC4 Timeprogram function",
+        "state": {
+          "0": "Reduction",
+          "1": "Deactivation"
         }
       },
       "main_mode": {

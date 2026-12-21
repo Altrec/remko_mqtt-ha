@@ -160,11 +160,25 @@
           "1": "Temperatura fissa"
         }
       },
+      "hc1_timemode": {
+        "name": "CR1 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
       "hc2_heating_circ_mode": {
         "name": "CR2 Modalità di riscaldamento",
         "state": {
           "0": "Curva di riscaldamento",
           "1": "Temperatura fissa"
+        }
+      },
+      "hc2_timemode": {
+        "name": "CR2 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
         }
       },
       "hc3_heating_circ_mode": {
@@ -174,11 +188,25 @@
           "1": "Temperatura fissa"
         }
       },
+      "hc3_timemode": {
+        "name": "CR3 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
       "hc4_heating_circ_mode": {
         "name": "CR4 Modalità di riscaldamento",
         "state": {
           "0": "Curva di riscaldamento",
           "1": "Temperatura fissa"
+        }
+      },
+      "hc4_timemode": {
+        "name": "CR4 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
         }
       },
       "main_mode": {

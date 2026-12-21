@@ -81,6 +81,7 @@ REMKO_REGISTERS = [
     # --- hc1 ---
     ("hc1_heating_circ_mode", ["1973", "select_input", "", 0, 1, "", False], ALL, {GROUP_HC1}),
     ("hc1_fixed_temp_req", ["1974", "sensor_temp_inp", "ºC", 10.0, 60.0, "", False], ALL, {GROUP_HC1}),
+
     ("hc1_target_temp", ["5035", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_actual_temp", ["5036", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_pump_speed_abs", ["5044", "sensor_num", "rpm", "", "", "", False], ALL, {GROUP_HC1}),
@@ -106,6 +107,7 @@ REMKO_REGISTERS = [
     ("hc1_setpoint_offset", ["5718", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_pump_demand", ["5799", "binary_sensor", "", "", "", "", False], ALL, {GROUP_HC1}),
     # --- hc2 ---
+    # The second mixed circuit must be enabled on the controller (2210 = 1).
     ("hc2_heating_circ_mode", ["2186", "select_input", "", 0, 1, "", False], ALL, {GROUP_HC2}),
     ("hc2_fixed_temp_req", ["2187", "sensor_temp_inp", "ºC", 10.0, 60.0, "", False], ALL, {GROUP_HC2}),
 
@@ -113,9 +115,11 @@ REMKO_REGISTERS = [
     # --- hc3 ---
     ("hc3_heating_circ_mode", ["1664", "select_input", "", 0, 1, "", False], ALL, {GROUP_HC3}),
     ("hc3_fixed_temp_req", ["1996", "sensor_temp_inp", "ºC", 10.0, 60.0, "", False], ALL, {GROUP_HC3}),
+
     # --- hc4 ---
     ("hc4_heating_circ_mode", ["2103", "select_input", "", 0, 1, "", False], ALL, {GROUP_HC4}),
     ("hc4_fixed_temp_req", ["2105", "sensor_temp_inp", "ºC", 10.0, 60.0, "", False], ALL, {GROUP_HC4}),
+
     # --- shared / multi-group ---
     ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),
     ("room_climate", ["5148", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),
