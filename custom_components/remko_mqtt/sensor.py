@@ -331,6 +331,9 @@ class HeatPumpSensor(SensorEntity):
             _LOGGER.exception("Failed converting timeprogram for %s", self.entity_id)
             return
 
+        if timeprogram_hex is None:
+            return
+
         # Send to heat pump
         await self._heatpump.send_mqtt_reg(self._reg_name, timeprogram_hex)
 
