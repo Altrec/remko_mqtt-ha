@@ -1,4 +1,4 @@
-# Monitoring the WSP unmixed heating circuit (HC0)
+# Monitoring the unmixed heating circuit (HC0) on WKF and WSP
 
 On the Remko MQTT device page, open the disabled entities and enable the
 readings you need. These sensors are read-only. The pump demand indicates
@@ -17,3 +17,7 @@ Compare the circuit target with the existing actual temperature (5034).
 Room readings depend on the configured room controller. On Smart-Control
 4.29.37741 the HC0 menu requires 1021 = 1 and the room readings are shown
 when room control (1287) is nonzero.
+
+After repeated communication errors, the controller can substitute the
+corrected room setpoint for the measured room temperature. Check the
+controller for faults if the two readings remain identical.
