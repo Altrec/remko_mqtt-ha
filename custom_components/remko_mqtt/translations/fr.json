@@ -77,101 +77,101 @@
       "compressor_status": {
         "name": "Statut du compresseur"
       },
-      "error_status": {
-        "name": "Statut de défaut"
-      },
-      "fault_7103": {
+      "diagnostic_7103": {
         "name": "Défaut de phase (ID7103)"
       },
-      "fault_7109": {
+      "diagnostic_7109": {
         "name": "Défaut de communication avec la pompe à chaleur 1 (ID7109)"
       },
-      "fault_7150": {
+      "diagnostic_7150": {
         "name": "Défaut du moteur du détendeur électronique (ID7150)"
       },
-      "fault_7156": {
+      "diagnostic_7156": {
         "name": "CC0 Thermostat d’ambiance hors ligne (ID7156)"
       },
-      "fault_7206": {
+      "diagnostic_7206": {
         "name": "Circuit ouvert de la sonde extérieure (ID7206)"
       },
-      "fault_7246": {
+      "diagnostic_7246": {
         "name": "Basse pression (ID7246)"
       },
-      "fault_7255": {
+      "diagnostic_7255": {
         "name": "Erreur EEPROM (ID7255)"
       },
-      "fault_7258": {
+      "diagnostic_7258": {
         "name": "Température maximale de refoulement (ID7258)"
       },
-      "fault_7259": {
+      "diagnostic_7259": {
         "name": "Haute pression (ID7259)"
       },
-      "fault_7260": {
+      "diagnostic_7260": {
         "name": "Arrêt pour haute pression détectée par le transducteur (ID7260)"
       },
-      "fault_7263": {
+      "diagnostic_7263": {
         "name": "Défaut de la sonde de température de sortie de saumure (ID7263)"
       },
-      "fault_7264": {
+      "diagnostic_7264": {
         "name": "Défaut de la sonde de température d’entrée (ID7264)"
       },
-      "fault_7267": {
+      "diagnostic_7267": {
         "name": "Défaut de la sonde de température de sortie (ID7267)"
       },
-      "fault_7269": {
+      "diagnostic_7269": {
         "name": "Défaut de la sonde de température de refoulement (ID7269)"
       },
-      "fault_7270": {
+      "diagnostic_7270": {
         "name": "Défaut de la sonde de température d’aspiration (ID7270)"
       },
-      "fault_7271": {
+      "diagnostic_7271": {
         "name": "Défaut du capteur haute pression (ID7271)"
       },
-      "fault_7272": {
+      "diagnostic_7272": {
         "name": "Défaut du capteur basse pression (ID7272)"
       },
-      "fault_7278": {
+      "diagnostic_7278": {
         "name": "Surchauffe insuffisante (ID7278)"
       },
-      "fault_7282": {
+      "diagnostic_7282": {
         "name": "Différence de pression insuffisante (ID7282)"
       },
-      "fault_7285": {
+      "diagnostic_7285": {
         "name": "Température d’aspiration trop basse (ID7285)"
       },
-      "fault_7287": {
+      "diagnostic_7287": {
         "name": "Température d’évaporation trop basse (ID7287)"
       },
-      "fault_7288": {
+      "diagnostic_7288": {
         "name": "Température d’évaporation trop élevée (ID7288)"
       },
-      "fault_7289": {
+      "diagnostic_7289": {
         "name": "Température de condensation trop élevée (ID7289)"
       },
-      "fault_7321": {
+      "diagnostic_7321": {
         "name": "Débit de saumure insuffisant (ID7321)"
       },
-      "fault_7322": {
+      "diagnostic_7322": {
         "name": "Protection antigel du circuit de saumure (ID7322)"
       },
-      "fault_7325": {
+      "diagnostic_7325": {
         "name": "Échec du démarrage du compresseur (ID7325)"
       },
-      "fault_7326": {
+      "diagnostic_7326": {
         "name": "Déclenchement de la sécurité du circuit de saumure (ID7326)"
       },
-      "fault_7332": {
+      "diagnostic_7332": {
         "name": "Protection antigel de l’échangeur de chaleur (ID7332)"
       },
-      "fault_8101": {
+      "diagnostic_8101": {
         "name": "Débit insuffisant pour démarrer la pompe à chaleur (ID8101)"
       },
-      "fault_8109": {
+      "diagnostic_8109": {
         "name": "Défaut de la sonde EVD EVO (ID8109)"
       },
-      "fault_8132": {
+      "diagnostic_8132": {
         "name": "Mode hors gel actif"
+      },
+      "error_status": {
+        "name": "Statut de défaut"
       },
       "hc1_pump_demand": {
         "name": "CC1 Demande de pompe"
@@ -308,6 +308,99 @@
       "dhw_tank_target_temp": {
         "name": "T° consigne ballon ECS"
       },
+      "diagnostic_7103": {
+        "name": "Défaut de phase – dernière modification"
+      },
+      "diagnostic_7109": {
+        "name": "Défaut de communication avec la pompe à chaleur 1 – dernière modification"
+      },
+      "diagnostic_7150": {
+        "name": "Défaut du moteur du détendeur électronique – dernière modification"
+      },
+      "diagnostic_7156": {
+        "name": "CC0 Thermostat d’ambiance hors ligne – dernière modification"
+      },
+      "diagnostic_7206": {
+        "name": "Circuit ouvert de la sonde extérieure – dernière modification"
+      },
+      "diagnostic_7246": {
+        "name": "Basse pression – dernière modification"
+      },
+      "diagnostic_7255": {
+        "name": "Erreur EEPROM – dernière modification"
+      },
+      "diagnostic_7258": {
+        "name": "Température maximale de refoulement – dernière modification"
+      },
+      "diagnostic_7259": {
+        "name": "Haute pression – dernière modification"
+      },
+      "diagnostic_7260": {
+        "name": "Arrêt pour haute pression détectée par le transducteur – dernière modification"
+      },
+      "diagnostic_7263": {
+        "name": "Défaut de la sonde de température de sortie de saumure – dernière modification"
+      },
+      "diagnostic_7264": {
+        "name": "Défaut de la sonde de température d’entrée – dernière modification"
+      },
+      "diagnostic_7267": {
+        "name": "Défaut de la sonde de température de sortie – dernière modification"
+      },
+      "diagnostic_7269": {
+        "name": "Défaut de la sonde de température de refoulement – dernière modification"
+      },
+      "diagnostic_7270": {
+        "name": "Défaut de la sonde de température d’aspiration – dernière modification"
+      },
+      "diagnostic_7271": {
+        "name": "Défaut du capteur haute pression – dernière modification"
+      },
+      "diagnostic_7272": {
+        "name": "Défaut du capteur basse pression – dernière modification"
+      },
+      "diagnostic_7278": {
+        "name": "Surchauffe insuffisante – dernière modification"
+      },
+      "diagnostic_7282": {
+        "name": "Différence de pression insuffisante – dernière modification"
+      },
+      "diagnostic_7285": {
+        "name": "Température d’aspiration trop basse – dernière modification"
+      },
+      "diagnostic_7287": {
+        "name": "Température d’évaporation trop basse – dernière modification"
+      },
+      "diagnostic_7288": {
+        "name": "Température d’évaporation trop élevée – dernière modification"
+      },
+      "diagnostic_7289": {
+        "name": "Température de condensation trop élevée – dernière modification"
+      },
+      "diagnostic_7321": {
+        "name": "Débit de saumure insuffisant – dernière modification"
+      },
+      "diagnostic_7322": {
+        "name": "Protection antigel du circuit de saumure – dernière modification"
+      },
+      "diagnostic_7325": {
+        "name": "Échec du démarrage du compresseur – dernière modification"
+      },
+      "diagnostic_7326": {
+        "name": "Déclenchement de la sécurité du circuit de saumure – dernière modification"
+      },
+      "diagnostic_7332": {
+        "name": "Protection antigel de l’échangeur de chaleur – dernière modification"
+      },
+      "diagnostic_8101": {
+        "name": "Débit insuffisant pour démarrer la pompe à chaleur – dernière modification"
+      },
+      "diagnostic_8109": {
+        "name": "Défaut de la sonde EVD EVO – dernière modification"
+      },
+      "diagnostic_8132": {
+        "name": "Mode hors gel – dernière modification"
+      },
       "discharge_temp": {
         "name": "Temp. de refoulement"
       },
@@ -359,99 +452,6 @@
       },
       "expansion_valve": {
         "name": "Degré d'ouvert. vanne détente"
-      },
-      "fault_7103": {
-        "name": "Défaut de phase – dernière modification"
-      },
-      "fault_7109": {
-        "name": "Défaut de communication avec la pompe à chaleur 1 – dernière modification"
-      },
-      "fault_7150": {
-        "name": "Défaut du moteur du détendeur électronique – dernière modification"
-      },
-      "fault_7156": {
-        "name": "CC0 Thermostat d’ambiance hors ligne – dernière modification"
-      },
-      "fault_7206": {
-        "name": "Circuit ouvert de la sonde extérieure – dernière modification"
-      },
-      "fault_7246": {
-        "name": "Basse pression – dernière modification"
-      },
-      "fault_7255": {
-        "name": "Erreur EEPROM – dernière modification"
-      },
-      "fault_7258": {
-        "name": "Température maximale de refoulement – dernière modification"
-      },
-      "fault_7259": {
-        "name": "Haute pression – dernière modification"
-      },
-      "fault_7260": {
-        "name": "Arrêt pour haute pression détectée par le transducteur – dernière modification"
-      },
-      "fault_7263": {
-        "name": "Défaut de la sonde de température de sortie de saumure – dernière modification"
-      },
-      "fault_7264": {
-        "name": "Défaut de la sonde de température d’entrée – dernière modification"
-      },
-      "fault_7267": {
-        "name": "Défaut de la sonde de température de sortie – dernière modification"
-      },
-      "fault_7269": {
-        "name": "Défaut de la sonde de température de refoulement – dernière modification"
-      },
-      "fault_7270": {
-        "name": "Défaut de la sonde de température d’aspiration – dernière modification"
-      },
-      "fault_7271": {
-        "name": "Défaut du capteur haute pression – dernière modification"
-      },
-      "fault_7272": {
-        "name": "Défaut du capteur basse pression – dernière modification"
-      },
-      "fault_7278": {
-        "name": "Surchauffe insuffisante – dernière modification"
-      },
-      "fault_7282": {
-        "name": "Différence de pression insuffisante – dernière modification"
-      },
-      "fault_7285": {
-        "name": "Température d’aspiration trop basse – dernière modification"
-      },
-      "fault_7287": {
-        "name": "Température d’évaporation trop basse – dernière modification"
-      },
-      "fault_7288": {
-        "name": "Température d’évaporation trop élevée – dernière modification"
-      },
-      "fault_7289": {
-        "name": "Température de condensation trop élevée – dernière modification"
-      },
-      "fault_7321": {
-        "name": "Débit de saumure insuffisant – dernière modification"
-      },
-      "fault_7322": {
-        "name": "Protection antigel du circuit de saumure – dernière modification"
-      },
-      "fault_7325": {
-        "name": "Échec du démarrage du compresseur – dernière modification"
-      },
-      "fault_7326": {
-        "name": "Déclenchement de la sécurité du circuit de saumure – dernière modification"
-      },
-      "fault_7332": {
-        "name": "Protection antigel de l’échangeur de chaleur – dernière modification"
-      },
-      "fault_8101": {
-        "name": "Débit insuffisant pour démarrer la pompe à chaleur – dernière modification"
-      },
-      "fault_8109": {
-        "name": "Défaut de la sonde EVD EVO – dernière modification"
-      },
-      "fault_8132": {
-        "name": "Mode hors gel – dernière modification"
       },
       "hc1_absence": {
         "name": "CC1 Statut d'absence",

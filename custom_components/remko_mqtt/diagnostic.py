@@ -39,7 +39,8 @@ class DiagnosticEntity(Entity):
         self._pump = pump
         self._reg_id = data[FIELD_REGID]
         self._reg_type = data[FIELD_REGTYPE]
-        self._attr_translation_key = name
+        # Keep the existing unique IDs for both faults and operating modes.
+        self._attr_translation_key = f"diagnostic_{self._reg_id}"
         self._attr_unique_id = f"{pump.id}_{name}_{self._suffix}"
         self._attr_entity_registry_enabled_default = data[FIELD_ACTIVE]
         self._attr_device_info = DeviceInfo(

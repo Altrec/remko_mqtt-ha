@@ -107,8 +107,10 @@ class TestWSPDiagnostics(IsolatedAsyncioTestCase):
             2 * len(self.expected_codes),
         )
         for entity in records:
-            key = entity._attr_translation_key
-            code = self.records[key]
+            code = entity._attr_extra_state_attributes["remko_code"]
+            key = f"fault_{code}"
+            self.assertEqual(self.records[key], code)
+            self.assertEqual(entity._attr_translation_key, f"diagnostic_{code}")
             self.assertEqual(entity._attr_extra_state_attributes, {"remko_code": code})
             self.assertEqual(entity._attr_entity_category, EntityCategory.DIAGNOSTIC)
             self.assertFalse(entity._attr_entity_registry_enabled_default)
@@ -294,10 +296,12 @@ class TestWSPDiagnostics(IsolatedAsyncioTestCase):
             )["entity"]
             for domain in ("binary_sensor", "sensor"):
                 group = entities[domain]
-                keys = [key for key in group if key in self.records]
-                self.assertEqual(keys, sorted(self.records))
-                for key, code in self.records.items():
-                    name = group[key]["name"]
+                expected = {f"diagnostic_{code}" for code in self.records.values()}
+                self.assertEqual(
+                    [key for key in group if key in expected], sorted(expected)
+                )
+                for code in self.records.values():
+                    name = group[f"diagnostic_{code}"]["name"]
                     self.assertTrue(name.strip())
                     if domain == "binary_sensor" and code != "8132":
                         self.assertTrue(name.endswith(f" (ID{code})"))

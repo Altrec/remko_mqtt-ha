@@ -77,101 +77,101 @@
       "compressor_status": {
         "name": "Compressor status"
       },
-      "error_status": {
-        "name": "Error status"
-      },
-      "fault_7103": {
+      "diagnostic_7103": {
         "name": "Phase error (ID7103)"
       },
-      "fault_7109": {
+      "diagnostic_7109": {
         "name": "Heat pump 1 communication fault (ID7109)"
       },
-      "fault_7150": {
+      "diagnostic_7150": {
         "name": "EEV motor error (ID7150)"
       },
-      "fault_7156": {
+      "diagnostic_7156": {
         "name": "HC0 Room thermostat offline (ID7156)"
       },
-      "fault_7206": {
+      "diagnostic_7206": {
         "name": "Outdoor sensor open circuit (ID7206)"
       },
-      "fault_7246": {
+      "diagnostic_7246": {
         "name": "Low pressure (ID7246)"
       },
-      "fault_7255": {
+      "diagnostic_7255": {
         "name": "EEPROM error (ID7255)"
       },
-      "fault_7258": {
+      "diagnostic_7258": {
         "name": "Maximum discharge temperature (ID7258)"
       },
-      "fault_7259": {
+      "diagnostic_7259": {
         "name": "High pressure (ID7259)"
       },
-      "fault_7260": {
+      "diagnostic_7260": {
         "name": "High pressure trip (transducer) (ID7260)"
       },
-      "fault_7263": {
+      "diagnostic_7263": {
         "name": "Brine outlet temperature sensor fault (ID7263)"
       },
-      "fault_7264": {
+      "diagnostic_7264": {
         "name": "Error inlet temperature sensor (ID7264)"
       },
-      "fault_7267": {
+      "diagnostic_7267": {
         "name": "Error outlet temperature sensor (ID7267)"
       },
-      "fault_7269": {
+      "diagnostic_7269": {
         "name": "Error discharge temperature sensor (ID7269)"
       },
-      "fault_7270": {
+      "diagnostic_7270": {
         "name": "Error suction temperature sensor (ID7270)"
       },
-      "fault_7271": {
+      "diagnostic_7271": {
         "name": "Error high pressure sensor (ID7271)"
       },
-      "fault_7272": {
+      "diagnostic_7272": {
         "name": "Error low pressure sensor (ID7272)"
       },
-      "fault_7278": {
+      "diagnostic_7278": {
         "name": "Low superheat (ID7278)"
       },
-      "fault_7282": {
+      "diagnostic_7282": {
         "name": "Low pressure differential (ID7282)"
       },
-      "fault_7285": {
+      "diagnostic_7285": {
         "name": "Low suction temperature (ID7285)"
       },
-      "fault_7287": {
+      "diagnostic_7287": {
         "name": "Low evaporation temperature (ID7287)"
       },
-      "fault_7288": {
+      "diagnostic_7288": {
         "name": "High evaporation temperature (ID7288)"
       },
-      "fault_7289": {
+      "diagnostic_7289": {
         "name": "High condensing temperature (ID7289)"
       },
-      "fault_7321": {
+      "diagnostic_7321": {
         "name": "Low brine flow (ID7321)"
       },
-      "fault_7322": {
+      "diagnostic_7322": {
         "name": "Brine circuit freeze protection (ID7322)"
       },
-      "fault_7325": {
+      "diagnostic_7325": {
         "name": "Compressor start failure (ID7325)"
       },
-      "fault_7326": {
+      "diagnostic_7326": {
         "name": "Brine circuit safety trip (ID7326)"
       },
-      "fault_7332": {
+      "diagnostic_7332": {
         "name": "Heat exchanger freeze protection (ID7332)"
       },
-      "fault_8101": {
+      "diagnostic_8101": {
         "name": "Insufficient flow for heat pump start (ID8101)"
       },
-      "fault_8109": {
+      "diagnostic_8109": {
         "name": "EVD EVO probe faulty (ID8109)"
       },
-      "fault_8132": {
+      "diagnostic_8132": {
         "name": "Frost protection mode active"
+      },
+      "error_status": {
+        "name": "Error status"
       },
       "hc1_pump_demand": {
         "name": "HC1 Pump demand"
@@ -308,6 +308,99 @@
       "dhw_tank_target_temp": {
         "name": "DHW tank target temp."
       },
+      "diagnostic_7103": {
+        "name": "Phase error last change"
+      },
+      "diagnostic_7109": {
+        "name": "Heat pump 1 communication fault last change"
+      },
+      "diagnostic_7150": {
+        "name": "EEV motor error last change"
+      },
+      "diagnostic_7156": {
+        "name": "HC0 Room thermostat offline last change"
+      },
+      "diagnostic_7206": {
+        "name": "Outdoor sensor open circuit last change"
+      },
+      "diagnostic_7246": {
+        "name": "Low pressure last change"
+      },
+      "diagnostic_7255": {
+        "name": "EEPROM error last change"
+      },
+      "diagnostic_7258": {
+        "name": "Maximum discharge temperature last change"
+      },
+      "diagnostic_7259": {
+        "name": "High pressure last change"
+      },
+      "diagnostic_7260": {
+        "name": "High pressure trip (transducer) last change"
+      },
+      "diagnostic_7263": {
+        "name": "Brine outlet temperature sensor fault last change"
+      },
+      "diagnostic_7264": {
+        "name": "Error inlet temperature sensor last change"
+      },
+      "diagnostic_7267": {
+        "name": "Error outlet temperature sensor last change"
+      },
+      "diagnostic_7269": {
+        "name": "Error discharge temperature sensor last change"
+      },
+      "diagnostic_7270": {
+        "name": "Error suction temperature sensor last change"
+      },
+      "diagnostic_7271": {
+        "name": "Error high pressure sensor last change"
+      },
+      "diagnostic_7272": {
+        "name": "Error low pressure sensor last change"
+      },
+      "diagnostic_7278": {
+        "name": "Low superheat last change"
+      },
+      "diagnostic_7282": {
+        "name": "Low pressure differential last change"
+      },
+      "diagnostic_7285": {
+        "name": "Low suction temperature last change"
+      },
+      "diagnostic_7287": {
+        "name": "Low evaporation temperature last change"
+      },
+      "diagnostic_7288": {
+        "name": "High evaporation temperature last change"
+      },
+      "diagnostic_7289": {
+        "name": "High condensing temperature last change"
+      },
+      "diagnostic_7321": {
+        "name": "Low brine flow last change"
+      },
+      "diagnostic_7322": {
+        "name": "Brine circuit freeze protection last change"
+      },
+      "diagnostic_7325": {
+        "name": "Compressor start failure last change"
+      },
+      "diagnostic_7326": {
+        "name": "Brine circuit safety trip last change"
+      },
+      "diagnostic_7332": {
+        "name": "Heat exchanger freeze protection last change"
+      },
+      "diagnostic_8101": {
+        "name": "Insufficient flow for heat pump start last change"
+      },
+      "diagnostic_8109": {
+        "name": "EVD EVO probe faulty last change"
+      },
+      "diagnostic_8132": {
+        "name": "Frost protection mode last change"
+      },
       "discharge_temp": {
         "name": "Discharge pipe temp."
       },
@@ -359,99 +452,6 @@
       },
       "expansion_valve": {
         "name": "Opening perc. expansion valve"
-      },
-      "fault_7103": {
-        "name": "Phase error last change"
-      },
-      "fault_7109": {
-        "name": "Heat pump 1 communication fault last change"
-      },
-      "fault_7150": {
-        "name": "EEV motor error last change"
-      },
-      "fault_7156": {
-        "name": "HC0 Room thermostat offline last change"
-      },
-      "fault_7206": {
-        "name": "Outdoor sensor open circuit last change"
-      },
-      "fault_7246": {
-        "name": "Low pressure last change"
-      },
-      "fault_7255": {
-        "name": "EEPROM error last change"
-      },
-      "fault_7258": {
-        "name": "Maximum discharge temperature last change"
-      },
-      "fault_7259": {
-        "name": "High pressure last change"
-      },
-      "fault_7260": {
-        "name": "High pressure trip (transducer) last change"
-      },
-      "fault_7263": {
-        "name": "Brine outlet temperature sensor fault last change"
-      },
-      "fault_7264": {
-        "name": "Error inlet temperature sensor last change"
-      },
-      "fault_7267": {
-        "name": "Error outlet temperature sensor last change"
-      },
-      "fault_7269": {
-        "name": "Error discharge temperature sensor last change"
-      },
-      "fault_7270": {
-        "name": "Error suction temperature sensor last change"
-      },
-      "fault_7271": {
-        "name": "Error high pressure sensor last change"
-      },
-      "fault_7272": {
-        "name": "Error low pressure sensor last change"
-      },
-      "fault_7278": {
-        "name": "Low superheat last change"
-      },
-      "fault_7282": {
-        "name": "Low pressure differential last change"
-      },
-      "fault_7285": {
-        "name": "Low suction temperature last change"
-      },
-      "fault_7287": {
-        "name": "Low evaporation temperature last change"
-      },
-      "fault_7288": {
-        "name": "High evaporation temperature last change"
-      },
-      "fault_7289": {
-        "name": "High condensing temperature last change"
-      },
-      "fault_7321": {
-        "name": "Low brine flow last change"
-      },
-      "fault_7322": {
-        "name": "Brine circuit freeze protection last change"
-      },
-      "fault_7325": {
-        "name": "Compressor start failure last change"
-      },
-      "fault_7326": {
-        "name": "Brine circuit safety trip last change"
-      },
-      "fault_7332": {
-        "name": "Heat exchanger freeze protection last change"
-      },
-      "fault_8101": {
-        "name": "Insufficient flow for heat pump start last change"
-      },
-      "fault_8109": {
-        "name": "EVD EVO probe faulty last change"
-      },
-      "fault_8132": {
-        "name": "Frost protection mode last change"
       },
       "hc1_absence": {
         "name": "HC1 Absence status",
