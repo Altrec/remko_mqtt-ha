@@ -532,6 +532,9 @@
       "absence_mode": {
         "name": "Absence mode"
       },
+      "dhw_once": {
+        "name": "1x DHW heating"
+      },
       "party_mode": {
         "name": "Party mode"
       }

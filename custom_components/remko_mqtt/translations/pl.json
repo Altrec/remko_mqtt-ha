@@ -532,6 +532,9 @@
       "absence_mode": {
         "name": "Tryb nieobecności"
       },
+      "dhw_once": {
+        "name": "1x podgrzewanie CWU"
+      },
       "party_mode": {
         "name": "Tryb imprezowy"
       }
