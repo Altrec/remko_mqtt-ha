@@ -80,7 +80,7 @@ REMKO_REGISTERS = [
     ("heat_gen_status", ["5051", "binary_sensor", "", "", "", "", False], ALL),
     ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("damped_out_temp", ["5056", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("dhw_once", ["5058", "toggle_switch", "", "", "", "", True, "dhw_heating"], {WSP}),
+    ("dhw_once", ["5058", "toggle_switch", "", "", "", "", True, "dhw_heating"], ALL),
     ("hc1_flow_rate", ["5059", "sensor_num", "l/min", "", "", "", False], ALL),
     ("dhw_demand", ["5064", "sensor_mode", "", "", "", "", False], ALL),
     ("hc1_room_humidity", ["5067", "sensor_num", "%rH", "", "", "", False], ALL),

@@ -16,14 +16,21 @@ from custom_components.remko_mqtt.const import (
     CONF_MODEL,
     CONF_MQTT_NODE,
 )
-from custom_components.remko_mqtt.remko_regs import WKF, WSP, get_remko_regs
+from custom_components.remko_mqtt.remko_regs import WKF, WSP
 from custom_components.remko_mqtt.switch import HeatPumpSwitch
 
 
-class TestOneTimeDHW(IsolatedAsyncioTestCase):
+class TestWSPOneTimeDHW(IsolatedAsyncioTestCase):
+    model = WSP
+
     def setUp(self):
         hass = Mock()
-        data = {CONF_ID: "test", CONF_MODEL: WSP, CONF_FREQ: 60, CONF_MQTT_NODE: "test"}
+        data = {
+            CONF_ID: "test",
+            CONF_MODEL: self.model,
+            CONF_FREQ: 60,
+            CONF_MQTT_NODE: "test",
+        }
         entry = SimpleNamespace(data=data, options={}, entry_id="test")
         self.hp = heatpump.HeatPump(hass, entry)
         self.button = HeatPumpButton(
@@ -111,11 +118,7 @@ class TestOneTimeDHW(IsolatedAsyncioTestCase):
 
     async def test_other_controls(self):
         await self.hp.send_mqtt_reg("party_mode", 1)
-        self.hp._remko_reg = get_remko_regs(WKF)
-        self.hp._build_reverse_lookup()
-        self.assertNotIn("dhw_once", self.hp._remko_reg)
-        await self.button.async_press()
-        self.assertEqual(self.writes(), [{"1894": "01"}, {"5693": "00"}])
+        self.assertEqual(self.writes(), [{"1894": "01"}])
 
     async def test_timeout_requires_new_feedback(self):
         await self.sample("00", "01")
@@ -134,3 +137,7 @@ class TestOneTimeDHW(IsolatedAsyncioTestCase):
         await self.sample("01", "00")
         await self.button.async_press()
         self.assertFalse(self.writes())
+
+
+class TestWKFOneTimeDHW(TestWSPOneTimeDHW):
+    model = WKF

@@ -1,10 +1,10 @@
-# WSP one-time DHW heating
+# WKF and WSP one-time DHW heating
 
 The switch follows the controller's single-cycle request, including changes
 made at the controller. It does not show compressor operation. The existing
 button requests ON only. Either enabled entity polls both registers.
 
-A toggle_switch names its action in FIELD_ACTION. On WSP the state comes
+A toggle_switch names its action in FIELD_ACTION. On both models the state comes
 from 5058 and a change to 5693 triggers the action. Both bits must come
 from one non-retained snapshot within the watchdog interval. Commands
 return after MQTT publication. Check the switch for actual feedback.
