@@ -127,14 +127,11 @@
           "3": "Aus"
         }
       },
-      "main_mode": {
-        "name": "Raumklima Modus",
+      "hc0_heating_circ_mode": {
+        "name": "HK0 Heizmodus",
         "state": {
-          "0": "Unbekannt",
-          "1": "Auto",
-          "2": "Heizen",
-          "3": "Standby",
-          "4": "Kühlen"
+          "0": "Heizkurve",
+          "1": "Festwert"
         }
       },
       "hc0_timemode": {
@@ -144,11 +141,25 @@
           "1": "Abschaltung"
         }
       },
+      "hc1_heating_circ_mode": {
+        "name": "HK1 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
       "hc1_timemode": {
         "name": "HK1 Funktion Zeitprogramm",
         "state": {
           "0": "Absenkung",
           "1": "Abschaltung"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "HK2 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
         }
       },
       "hc2_timemode": {
@@ -158,6 +169,13 @@
           "1": "Abschaltung"
         }
       },
+      "hc3_heating_circ_mode": {
+        "name": "HK3 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
       "hc3_timemode": {
         "name": "HK3 Funktion Zeitprogramm",
         "state": {
@@ -165,11 +183,28 @@
           "1": "Abschaltung"
         }
       },
+      "hc4_heating_circ_mode": {
+        "name": "HK4 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
       "hc4_timemode": {
         "name": "HK4 Funktion Zeitprogramm",
         "state": {
           "0": "Absenkung",
           "1": "Abschaltung"
+        }
+      },
+      "main_mode": {
+        "name": "Raumklima Modus",
+        "state": {
+          "0": "Unbekannt",
+          "1": "Auto",
+          "2": "Heizen",
+          "3": "Standby",
+          "4": "Kühlen"
         }
       },
       "user_profile": {

@@ -25,10 +25,15 @@ CONF_ENABLED_GROUPS = "enabled_groups"
 # Option ranges for each select register (option keys match translations.*.json state keys)
 _OPTION_CONFIG = {
     "dhw_opmode": {"count": 4, "start": 0},
+    "hc0_heating_circ_mode": {"count": 2, "start": 0},
     "hc0_timemode": {"count": 2, "start": 0},
+    "hc1_heating_circ_mode": {"count": 2, "start": 0},
     "hc1_timemode": {"count": 2, "start": 0},
+    "hc2_heating_circ_mode": {"count": 2, "start": 0},
     "hc2_timemode": {"count": 2, "start": 0},
+    "hc3_heating_circ_mode": {"count": 2, "start": 0},
     "hc3_timemode": {"count": 2, "start": 0},
+    "hc4_heating_circ_mode": {"count": 2, "start": 0},
     "hc4_timemode": {"count": 2, "start": 0},
     "main_mode": {"count": 4, "start": 1},
     "user_profile": {"count": 3, "start": 0},

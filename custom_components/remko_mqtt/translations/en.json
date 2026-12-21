@@ -127,14 +127,11 @@
           "3": "Off"
         }
       },
-      "main_mode": {
-        "name": "Room climate mode",
+      "hc0_heating_circ_mode": {
+        "name": "HC0 Heating mode",
         "state": {
-          "0": "Unknown",
-          "1": "Auto",
-          "2": "Heating",
-          "3": "Standby",
-          "4": "Cooling"
+          "0": "Heating curve",
+          "1": "Fixed temperature"
         }
       },
       "hc0_timemode": {
@@ -144,11 +141,25 @@
           "1": "Deactivation"
         }
       },
+      "hc1_heating_circ_mode": {
+        "name": "HC1 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
+        }
+      },
       "hc1_timemode": {
         "name": "HC1 Timeprogram function",
         "state": {
           "0": "Reduction",
           "1": "Deactivation"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "HC2 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
         }
       },
       "hc2_timemode": {
@@ -158,6 +169,13 @@
           "1": "Deactivation"
         }
       },
+      "hc3_heating_circ_mode": {
+        "name": "HC3 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
+        }
+      },
       "hc3_timemode": {
         "name": "HC3 Timeprogram function",
         "state": {
@@ -165,11 +183,28 @@
           "1": "Deactivation"
         }
       },
+      "hc4_heating_circ_mode": {
+        "name": "HC4 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
+        }
+      },
       "hc4_timemode": {
         "name": "HC4 Timeprogram function",
         "state": {
           "0": "Reduction",
           "1": "Deactivation"
+        }
+      },
+      "main_mode": {
+        "name": "Room climate mode",
+        "state": {
+          "0": "Unknown",
+          "1": "Auto",
+          "2": "Heating",
+          "3": "Standby",
+          "4": "Cooling"
         }
       },
       "user_profile": {

@@ -127,14 +127,11 @@
           "3": "Uit"
         }
       },
-      "main_mode": {
-        "name": "Ruimteklimaat-Modus",
+      "hc0_heating_circ_mode": {
+        "name": "VK0 Verwarmingsmodus",
         "state": {
-          "0": "Onbekend",
-          "1": "Auto",
-          "2": "Verwarmen",
-          "3": "Stand-by",
-          "4": "Koelen"
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
         }
       },
       "hc0_timemode": {
@@ -144,11 +141,25 @@
           "1": "Uitschakeling"
         }
       },
+      "hc1_heating_circ_mode": {
+        "name": "VK1 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
       "hc1_timemode": {
         "name": "VK1 Functie Tijdsprogramma",
         "state": {
           "0": "Verlaging",
           "1": "Uitschakeling"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "VK2 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
         }
       },
       "hc2_timemode": {
@@ -158,6 +169,13 @@
           "1": "Uitschakeling"
         }
       },
+      "hc3_heating_circ_mode": {
+        "name": "VK3 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
       "hc3_timemode": {
         "name": "VK3 Functie Tijdsprogramma",
         "state": {
@@ -165,11 +183,28 @@
           "1": "Uitschakeling"
         }
       },
+      "hc4_heating_circ_mode": {
+        "name": "VK4 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
       "hc4_timemode": {
         "name": "VK4 Functie Tijdsprogramma",
         "state": {
           "0": "Verlaging",
           "1": "Uitschakeling"
+        }
+      },
+      "main_mode": {
+        "name": "Ruimteklimaat-Modus",
+        "state": {
+          "0": "Onbekend",
+          "1": "Auto",
+          "2": "Verwarmen",
+          "3": "Stand-by",
+          "4": "Koelen"
         }
       },
       "user_profile": {

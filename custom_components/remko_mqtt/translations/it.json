@@ -127,14 +127,11 @@
           "3": "Spento"
         }
       },
-      "main_mode": {
-        "name": "Modalità Clima ambiente",
+      "hc0_heating_circ_mode": {
+        "name": "CR0 Modalità di riscaldamento",
         "state": {
-          "0": "Sconosciuto",
-          "1": "Auto",
-          "2": "Riscaldamento",
-          "3": "Standby",
-          "4": "Raffrescamento"
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
         }
       },
       "hc0_timemode": {
@@ -144,11 +141,25 @@
           "1": "Disattivazione"
         }
       },
+      "hc1_heating_circ_mode": {
+        "name": "CR1 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
       "hc1_timemode": {
         "name": "CR1 Funzione prog. Orario",
         "state": {
           "0": "Attenuazione",
           "1": "Disattivazione"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "CR2 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
         }
       },
       "hc2_timemode": {
@@ -158,6 +169,13 @@
           "1": "Disattivazione"
         }
       },
+      "hc3_heating_circ_mode": {
+        "name": "CR3 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
       "hc3_timemode": {
         "name": "CR3 Funzione prog. Orario",
         "state": {
@@ -165,11 +183,28 @@
           "1": "Disattivazione"
         }
       },
+      "hc4_heating_circ_mode": {
+        "name": "CR4 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
       "hc4_timemode": {
         "name": "CR4 Funzione prog. Orario",
         "state": {
           "0": "Attenuazione",
           "1": "Disattivazione"
+        }
+      },
+      "main_mode": {
+        "name": "Modalità Clima ambiente",
+        "state": {
+          "0": "Sconosciuto",
+          "1": "Auto",
+          "2": "Riscaldamento",
+          "3": "Standby",
+          "4": "Raffrescamento"
         }
       },
       "user_profile": {

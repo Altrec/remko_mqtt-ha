@@ -127,14 +127,11 @@
           "3": "Arrêt"
         }
       },
-      "main_mode": {
-        "name": "Mode de climat ambiant",
+      "hc0_heating_circ_mode": {
+        "name": "CC0 Mode de chauffage",
         "state": {
-          "0": "Inconnu",
-          "1": "Auto",
-          "2": "Chauffage",
-          "3": "Veille",
-          "4": "Refroidissement"
+          "0": "Courbe de chauffe",
+          "1": "Température fixe"
         }
       },
       "hc0_timemode": {
@@ -144,11 +141,25 @@
           "1": "Désactivation"
         }
       },
+      "hc1_heating_circ_mode": {
+        "name": "CC1 Mode de chauffage",
+        "state": {
+          "0": "Courbe de chauffe",
+          "1": "Température fixe"
+        }
+      },
       "hc1_timemode": {
         "name": "CC1 Fonction programme temporisé",
         "state": {
           "0": "Abaissement",
           "1": "Désactivation"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "CC2 Mode de chauffage",
+        "state": {
+          "0": "Courbe de chauffe",
+          "1": "Température fixe"
         }
       },
       "hc2_timemode": {
@@ -158,6 +169,13 @@
           "1": "Désactivation"
         }
       },
+      "hc3_heating_circ_mode": {
+        "name": "CC3 Mode de chauffage",
+        "state": {
+          "0": "Courbe de chauffe",
+          "1": "Température fixe"
+        }
+      },
       "hc3_timemode": {
         "name": "CC3 Fonction programme temporisé",
         "state": {
@@ -165,11 +183,28 @@
           "1": "Désactivation"
         }
       },
+      "hc4_heating_circ_mode": {
+        "name": "CC4 Mode de chauffage",
+        "state": {
+          "0": "Courbe de chauffe",
+          "1": "Température fixe"
+        }
+      },
       "hc4_timemode": {
         "name": "CC4 Fonction programme temporisé",
         "state": {
           "0": "Abaissement",
           "1": "Désactivation"
+        }
+      },
+      "main_mode": {
+        "name": "Mode de climat ambiant",
+        "state": {
+          "0": "Inconnu",
+          "1": "Auto",
+          "2": "Chauffage",
+          "3": "Veille",
+          "4": "Refroidissement"
         }
       },
       "user_profile": {
