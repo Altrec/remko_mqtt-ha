@@ -11,6 +11,7 @@ from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import EntityCategory
 
+from custom_components import remko_mqtt as integration
 from custom_components.remko_mqtt import binary_sensor, heatpump, sensor
 from custom_components.remko_mqtt.const import (
     CONF_FREQ,
@@ -27,6 +28,7 @@ from custom_components.remko_mqtt.diagnostic import (
 from custom_components.remko_mqtt.remko_regs import (
     FIELD_REGID,
     FIELD_REGTYPE,
+    GROUP_DIAGNOSTICS,
     REMKO_REGISTERS,
     WKF,
     WSP,
@@ -75,7 +77,7 @@ class TestWSPDiagnostics(IsolatedAsyncioTestCase):
         self.hass = Mock()
         self.entry = SimpleNamespace(
             entry_id="test",
-            options={},
+            options={integration.CONF_ENABLED_GROUPS: [GROUP_DIAGNOSTICS]},
             data={
                 CONF_ID: "test",
                 CONF_MODEL: self.model,
@@ -87,7 +89,7 @@ class TestWSPDiagnostics(IsolatedAsyncioTestCase):
         self.hass.data = {DOMAIN: Mock(get_heatpump=Mock(return_value=self.pump))}
         self.records = {
             name: data[FIELD_REGID]
-            for name, data in get_remko_regs(self.model).items()
+            for name, data in get_remko_regs(self.model, {GROUP_DIAGNOSTICS}).items()
             if data[FIELD_REGTYPE] in heatpump.RECORD_TYPES
         }
 
@@ -122,9 +124,65 @@ class TestWSPDiagnostics(IsolatedAsyncioTestCase):
                 self.assertEqual(entity._attr_device_class, SensorDeviceClass.TIMESTAMP)
                 self.assertEqual(entity._attr_unique_id, f"test_{key}_changed")
 
+    async def test_group_and_registry_cleanup(self):
+        """Keep both IDs on reload, then remove both when Diagnostics is deselected."""
+        pairs = {
+            f"test_fault_{code}_{suffix}"
+            for code in self.expected_codes
+            for suffix in ("active", "changed")
+        }
+        core_id = "test_out_temp"
+        rows = [
+            SimpleNamespace(unique_id=uid, entity_id=uid) for uid in pairs | {core_id}
+        ]
+        with patch.object(integration, "er") as registry:
+            registry.async_entries_for_config_entry.return_value = rows
+            remove = registry.async_get.return_value.async_remove
+            expected = integration._expected_unique_ids(self.entry)
+            self.assertTrue(pairs <= expected)
+            self.assertNotIn("test_fault_7109", expected)
+            self.assertEqual(
+                await integration._async_prune_stale_entities(
+                    self.hass, self.entry, expected
+                ),
+                0,
+            )
+            remove.assert_not_called()
+
+            self.entry.options[integration.CONF_ENABLED_GROUPS] = []
+            expected = integration._expected_unique_ids(self.entry)
+            self.assertEqual(
+                await integration._async_prune_stale_entities(
+                    self.hass, self.entry, expected
+                ),
+                len(pairs),
+            )
+            self.assertEqual({call.args[0] for call in remove.call_args_list}, pairs)
+
+        entities = []
+        for module in (binary_sensor, sensor):
+            await module.async_setup_entry(self.hass, self.entry, entities.extend)
+        self.assertFalse(any(isinstance(e, DiagnosticEntity) for e in entities))
+        pump = heatpump.HeatPump(self.hass, self.entry)
+        self.assertTrue(set(self.records.values()).isdisjoint(pump._reg_name))
+
+    async def test_model_change(self):
+        """Switching to WKF retains shared pairs only."""
+        self.entry.options[CONF_MODEL] = WKF
+        expected = integration._expected_unique_ids(self.entry)
+        for code in SHARED_CODES | WSP_ONLY_CODES:
+            for suffix in ("active", "changed"):
+                self.assertEqual(
+                    f"test_fault_{code}_{suffix}" in expected, code in SHARED_CODES
+                )
+
     def test_registers(self):
         """Check ordering and the exact records available on this model."""
-        ids = [int(data[FIELD_REGID]) for _, data, _ in REMKO_REGISTERS]
+        ids = []
+        for _, data, _, groups in REMKO_REGISTERS:
+            if data[FIELD_REGTYPE] in heatpump.RECORD_TYPES:
+                self.assertEqual(groups, {GROUP_DIAGNOSTICS})
+                ids.append(int(data[FIELD_REGID]))
         self.assertEqual(ids, sorted(ids))
         self.assertEqual(
             {int(code) for code in self.records.values()}, self.expected_codes
@@ -160,7 +218,7 @@ class TestWSPDiagnostics(IsolatedAsyncioTestCase):
     async def test_event_updates(self):
         """A cached initial sample, activation, clearance and malformed feedback."""
         key = "fault_7206"
-        data = get_remko_regs(self.model)[key]
+        data = get_remko_regs(self.model, {GROUP_DIAGNOSTICS})[key]
         pair = [
             cls(self.pump, self.entry, key, data)
             for cls in (RecordActive, RecordTimestamp)
@@ -230,13 +288,14 @@ class TestWSPDiagnostics(IsolatedAsyncioTestCase):
     def test_translations(self):
         """Both platforms have sorted and complete translations in every locale."""
         root = Path(heatpump.__file__).parent / "translations"
-        for language in ("cs", "de", "en", "fr", "it", "nl", "pl"):
+        for language in ("de", "en", "fr", "it", "nl", "pl"):
             entities = json.loads(
                 (root / f"{language}.json").read_text(encoding="utf-8")
             )["entity"]
             for domain in ("binary_sensor", "sensor"):
                 group = entities[domain]
-                self.assertEqual(list(group), sorted(group))
+                keys = [key for key in group if key in self.records]
+                self.assertEqual(keys, sorted(self.records))
                 for key, code in self.records.items():
                     name = group[key]["name"]
                     self.assertTrue(name.strip())

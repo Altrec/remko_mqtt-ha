@@ -15,7 +15,13 @@ from homeassistant.helpers.entity import DeviceInfo, Entity
 
 from .const import CONF_MODEL, CONF_NAME, DOMAIN
 from .heatpump import DiagnosticRecord, HeatPump
-from .remko_regs import FIELD_ACTIVE, FIELD_REGID, FIELD_REGTYPE
+from .remko_regs import (
+    ACTIVE_SUFFIX,
+    CHANGED_SUFFIX,
+    FIELD_ACTIVE,
+    FIELD_REGID,
+    FIELD_REGTYPE,
+)
 
 
 class DiagnosticEntity(Entity):
@@ -70,7 +76,7 @@ class DiagnosticEntity(Entity):
 class RecordActive(DiagnosticEntity, BinarySensorEntity):
     """Indicate an active problem or operating mode."""
 
-    _suffix = "active"
+    _suffix = ACTIVE_SUFFIX
 
     @property
     def device_class(self) -> BinarySensorDeviceClass:
@@ -88,7 +94,7 @@ class RecordActive(DiagnosticEntity, BinarySensorEntity):
 class RecordTimestamp(DiagnosticEntity, SensorEntity):
     """Expose the last controller transition, including clearance."""
 
-    _suffix = "changed"
+    _suffix = CHANGED_SUFFIX
     _attr_device_class = SensorDeviceClass.TIMESTAMP
 
     @property

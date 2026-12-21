@@ -15,11 +15,13 @@ WSP also offers 26 records from the RS2A-HTW driver. WKF support is
 based on firmware analysis of Smart-Control 4.29.37741 and has not
 been verified on WKF hardware.
 
+Select Diagnostics under Entity groups in the integration options.
 Open the Remko MQTT device in Home Assistant and enable the diagnostic
 entities you want. Each record offers two independently optional
 entities. Enabling either one requests the register once per query list.
 The integration uses its existing MQTT subscription and sends no control
-commands for these entities.
+commands for these entities. Reloading preserves both entities while the
+group is selected. Deselecting Diagnostics removes both from the registry.
 
 - A binary sensor reports the current condition. For example, **HC0 Room thermostat offline
   (ID7156)** is a problem. The problem names include the register ID.

@@ -32,6 +32,7 @@ _LOGGER = logging.getLogger(__name__)
 # Constants
 _SENSOR_TYPES = {
     "sensor",
+    "sensor_absence",
     "sensor_counter",
     "sensor_err",
     "sensor_el",
@@ -40,7 +41,9 @@ _SENSOR_TYPES = {
     "sensor_input",
     "sensor_mode",
     "sensor_num",
+    "sensor_standby",
     "sensor_temp",
+    "sensor_timemode",
     "timeprogram",
 }
 
@@ -69,6 +72,17 @@ _UNIT_TO_DEVICE_CLASS: dict[str, SensorDeviceClass] = {
     "W": SensorDeviceClass.POWER,
 }
 
+CONF_ENABLED_GROUPS = "enabled_groups"
+
+
+def _effective_groups(config_entry: ConfigEntry) -> list[str]:
+    """Return configured optional entity groups."""
+    raw = config_entry.options.get(
+        CONF_ENABLED_GROUPS,
+        config_entry.data.get(CONF_ENABLED_GROUPS, []),
+    )
+    return [g for g in raw if isinstance(g, str)]
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -85,7 +99,8 @@ async def async_setup_entry(
     entities = []
 
     # get reg map for selected model
-    registers = get_remko_regs(heatpump.model)
+    enabled_groups = _effective_groups(config_entry)
+    registers = get_remko_regs(heatpump.model, enabled_groups=enabled_groups)
 
     for reg_name, reg_data in registers.items():
         reg_type = reg_data[FIELD_REGTYPE]
@@ -206,16 +221,24 @@ class HeatPumpSensor(SensorEntity):
         # Enum options for translated mode sensors
         if reg_type == "sensor_mode":
             option_counts = {
-                "hp_state": 8,
-                "opmode": 17,
+                "circulation_demand": 3,
+                "dhw_hygiene_mode": 3,
+                "energy_provider_signal": 2,
+                "hc1_hvac_mode": 5,
+                "hc1_mixer_status": 3,
                 "hc1_op_mode": 5,
                 "hp_mode": 2,
-                "dhw_demand": 2,
-                "energy_provider_signal": 2,
+                "hp_state": 8,
+                "indoor_units_mode": 7,
+                "opmode": 17,
+                "room_climate": 5,
             }
             if count := option_counts.get(self._reg_name):
                 self._attr_device_class = SensorDeviceClass.ENUM
                 self._attr_options = [str(i) for i in range(count)]
+        if reg_type in ("sensor_absence", "sensor_standby", "sensor_timemode"):
+            self._attr_device_class = SensorDeviceClass.ENUM
+            self._attr_options = ["0", "1"]
 
         # Icon
         self._attr_icon = _ICON_MAPPING.get(reg_type, _DEFAULT_ICON)
@@ -311,6 +334,9 @@ class HeatPumpSensor(SensorEntity):
             timeprogram_hex = RemkoTimeProgramConverter.timeprogram_to_hex(timeprogram)
         except Exception:
             _LOGGER.exception("Failed converting timeprogram for %s", self.entity_id)
+            return
+
+        if timeprogram_hex is None:
             return
 
         # Send to heat pump

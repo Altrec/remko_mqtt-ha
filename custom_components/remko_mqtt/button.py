@@ -23,6 +23,17 @@ _ICON_MAPPING = {
 }
 _DEFAULT_ICON = "mdi:gauge"
 
+CONF_ENABLED_GROUPS = "enabled_groups"
+
+
+def _effective_groups(config_entry: ConfigEntry) -> list[str]:
+    """Return configured optional entity groups."""
+    raw = config_entry.options.get(
+        CONF_ENABLED_GROUPS,
+        config_entry.data.get(CONF_ENABLED_GROUPS, []),
+    )
+    return [g for g in raw if isinstance(g, str)]
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -39,7 +50,8 @@ async def async_setup_entry(
     entities: list[ButtonEntity] = []
 
     # get reg map for selected model
-    registers = get_remko_regs(heatpump.model)
+    enabled_groups = _effective_groups(config_entry)
+    registers = get_remko_regs(heatpump.model, enabled_groups=enabled_groups)
 
     for reg_name, reg_data in registers.items():
         reg_type = reg_data[FIELD_REGTYPE]
