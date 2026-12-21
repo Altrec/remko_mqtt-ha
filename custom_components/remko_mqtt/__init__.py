@@ -8,11 +8,14 @@ from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import Event, HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
-from .const import CONF_ID, DOMAIN, ENTITY_VER
+from .const import CONF_ID, CONF_MODEL, DOMAIN, ENTITY_VER
 from .heatpump import HeatPump
+from .remko_regs import GROUP_CORE, get_remko_regs
 
 _LOGGER = logging.getLogger(__name__)
 
+CONF_ENABLED_GROUPS = "enabled_groups"
+SERVICE_UPDATE_TIMEPROGRAM = "update_timeprogram"
 
 PLATFORMS = [
     "binary_sensor",
@@ -22,6 +25,67 @@ PLATFORMS = [
     "sensor",
     "switch",
 ]
+
+
+def _entry_key(entry: ConfigEntry) -> str:
+    """Return a stable worker key for the config entry."""
+    return entry.data.get(CONF_ID) or entry.entry_id
+
+
+def _effective_groups(entry: ConfigEntry) -> set[str]:
+    """Return active register groups including always-on core."""
+    raw_groups = entry.options.get(
+        CONF_ENABLED_GROUPS,
+        entry.data.get(CONF_ENABLED_GROUPS, []),
+    )
+    groups = {g for g in raw_groups if isinstance(g, str)}
+    groups.add(GROUP_CORE)
+    return groups
+
+
+def _expected_unique_ids(entry: ConfigEntry) -> set[str]:
+    """Compute expected entity unique_ids for the entry's model and active groups."""
+    model = entry.options.get(CONF_MODEL, entry.data.get(CONF_MODEL))
+    entry_id_prefix = entry.data.get(CONF_ID, entry.entry_id)
+    groups = _effective_groups(entry)
+
+    try:
+        regs = get_remko_regs(model, enabled_groups=groups)
+    except TypeError:
+        regs = get_remko_regs(model)
+
+    return {f"{entry_id_prefix}_{reg_key}" for reg_key in regs}
+
+
+async def _async_prune_stale_entities(
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+    active_unique_ids: set[str],
+) -> int:
+    """Remove entity registry entries that are no longer active."""
+    if not active_unique_ids:
+        _LOGGER.debug(
+            "Skipping entity pruning for entry %s because active_unique_ids is empty",
+            entry.entry_id,
+        )
+        return 0
+
+    ent_reg = er.async_get(hass)
+    removed = 0
+    for entity_entry in list(
+        er.async_entries_for_config_entry(ent_reg, entry.entry_id)
+    ):
+        if entity_entry.unique_id not in active_unique_ids:
+            ent_reg.async_remove(entity_entry.entity_id)
+            removed += 1
+
+    if removed:
+        _LOGGER.info(
+            "Pruned %s stale entities for config entry %s",
+            removed,
+            entry.entry_id,
+        )
+    return removed
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
@@ -57,28 +121,28 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
         )
 
         hass.config_entries.async_update_entry(config_entry, version=ENTITY_VER)
-
-    if config_entry.minor_version < 3:
-        # The HC0 select replaces the former mode switch on both models.
-        registry = er.async_get(hass)
-        unique_id = f"{config_entry.data[CONF_ID]}_heating_circ_mode"
-        entity_id = registry.async_get_entity_id("switch", DOMAIN, unique_id)
-        if entity_id:
-            entity = registry.async_get(entity_id)
-            if entity and entity.config_entry_id == config_entry.entry_id:
-                registry.async_remove(entity_id)
-        hass.config_entries.async_update_entry(config_entry, minor_version=3)
     return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up component from a config entry."""
-    _LOGGER.info("Set up Remko-MQTT integration entry %s", entry.data[CONF_ID])
+    entry_label = _entry_key(entry)
+    _LOGGER.info("Set up Remko-MQTT integration entry %s", entry_label)
 
     # One common RemkoWorker serves all HeatPump objects
-    worker = hass.data.setdefault(DOMAIN, RemkoWorker(hass))
+    worker: RemkoWorker = hass.data.setdefault(DOMAIN, RemkoWorker(hass))
 
-    # add new heatpump to worker
+    # Prune entities from deselected groups before forwarding platform setups
+    try:
+        expected_ids = _expected_unique_ids(entry)
+        await _async_prune_stale_entities(hass, entry, expected_ids)
+    except Exception:
+        _LOGGER.exception(
+            "Failed to prune stale entities for entry %s; continuing setup",
+            entry.entry_id,
+        )
+
+    # Add new heatpump to worker
     heatpump = await worker.add_entry(entry)
 
     # Register update listener and ensure it is cleaned up on unload
@@ -95,8 +159,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         # Immediately start MQTT setup if HA already running
         await heatpump.setup_mqtt()
     else:
-        # Wait for hass to start and then setup mqtt
-        hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, handle_hass_started)
+        # Wait for hass to start and clean up listener on early unload
+        remove_start_listener = hass.bus.async_listen_once(
+            EVENT_HOMEASSISTANT_STARTED, handle_hass_started
+        )
+        entry.async_on_unload(remove_start_listener)
 
     async def handle_update_timeprogram(service_call):
         try:
@@ -125,16 +192,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                     "attributes": new_attrs,
                 },
             )
-
         except Exception:
             _LOGGER.exception("Error handling update_timeprogram service")
 
-    # Registriere den Custom Service
-    hass.services.async_register(
-        DOMAIN, "update_timeprogram", handle_update_timeprogram, schema=None
-    )
-
-    _LOGGER.info("Registered service: %s.update_timeprogram", DOMAIN)
+    if not hass.services.has_service(DOMAIN, SERVICE_UPDATE_TIMEPROGRAM):
+        hass.services.async_register(
+            DOMAIN,
+            SERVICE_UPDATE_TIMEPROGRAM,
+            handle_update_timeprogram,
+            schema=None,
+        )
+        _LOGGER.info("Registered service: %s.%s", DOMAIN, SERVICE_UPDATE_TIMEPROGRAM)
 
     return True
 
@@ -143,11 +211,16 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
-        worker: RemkoWorker = hass.data[DOMAIN]
-        worker.remove_entry(entry)
-        if worker.is_idle():
-            # also remove worker if not used by any entry any more
-            hass.data.pop(DOMAIN, None)
+        worker: RemkoWorker | None = hass.data.get(DOMAIN)
+        if isinstance(worker, RemkoWorker):
+            worker.remove_entry(entry)
+            if worker.is_idle():
+                if hass.services.has_service(DOMAIN, SERVICE_UPDATE_TIMEPROGRAM):
+                    hass.services.async_remove(DOMAIN, SERVICE_UPDATE_TIMEPROGRAM)
+                    _LOGGER.info(
+                        "Removed service: %s.%s", DOMAIN, SERVICE_UPDATE_TIMEPROGRAM
+                    )
+                hass.data.pop(DOMAIN, None)
 
     return unload_ok
 
@@ -183,27 +256,29 @@ class RemkoWorker:
 
     async def add_entry(self, config_entry: ConfigEntry) -> HeatPump:
         """Add entry and create HeatPump instance."""
+        key = _entry_key(config_entry)
         heatpump = HeatPump(self._hass, config_entry)
         await heatpump.update_config(config_entry)
-        self._heatpumps[config_entry.data[CONF_ID]] = heatpump
+        self._heatpumps[key] = heatpump
         self._hass.bus.async_fire(
             f"{DOMAIN}_changed",
-            {"action": "add", "heatpump": config_entry.data[CONF_ID]},
+            {"action": "add", "heatpump": key},
         )
         return heatpump
 
     def remove_entry(self, config_entry: ConfigEntry) -> None:
         """Remove entry if present."""
+        key = _entry_key(config_entry)
         self._hass.bus.async_fire(
             f"{DOMAIN}_changed",
-            {"action": "remove", "heatpump": config_entry.data[CONF_ID]},
+            {"action": "remove", "heatpump": key},
         )
-        # pop safely to avoid KeyError
-        self._heatpumps.pop(config_entry.data[CONF_ID], None)
+        self._heatpumps.pop(key, None)
 
     async def update_heatpump_entry(self, config_entry: ConfigEntry) -> None:
         """Update heatpump configuration and restart MQTT setup."""
-        hp = self._heatpumps.get(config_entry.data[CONF_ID])
+        key = _entry_key(config_entry)
+        hp = self._heatpumps.get(key)
         if not hp:
             return
         await hp.update_config(config_entry)

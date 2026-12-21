@@ -35,6 +35,8 @@ The integration can be installed via [HACS](https://hacs.xyz/), or by manually c
 
 There's a [`custom card`](https://github.com/Altrec/remko_mqtt-ha/blob/master/remko_timeprogram_card.js) available to edit the heatpump's time programs (dhw and hc) which has to be added manually.
 
+Use 15-minute boundaries for heating and DHW time programs. A full day is displayed as `00:00` to `24:00`. The `remko_mqtt.update_timeprogram` action also accepts `00:00` as a midnight stop for existing automations. Use `24:00` only as a stop time.
+
 # Configuration
 This integration can be configured through the Home Assistant UI. From the Devices & Services page click 'Add Integration' and search for 'Remko MQTT'.
 
@@ -53,7 +55,7 @@ Debug messages are not yet fully implemented.
 
 ## WKF and WSP heating circuits
 
-Enable controls only for installed circuits configured for heating. The integration checks the mode, but does not detect circuit installation, cooling-only settings or source-buffer overrides. All ten are disabled by default.
+Select the corresponding HC0 through HC4 groups in the integration options. Enable controls only for installed circuits configured for heating. The integration checks the mode, but does not detect circuit installation, cooling-only settings or source-buffer overrides. All ten are disabled by default.
 
 | Circuit | Heating mode | Fixed temperature |
 | --- | --- | --- |
@@ -67,7 +69,7 @@ HC3 and HC4 require a cascade installation. The minimum for HC1 changes from 20 
 
 The fixed temperature is unavailable until the pump reports Fixed temperature mode and a numeric setpoint. Heating curve leaves the stored setpoint unchanged. The integration polls the mode even if only the temperature control is enabled.
 
-**Upgrading WKF or WSP** The old heating circuit mode switch is removed. Enable the HC0 Heating mode select and update dashboards and automations. Use `select.select_option` with option `"0"` for Heating curve or `"1"` for Fixed temperature. The existing fixed temperature entity keeps its ID and belongs to HC1.
+**Upgrading WKF or WSP** The old heating circuit mode switch is removed. Enable the HC0 Heating mode select and update dashboards and automations. Use `select.select_option` with option `"0"` for Heating curve or `"1"` for Fixed temperature. The HC1 number keeps its current hc1_fixed_temp_req key. Older installations using fixed_temp_req must update references to that entity.
 
 # Contributing
 Contributions are welcome! If you'd like to contribute, feel free to pick up anything on the current [GitHub issues](https://github.com/Altrec/remko_mqtt-ha/issues) list!

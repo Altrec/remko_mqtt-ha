@@ -10,7 +10,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CONF_ID, CONF_MODEL, CONF_NAME, DOMAIN
+from .const import CONF_ID, CONF_NAME, CONF_MODEL, DOMAIN
 from .heatpump import HeatPump
 from .remko_regs import FIELD_ACTIVE, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
 
@@ -20,21 +20,29 @@ _LOGGER = logging.getLogger(__name__)
 _SELECT_TYPES = {"select_input"}
 _DEFAULT_ICON = "mdi:gauge"
 
+CONF_ENABLED_GROUPS = "enabled_groups"
+
 # Option ranges for each select register (option keys match translations.*.json state keys)
 _OPTION_CONFIG = {
     "dhw_opmode": {"count": 4, "start": 0},
     "hc0_heating_circ_mode": {"count": 2, "start": 0},
-    "hc0_room_control": {"count": 8, "start": 0},
+    "hc0_timemode": {"count": 2, "start": 0},
     "hc1_heating_circ_mode": {"count": 2, "start": 0},
-    "hc1_room_control": {"count": 8, "start": 0},
     "hc2_heating_circ_mode": {"count": 2, "start": 0},
-    "hc2_room_control": {"count": 8, "start": 0},
     "hc3_heating_circ_mode": {"count": 2, "start": 0},
     "hc4_heating_circ_mode": {"count": 2, "start": 0},
     "main_mode": {"count": 4, "start": 1},
-    "timemode": {"count": 2, "start": 0},
     "user_profile": {"count": 3, "start": 0},
 }
+
+
+def _effective_groups(config_entry: ConfigEntry) -> list[str]:
+    """Return configured optional entity groups."""
+    raw = config_entry.options.get(
+        CONF_ENABLED_GROUPS,
+        config_entry.data.get(CONF_ENABLED_GROUPS, []),
+    )
+    return [g for g in raw if isinstance(g, str)]
 
 
 async def async_setup_entry(
@@ -51,7 +59,9 @@ async def async_setup_entry(
     heatpump = hass.data[DOMAIN].get_heatpump(config_entry.data[CONF_ID])
     entities: list[SelectEntity] = []
 
-    registers = get_remko_regs(heatpump.model)
+    # get reg map for selected model
+    enabled_groups = _effective_groups(config_entry)
+    registers = get_remko_regs(heatpump.model, enabled_groups=enabled_groups)
 
     for reg_name, reg_data in registers.items():
         reg_type = reg_data[FIELD_REGTYPE]
