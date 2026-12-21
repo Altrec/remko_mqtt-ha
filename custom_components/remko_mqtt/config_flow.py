@@ -20,6 +20,8 @@ from .remko_regs import (
     GROUP_HC0,
     GROUP_HC1,
     GROUP_HC2,
+    GROUP_HC3,
+    GROUP_HC4,
     GROUP_SCHEDULES,
     WKF,
     WSP,
@@ -42,6 +44,8 @@ GROUP_OPTIONS = [
     selector.SelectOptionDict(value=GROUP_HC0, label="HC0"),
     selector.SelectOptionDict(value=GROUP_HC1, label="HC1"),
     selector.SelectOptionDict(value=GROUP_HC2, label="HC2"),
+    selector.SelectOptionDict(value=GROUP_HC3, label="HC3"),
+    selector.SelectOptionDict(value=GROUP_HC4, label="HC4"),
     selector.SelectOptionDict(value=GROUP_SCHEDULES, label="Schedules"),
     selector.SelectOptionDict(value=GROUP_DIAGNOSTICS, label="Diagnostics"),
 ]

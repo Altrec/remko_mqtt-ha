@@ -61,6 +61,8 @@
         "hc0": "Ongemengde groep (HC0)",
         "hc1": "Verwarmingsgroep 1 (HC1)",
         "hc2": "Verwarmingsgroep 2 (HC2)",
+        "hc3": "Verwarmingsgroep 3 (HC3)",
+        "hc4": "Verwarmingsgroep 4 (HC4)",
         "schedules": "Tijdprogramma's",
         "diagnostics": "Diagnose"
       }
@@ -125,6 +127,76 @@
           "3": "Uit"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "VK0 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
+      "hc0_timemode": {
+        "name": "Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "VK1 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
+      "hc1_timemode": {
+        "name": "VK1 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "VK2 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
+      "hc2_timemode": {
+        "name": "VK2 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
+      "hc3_heating_circ_mode": {
+        "name": "VK3 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
+      "hc3_timemode": {
+        "name": "VK3 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
+      "hc4_heating_circ_mode": {
+        "name": "VK4 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
+      "hc4_timemode": {
+        "name": "VK4 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
       "main_mode": {
         "name": "Ruimteklimaat-Modus",
         "state": {
@@ -133,13 +205,6 @@
           "2": "Verwarmen",
           "3": "Stand-by",
           "4": "Koelen"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Functie Tijdsprogramma",
-        "state": {
-          "0": "Verlaging",
-          "1": "Uitschakeling"
         }
       },
       "user_profile": {

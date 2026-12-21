@@ -61,6 +61,8 @@
         "hc0": "Circuito non miscelato (HC0)",
         "hc1": "Circuito di riscaldamento 1 (HC1)",
         "hc2": "Circuito di riscaldamento 2 (HC2)",
+        "hc3": "Circuito di riscaldamento 3 (HC3)",
+        "hc4": "Circuito di riscaldamento 4 (HC4)",
         "schedules": "Programmi orari",
         "diagnostics": "Diagnostica"
       }
@@ -125,6 +127,76 @@
           "3": "Spento"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "CR0 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
+      "hc0_timemode": {
+        "name": "Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "CR1 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
+      "hc1_timemode": {
+        "name": "CR1 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "CR2 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
+      "hc2_timemode": {
+        "name": "CR2 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
+      "hc3_heating_circ_mode": {
+        "name": "CR3 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
+      "hc3_timemode": {
+        "name": "CR3 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
+      "hc4_heating_circ_mode": {
+        "name": "CR4 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
+      "hc4_timemode": {
+        "name": "CR4 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
       "main_mode": {
         "name": "Modalità Clima ambiente",
         "state": {
@@ -133,13 +205,6 @@
           "2": "Riscaldamento",
           "3": "Standby",
           "4": "Raffrescamento"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Funzione prog. Orario",
-        "state": {
-          "0": "Attenuazione",
-          "1": "Disattivazione"
         }
       },
       "user_profile": {

@@ -13,6 +13,8 @@ GROUP_BUFFER = "buffer"
 GROUP_HC0 = "hc0"
 GROUP_HC1 = "hc1"
 GROUP_HC2 = "hc2"
+GROUP_HC3 = "hc3"
+GROUP_HC4 = "hc4"
 GROUP_SCHEDULES = "schedules"
 GROUP_DIAGNOSTICS = "diagnostics"
 
@@ -67,6 +69,7 @@ REMKO_REGISTERS = [
     ("hc0_pump_speed_rel", ["5576", "sensor_num", "%", "", "", "", False], ALL, {GROUP_HC0}),
     # --- hc1 ---
     ("hc1_fixed_temp_req", ["1974", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False], ALL, {GROUP_HC1}),
+
     ("hc1_target_temp", ["5035", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_actual_temp", ["5036", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_pump_speed_abs", ["5044", "sensor_num", "rpm", "", "", "", False], ALL, {GROUP_HC1}),
@@ -92,7 +95,12 @@ REMKO_REGISTERS = [
     ("hc1_setpoint_offset", ["5718", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_pump_demand", ["5799", "binary_sensor", "", "", "", "", False], ALL, {GROUP_HC1}),
     # --- hc2 ---
+    # The second mixed circuit must be enabled on the controller (2210 = 1).
 
+
+    # --- hc3 ---
+
+    # --- hc4 ---
 
     # --- shared / multi-group ---
     ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),

@@ -61,6 +61,8 @@
         "hc0": "Ungemischter Kreis (HK0)",
         "hc1": "Heizkreis 1 (HK1)",
         "hc2": "Heizkreis 2 (HK2)",
+        "hc3": "Heizkreis 3 (HK3)",
+        "hc4": "Heizkreis 4 (HK4)",
         "schedules": "Zeitprogramme",
         "diagnostics": "Diagnose"
       }
@@ -125,6 +127,76 @@
           "3": "Aus"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "HK0 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
+      "hc0_timemode": {
+        "name": "Funktion Zeitprogramm",
+        "state": {
+          "0": "Absenkung",
+          "1": "Abschaltung"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "HK1 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
+      "hc1_timemode": {
+        "name": "HK1 Funktion Zeitprogramm",
+        "state": {
+          "0": "Absenkung",
+          "1": "Abschaltung"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "HK2 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
+      "hc2_timemode": {
+        "name": "HK2 Funktion Zeitprogramm",
+        "state": {
+          "0": "Absenkung",
+          "1": "Abschaltung"
+        }
+      },
+      "hc3_heating_circ_mode": {
+        "name": "HK3 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
+      "hc3_timemode": {
+        "name": "HK3 Funktion Zeitprogramm",
+        "state": {
+          "0": "Absenkung",
+          "1": "Abschaltung"
+        }
+      },
+      "hc4_heating_circ_mode": {
+        "name": "HK4 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
+      "hc4_timemode": {
+        "name": "HK4 Funktion Zeitprogramm",
+        "state": {
+          "0": "Absenkung",
+          "1": "Abschaltung"
+        }
+      },
       "main_mode": {
         "name": "Raumklima Modus",
         "state": {
@@ -133,13 +205,6 @@
           "2": "Heizen",
           "3": "Standby",
           "4": "Kühlen"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Funktion Zeitprogramm",
-        "state": {
-          "0": "Absenkung",
-          "1": "Abschaltung"
         }
       },
       "user_profile": {
