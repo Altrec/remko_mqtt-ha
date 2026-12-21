@@ -154,10 +154,10 @@ REMKO_REGISTERS = [
     ("refrigerant", ["5891", "sensor_mode", "", "", "", "", False], ALL),
     ("errorcode", ["5892", "sensor_err", "", "", "", "", False], ALL),
     ("fault_7103", ["7103", "fault_record", "", "", "", "", False], {WSP}),
-    ("fault_7109", ["7109", "fault_record", "", "", "", "", False], {WSP}),
+    ("fault_7109", ["7109", "fault_record", "", "", "", "", False], ALL),
     ("fault_7150", ["7150", "fault_record", "", "", "", "", False], {WSP}),
-    ("fault_7156", ["7156", "fault_record", "", "", "", "", False], {WSP}),
-    ("fault_7206", ["7206", "fault_record", "", "", "", "", False], {WSP}),
+    ("fault_7156", ["7156", "fault_record", "", "", "", "", False], ALL),
+    ("fault_7206", ["7206", "fault_record", "", "", "", "", False], ALL),
     ("fault_7246", ["7246", "fault_record", "", "", "", "", False], {WSP}),
     ("fault_7255", ["7255", "fault_record", "", "", "", "", False], {WSP}),
     ("fault_7258", ["7258", "fault_record", "", "", "", "", False], {WSP}),
@@ -181,9 +181,9 @@ REMKO_REGISTERS = [
     ("fault_7325", ["7325", "fault_record", "", "", "", "", False], {WSP}),
     ("fault_7326", ["7326", "fault_record", "", "", "", "", False], {WSP}),
     ("fault_7332", ["7332", "fault_record", "", "", "", "", False], {WSP}),
-    ("fault_8101", ["8101", "fault_record", "", "", "", "", False], {WSP}),
+    ("fault_8101", ["8101", "fault_record", "", "", "", "", False], ALL),
     ("fault_8109", ["8109", "fault_record", "", "", "", "", False], {WSP}),
-    ("fault_8132", ["8132", "mode_record", "", "", "", "", False], {WSP}),
+    ("fault_8132", ["8132", "mode_record", "", "", "", "", False], ALL),
 ]
 
 

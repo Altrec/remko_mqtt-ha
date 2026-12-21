@@ -1,16 +1,31 @@
-# WSP diagnostics
+# WKF and WSP diagnostics
+
+Both models offer five records. Their relevance depends on the equipment
+and controller configuration.
+
+| ID | Condition |
+|---|---|
+| 7109 | Communication fault with heat pump 1 (model-dependent) |
+| 7156 | HC0 Room thermostat offline |
+| 7206 | Outdoor temperature sensor open circuit |
+| 8101 | Insufficient flow for heat pump start |
+| 8132 | Frost protection mode active |
+
+WSP also offers 26 records from the RS2A-HTW driver. WKF support is
+based on firmware analysis of Smart-Control 4.29.37741 and has not
+been verified on WKF hardware.
 
 Open the Remko MQTT device in Home Assistant and enable the diagnostic
-entities you want. Each of the 31 records offers two independently optional
+entities you want. Each record offers two independently optional
 entities. Enabling either one requests the register once per query list.
 The integration uses its existing MQTT subscription and sends no control
 commands for these entities.
 
-- A binary sensor reports the current condition. For example, **High pressure
-  (ID7259)** is a problem. The 30 problem names include the register ID.
+- A binary sensor reports the current condition. For example, **HC0 Room thermostat offline
+  (ID7156)** is a problem. The problem names include the register ID.
 - **Frost protection mode active** (8132) uses the running class because
   normal heating schedules can activate it.
-- A timestamp sensor such as **High pressure last change** shows the time
+- A timestamp sensor such as **HC0 Room thermostat offline last change** shows the time
   stored by the controller. It can remain populated after a problem clears.
   A zero timestamp is unknown.
 
