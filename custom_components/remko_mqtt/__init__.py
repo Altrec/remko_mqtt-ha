@@ -8,9 +8,8 @@ from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import Event, HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
-from .const import CONF_ID, CONF_MODEL, DOMAIN, ENTITY_VER
+from .const import CONF_ID, DOMAIN, ENTITY_VER
 from .heatpump import HeatPump
-from .remko_regs import WSP
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -59,18 +58,16 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
 
         hass.config_entries.async_update_entry(config_entry, version=ENTITY_VER)
 
-    if config_entry.minor_version < 2:
-        model = config_entry.options.get(CONF_MODEL, config_entry.data.get(CONF_MODEL))
-        if model == WSP:
-            # The WSP HC0 select replaces the former mode switch.
-            registry = er.async_get(hass)
-            unique_id = f"{config_entry.data[CONF_ID]}_heating_circ_mode"
-            entity_id = registry.async_get_entity_id("switch", DOMAIN, unique_id)
-            if entity_id:
-                entity = registry.async_get(entity_id)
-                if entity and entity.config_entry_id == config_entry.entry_id:
-                    registry.async_remove(entity_id)
-        hass.config_entries.async_update_entry(config_entry, minor_version=2)
+    if config_entry.minor_version < 3:
+        # The HC0 select replaces the former mode switch on both models.
+        registry = er.async_get(hass)
+        unique_id = f"{config_entry.data[CONF_ID]}_heating_circ_mode"
+        entity_id = registry.async_get_entity_id("switch", DOMAIN, unique_id)
+        if entity_id:
+            entity = registry.async_get(entity_id)
+            if entity and entity.config_entry_id == config_entry.entry_id:
+                registry.async_remove(entity_id)
+        hass.config_entries.async_update_entry(config_entry, minor_version=3)
     return True
 
 

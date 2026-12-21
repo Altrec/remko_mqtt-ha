@@ -118,7 +118,7 @@ class HeatPump:
                 # Unavailable numbers lack remko_code. Poll both registers even
                 # when the corresponding mode select is disabled.
                 name = entry.unique_id.removeprefix(f"{self.id}_")
-                condition = NUMBER_CONDITIONS.get((self.model, name))
+                condition = NUMBER_CONDITIONS.get(name)
                 if condition and name in self._remko_reg:
                     current_active_regs.append(int(self._remko_reg[name][FIELD_REGID]))
                     current_active_regs.append(int(condition[0]))

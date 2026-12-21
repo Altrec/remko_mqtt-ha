@@ -14,17 +14,14 @@ FIELD_MAXVALUE = 4
 FIELD_FACTOR = 5
 FIELD_ACTIVE = 6
 
-# (model, number key) -> (required mode register, expected value)
+# number key -> (required mode register, expected value)
 NUMBER_CONDITIONS = {
-    (WSP, "hc0_fixed_temp_req"): ("1972", 1),
-    (WSP, "fixed_temp_req"): ("1973", 1),
-    (WSP, "hc2_fixed_temp_req"): ("2186", 1),
-    (WSP, "hc3_fixed_temp_req"): ("1664", 1),
-    (WSP, "hc4_fixed_temp_req"): ("2103", 1),
+    "hc0_fixed_temp_req": ("1972", 1),
+    "fixed_temp_req": ("1973", 1),
+    "hc2_fixed_temp_req": ("2186", 1),
+    "hc3_fixed_temp_req": ("1664", 1),
+    "hc4_fixed_temp_req": ("2103", 1),
 }
-
-# Preserve existing unique IDs when a model needs a more specific label.
-NUMBER_TRANSLATIONS = {(WSP, "fixed_temp_req"): "hc1_fixed_temp_req"}
 
 # Registers definition list
 # Format: (Entity_Key, [Register_ID, Type, Unit, Min, Max, Factor, Active], Supported_Models)
@@ -56,7 +53,7 @@ REMKO_REGISTERS = [
         ["1576", "sensor_percent_inp", "%", 30, 100, "", False],
         ALL,
     ),
-    ("hc3_heating_circ_mode", ["1664", "select_input", "", 0, 1, "", False], {WSP}),
+    ("hc3_heating_circ_mode", ["1664", "select_input", "", 0, 1, "", False], ALL),
     ("hc2_room_control", ["1757", "select_input", "", "", "", "", False], ALL),
     ("timeprogram_hc_a", ["1785", "timeprogram", "", "", "", "", False], ALL),
     ("absence_mode", ["1893", "switch", "", "", "", "", True], ALL),
@@ -69,33 +66,31 @@ REMKO_REGISTERS = [
     ("temp_adjust", ["1946", "sensor_temp_inp", "ºC", -10.0, 10.0, "", True], ALL),
     ("main_mode", ["1951", "select_input", "", "", "", "", True], {WKF}),
     ("system_separation", ["1967", "sensor_mode", "", "", "", "", False], ALL),
-    ("heating_circ_mode", ["1972", "switch", "", "", "", "", False], {WKF}),
-    ("hc0_heating_circ_mode", ["1972", "select_input", "", 0, 1, "", False], {WSP}),
-    ("hc1_heating_circ_mode", ["1973", "select_input", "", 0, 1, "", False], {WSP}),
-    ("fixed_temp_req", ["1974", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False], {WKF}),
-    ("fixed_temp_req", ["1974", "sensor_temp_inp", "ºC", 10.0, 60.0, "", False], {WSP}),
+    ("hc0_heating_circ_mode", ["1972", "select_input", "", 0, 1, "", False], ALL),
+    ("hc1_heating_circ_mode", ["1973", "select_input", "", 0, 1, "", False], ALL),
+    ("fixed_temp_req", ["1974", "sensor_temp_inp", "ºC", 10.0, 60.0, "", False], ALL),
     (
         "hc0_fixed_temp_req",
         ["1975", "sensor_temp_inp", "ºC", 10.0, 50.0, "", False],
-        {WSP},
+        ALL,
     ),
     (
         "hc3_fixed_temp_req",
         ["1996", "sensor_temp_inp", "ºC", 10.0, 60.0, "", False],
-        {WSP},
+        ALL,
     ),
-    ("hc4_heating_circ_mode", ["2103", "select_input", "", 0, 1, "", False], {WSP}),
+    ("hc4_heating_circ_mode", ["2103", "select_input", "", 0, 1, "", False], ALL),
     (
         "hc4_fixed_temp_req",
         ["2105", "sensor_temp_inp", "ºC", 10.0, 60.0, "", False],
-        {WSP},
+        ALL,
     ),
     ("timemode", ["2149", "select_input", "", "", "", "", True], ALL),
-    ("hc2_heating_circ_mode", ["2186", "select_input", "", 0, 1, "", False], {WSP}),
+    ("hc2_heating_circ_mode", ["2186", "select_input", "", 0, 1, "", False], ALL),
     (
         "hc2_fixed_temp_req",
         ["2187", "sensor_temp_inp", "ºC", 10.0, 60.0, "", False],
-        {WSP},
+        ALL,
     ),
     ("opmode", ["5001", "sensor_mode", "", "", "", "", True], ALL),
     ("error_status", ["5002", "binary_sensor", "", "", "", "", False], ALL),

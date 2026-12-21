@@ -107,13 +107,10 @@
     },
     "number": {
       "fixed_temp_req": {
-        "name": "Temp. valeur fixe"
+        "name": "CC1 Température fixe"
       },
       "hc0_fixed_temp_req": {
         "name": "CC0 Température fixe"
-      },
-      "hc1_fixed_temp_req": {
-        "name": "CC1 Température fixe"
       },
       "hc2_fixed_temp_req": {
         "name": "CC2 Température fixe"
@@ -591,9 +588,6 @@
     "switch": {
       "absence_mode": {
         "name": "Mode absence"
-      },
-      "heating_circ_mode": {
-        "name": "Mode circuit de chauffage"
       },
       "party_mode": {
         "name": "Mode fête"

@@ -51,9 +51,9 @@ Debug messages are not yet fully implemented.
 - When enabling additional sensors, check yourself whether your heat pump can provide the data (for example, in case of a second heating circuit), as not all sensors necessarily deliver values
 - Only works with software versions 4.26+ (earlier version are not yet tested)
 
-## WSP heating circuits
+## WKF and WSP heating circuits
 
-Enable the controls for installed circuits on the device page. All ten are disabled by default.
+Enable controls only for installed circuits configured for heating. The integration checks the mode, but does not detect circuit installation, cooling-only settings or source-buffer overrides. All ten are disabled by default.
 
 | Circuit | Heating mode | Fixed temperature |
 | --- | --- | --- |
@@ -63,11 +63,11 @@ Enable the controls for installed circuits on the device page. All ten are disab
 | Mixed 3 (HC3) | 1664 | 1996 (10–60 °C) |
 | Mixed 4 (HC4) | 2103 | 2105 (10–60 °C) |
 
-HC3 and HC4 require a cascade installation. The WSP minimum for HC1 changes from 20 °C to 10 °C to match firmware 4.29.37741 (parInfo.ini). The stored temperature is unchanged.
+HC3 and HC4 require a cascade installation. The minimum for HC1 changes from 20 °C to 10 °C to match firmware 4.29.37741 (parInfo.ini). The stored temperature is unchanged.
 
 The fixed temperature is unavailable until the pump reports Fixed temperature mode and a numeric setpoint. Heating curve leaves the stored setpoint unchanged. The integration polls the mode even if only the temperature control is enabled.
 
-**Upgrading WSP:** The old heating circuit mode switch is removed. Enable the HC0 Heating mode select and update dashboards and automations. Use `select.select_option` with option `"0"` for Heating curve or `"1"` for Fixed temperature. The existing fixed temperature entity keeps its ID and belongs to HC1. WKF controls are unchanged.
+**Upgrading WKF or WSP** The old heating circuit mode switch is removed. Enable the HC0 Heating mode select and update dashboards and automations. Use `select.select_option` with option `"0"` for Heating curve or `"1"` for Fixed temperature. The existing fixed temperature entity keeps its ID and belongs to HC1.
 
 # Contributing
 Contributions are welcome! If you'd like to contribute, feel free to pick up anything on the current [GitHub issues](https://github.com/Altrec/remko_mqtt-ha/issues) list!

@@ -107,13 +107,10 @@
     },
     "number": {
       "fixed_temp_req": {
-        "name": "Festwert Temp."
+        "name": "HK1 Festwerttemperatur"
       },
       "hc0_fixed_temp_req": {
         "name": "HK0 Festwerttemperatur"
-      },
-      "hc1_fixed_temp_req": {
-        "name": "HK1 Festwerttemperatur"
       },
       "hc2_fixed_temp_req": {
         "name": "HK2 Festwerttemperatur"
@@ -591,9 +588,6 @@
     "switch": {
       "absence_mode": {
         "name": "Abwesenheitssmodus"
-      },
-      "heating_circ_mode": {
-        "name": "Heizkreis Modus"
       },
       "party_mode": {
         "name": "Partymodus"

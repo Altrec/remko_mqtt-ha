@@ -107,13 +107,10 @@
     },
     "number": {
       "fixed_temp_req": {
-        "name": "Tepl. pevné hodnoty"
+        "name": "TO1 Pevná teplota"
       },
       "hc0_fixed_temp_req": {
         "name": "TO0 Pevná teplota"
-      },
-      "hc1_fixed_temp_req": {
-        "name": "TO1 Pevná teplota"
       },
       "hc2_fixed_temp_req": {
         "name": "TO2 Pevná teplota"
@@ -591,9 +588,6 @@
     "switch": {
       "absence_mode": {
         "name": "Režim nepřítomnosti"
-      },
-      "heating_circ_mode": {
-        "name": "Režim topného okruhu"
       },
       "party_mode": {
         "name": "Režim pro party"

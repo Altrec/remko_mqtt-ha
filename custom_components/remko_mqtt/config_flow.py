@@ -34,7 +34,7 @@ class DomainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Component config flow."""
 
     VERSION = ENTITY_VER
-    MINOR_VERSION = 2
+    MINOR_VERSION = 3
 
     async def validate_input(self, data: dict[str, Any]) -> dict[str, Any]:
         """Validate input in step user."""

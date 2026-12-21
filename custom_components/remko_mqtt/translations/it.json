@@ -107,13 +107,10 @@
     },
     "number": {
       "fixed_temp_req": {
-        "name": "Temp. valore fisso"
+        "name": "CR1 Temperatura fissa"
       },
       "hc0_fixed_temp_req": {
         "name": "CR0 Temperatura fissa"
-      },
-      "hc1_fixed_temp_req": {
-        "name": "CR1 Temperatura fissa"
       },
       "hc2_fixed_temp_req": {
         "name": "CR2 Temperatura fissa"
@@ -591,9 +588,6 @@
     "switch": {
       "absence_mode": {
         "name": "Modalità Assenza"
-      },
-      "heating_circ_mode": {
-        "name": "Modalità circuito riscaldamento"
       },
       "party_mode": {
         "name": "Modalità Party"

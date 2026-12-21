@@ -107,13 +107,10 @@
     },
     "number": {
       "fixed_temp_req": {
-        "name": "Temp. stałej wartości"
+        "name": "OG1 Stała temperatura"
       },
       "hc0_fixed_temp_req": {
         "name": "OG0 Stała temperatura"
-      },
-      "hc1_fixed_temp_req": {
-        "name": "OG1 Stała temperatura"
       },
       "hc2_fixed_temp_req": {
         "name": "OG2 Stała temperatura"
@@ -591,9 +588,6 @@
     "switch": {
       "absence_mode": {
         "name": "Tryb nieobecności"
-      },
-      "heating_circ_mode": {
-        "name": "Tryb obiegu grzewczego"
       },
       "party_mode": {
         "name": "Tryb imprezowy"

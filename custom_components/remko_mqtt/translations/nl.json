@@ -107,13 +107,10 @@
     },
     "number": {
       "fixed_temp_req": {
-        "name": "Vaste waarde temp."
+        "name": "VK1 Vaste temperatuur"
       },
       "hc0_fixed_temp_req": {
         "name": "VK0 Vaste temperatuur"
-      },
-      "hc1_fixed_temp_req": {
-        "name": "VK1 Vaste temperatuur"
       },
       "hc2_fixed_temp_req": {
         "name": "VK2 Vaste temperatuur"
@@ -591,9 +588,6 @@
     "switch": {
       "absence_mode": {
         "name": "Afwezigheidsmodus"
-      },
-      "heating_circ_mode": {
-        "name": "Verwarmingscircuit modus"
       },
       "party_mode": {
         "name": "Partymodus"

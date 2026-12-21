@@ -22,7 +22,6 @@ from .remko_regs import (
     FIELD_REGTYPE,
     FIELD_UNIT,
     NUMBER_CONDITIONS,
-    NUMBER_TRANSLATIONS,
     get_remko_regs,
 )
 
@@ -107,9 +106,7 @@ class HeatPumpNumber(NumberEntity):
 
         # Entity metadata
         self._attr_unique_id = f"{heatpump.id}_{reg_name}"
-        self._attr_translation_key = NUMBER_TRANSLATIONS.get(
-            (heatpump.model, reg_name), reg_name
-        )
+        self._attr_translation_key = reg_name
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, heatpump.id)},
             name=config_entry.data.get(CONF_NAME, "Remko MQTT"),
@@ -121,7 +118,7 @@ class HeatPumpNumber(NumberEntity):
         # Register metadata
         self._reg_name = reg_name
         self._reg_id = reg_id
-        self._condition = NUMBER_CONDITIONS.get((heatpump.model, reg_name))
+        self._condition = NUMBER_CONDITIONS.get(reg_name)
         if self._condition:
             self._attr_available = False
 
