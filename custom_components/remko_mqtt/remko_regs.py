@@ -87,11 +87,7 @@ REMKO_REGISTERS = [
     ("source_outlet_temp", ["5076", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("hc1_room_target_temp", ["5077", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("errorcode_outdoor", ["5078", "sensor_err", "", "", "", "", False], ALL),
-    (
-        "heat_water_temp_req",
-        ["5085", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False],
-        ALL,
-    ),
+    ("heat_water_temp_req", ["5085", "sensor_temp", "ºC", "", "", "", False], ALL),
     ("hc1_energy_heating", ["5089", "sensor_en", "kWh", "", "", "", False], ALL),
     ("hc1_energy_cooling", ["5093", "sensor_en", "kWh", "", "", "", False], ALL),
     ("energy_electric", ["5105", "sensor_en", "kWh", "", "", "", False], ALL),

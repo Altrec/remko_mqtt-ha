@@ -109,9 +109,6 @@
       "fixed_temp_req": {
         "name": "Fixed value temp."
       },
-      "heat_water_temp_req": {
-        "name": "Heating water temp. req."
-      },
       "heating_power_limit_normal": {
         "name": "Capacity limit HTG"
       },
@@ -407,6 +404,9 @@
       },
       "hc1_timeprog_mode": {
         "name": "HC1 Mode"
+      },
+      "heat_water_temp_req": {
+        "name": "Heating water target temperature"
       },
       "heating_actual_temp": {
         "name": "Heating water temp. (actual)"

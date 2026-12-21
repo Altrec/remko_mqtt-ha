@@ -109,9 +109,6 @@
       "fixed_temp_req": {
         "name": "Temp. valeur fixe"
       },
-      "heat_water_temp_req": {
-        "name": "Consigne temp. eau de chauffage"
-      },
       "heating_power_limit_normal": {
         "name": "Lim. de puiss. chauf."
       },
@@ -407,6 +404,9 @@
       },
       "hc1_timeprog_mode": {
         "name": "CC1 Mode"
+      },
+      "heat_water_temp_req": {
+        "name": "Consigne de température de l’eau de chauffage"
       },
       "heating_actual_temp": {
         "name": "Temp. eau chaude (Val. réelle)"

@@ -109,9 +109,6 @@
       "fixed_temp_req": {
         "name": "Temp. valore fisso"
       },
-      "heat_water_temp_req": {
-        "name": "Richiesta temp. acqua risc."
-      },
       "heating_power_limit_normal": {
         "name": "Limite potenza risc."
       },
@@ -407,6 +404,9 @@
       },
       "hc1_timeprog_mode": {
         "name": "CR1 Modalità"
+      },
+      "heat_water_temp_req": {
+        "name": "Temperatura richiesta acqua di riscaldamento"
       },
       "heating_actual_temp": {
         "name": "Temp. Produzione"

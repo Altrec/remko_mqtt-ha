@@ -109,9 +109,6 @@
       "fixed_temp_req": {
         "name": "Festwert Temp."
       },
-      "heat_water_temp_req": {
-        "name": "Heizwasser soll"
-      },
       "heating_power_limit_normal": {
         "name": "Leistungsbegr. HZG"
       },
@@ -407,6 +404,9 @@
       },
       "hc1_timeprog_mode": {
         "name": "HK1 Modus"
+      },
+      "heat_water_temp_req": {
+        "name": "Heizwasser-Solltemperatur"
       },
       "heating_actual_temp": {
         "name": "Heizwasser Ist-Temp."

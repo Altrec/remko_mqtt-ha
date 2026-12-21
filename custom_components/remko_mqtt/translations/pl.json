@@ -109,9 +109,6 @@
       "fixed_temp_req": {
         "name": "Temp. stałej wartości"
       },
-      "heat_water_temp_req": {
-        "name": "Żądana temp. wody grzewczej"
-      },
       "heating_power_limit_normal": {
         "name": "Ograniczenie mocy grzewczej"
       },
@@ -407,6 +404,9 @@
       },
       "hc1_timeprog_mode": {
         "name": "OG1 Tryb"
+      },
+      "heat_water_temp_req": {
+        "name": "Żądana temperatura wody grzewczej"
       },
       "heating_actual_temp": {
         "name": "Temp. wody grzewczej (rzeczywista)"

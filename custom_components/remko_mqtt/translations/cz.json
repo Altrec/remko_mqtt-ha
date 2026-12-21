@@ -109,9 +109,6 @@
       "fixed_temp_req": {
         "name": "Tepl. pevné hodnoty"
       },
-      "heat_water_temp_req": {
-        "name": "Požadovaná tepl. topné vody"
-      },
       "heating_power_limit_normal": {
         "name": "Omezení výkonu topení"
       },
@@ -407,6 +404,9 @@
       },
       "hc1_timeprog_mode": {
         "name": "TO1 Režim"
+      },
+      "heat_water_temp_req": {
+        "name": "Požadovaná tepl. topné vody"
       },
       "heating_actual_temp": {
         "name": "Tepl. topné vody (skut. hodn.)"

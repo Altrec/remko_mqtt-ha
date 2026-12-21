@@ -109,9 +109,6 @@
       "fixed_temp_req": {
         "name": "Vaste waarde temp."
       },
-      "heat_water_temp_req": {
-        "name": "Gewenste verwarmingswatertemp."
-      },
       "heating_power_limit_normal": {
         "name": "Vermogengrens Verw."
       },
@@ -407,6 +404,9 @@
       },
       "hc1_timeprog_mode": {
         "name": "VK1 Modus"
+      },
+      "heat_water_temp_req": {
+        "name": "CV-water doeltemperatuur"
       },
       "heating_actual_temp": {
         "name": "Verw. watertemp (act. waarde)"

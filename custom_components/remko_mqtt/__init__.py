@@ -31,6 +31,45 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     return True
 
 
+def _migrate_heating_target(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Replace this pump's heating water number with a read-only sensor."""
+    registry = er.async_get(hass)
+    unique_id = f"{entry.data[CONF_ID]}_heat_water_temp_req"
+    number_id = registry.async_get_entity_id("number", DOMAIN, unique_id)
+    if not number_id:
+        return
+
+    number = registry.async_get(number_id)
+    if not number or number.config_entry_id != entry.entry_id:
+        return
+
+    # Leave an existing sensor's settings intact on retry.
+    sensor_id = registry.async_get_entity_id("sensor", DOMAIN, unique_id)
+    if sensor_id:
+        existing = registry.async_get(sensor_id)
+        if not existing or existing.config_entry_id != entry.entry_id:
+            return
+    else:
+        sensor = registry.async_get_or_create(
+            "sensor",
+            DOMAIN,
+            unique_id,
+            config_entry=entry,
+            device_id=number.device_id,
+            suggested_object_id=number_id.split(".", 1)[1],
+            disabled_by=number.disabled_by,
+            hidden_by=number.hidden_by,
+        )
+        registry.async_update_entity(
+            sensor.entity_id,
+            name=number.name,
+            icon=number.icon,
+            area_id=number.area_id,
+            labels=number.labels,
+        )
+    registry.async_remove(number_id)
+
+
 async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
     """Migrate configuration entry if needed."""
     if config_entry.version != ENTITY_VER:
@@ -57,6 +96,10 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
         )
 
         hass.config_entries.async_update_entry(config_entry, version=ENTITY_VER)
+
+    if config_entry.version == ENTITY_VER and config_entry.minor_version < 2:
+        _migrate_heating_target(hass, config_entry)
+        hass.config_entries.async_update_entry(config_entry, minor_version=2)
     return True
 
 
