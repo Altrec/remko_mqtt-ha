@@ -5,29 +5,56 @@ from typing import Any
 
 import probatio as vol
 
-from homeassistant import config_entries, exceptions
+from homeassistant import config_entries
 from homeassistant.components.mqtt import valid_subscribe_topic
 from homeassistant.core import callback
 from homeassistant.helpers import config_validation as cv, selector
 
 from .const import CONF_FREQ, CONF_ID, CONF_MODEL, CONF_MQTT_NODE, DOMAIN, ENTITY_VER
-from .remko_regs import WKF, WSP
+from .remko_regs import (
+    GROUP_BUFFER,
+    GROUP_CIRCULATION,
+    GROUP_CORE,
+    GROUP_DHW,
+    GROUP_DIAGNOSTICS,
+    GROUP_HC0,
+    GROUP_HC1,
+    # GROUP_HC2,
+    GROUP_SCHEDULES,
+    WKF,
+    WSP,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
-# Dropdown-Optionen für die Modellauswahl
+CONF_ENABLED_GROUPS = "enabled_groups"
+DEFAULT_ENABLED_GROUPS = [GROUP_DHW, GROUP_HC0, GROUP_HC1]
+
 MODEL_OPTIONS = [
     selector.SelectOptionDict(value=WKF, label="WKF Serie"),
     selector.SelectOptionDict(value=WSP, label="WSP Serie"),
 ]
 
+GROUP_OPTIONS = [
+    selector.SelectOptionDict(value=GROUP_DHW, label="DHW"),
+    selector.SelectOptionDict(value=GROUP_CIRCULATION, label="Circulation"),
+    selector.SelectOptionDict(value=GROUP_BUFFER, label="Buffer"),
+    selector.SelectOptionDict(value=GROUP_HC0, label="HC0"),
+    selector.SelectOptionDict(value=GROUP_HC1, label="HC1"),
+    # selector.SelectOptionDict(value=GROUP_HC2, label="HC2"),
+    selector.SelectOptionDict(value=GROUP_SCHEDULES, label="Schedules"),
+    selector.SelectOptionDict(value=GROUP_DIAGNOSTICS, label="Diagnostics"),
+]
 
-class InvalidPostalCode(exceptions.HomeAssistantError):
-    """Error to indicate we cannot connect."""
+ALLOWED_GROUPS = {opt["value"] for opt in GROUP_OPTIONS}
 
 
-class InvalidDomainName(exceptions.HomeAssistantError):
-    """Error to indicate we cannot connect."""
+def _normalize_prefix(prefix: str) -> str:
+    if prefix.endswith("/#"):
+        return prefix[:-2]
+    if prefix.endswith("/"):
+        return prefix[:-1]
+    return prefix
 
 
 class DomainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -35,13 +62,9 @@ class DomainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     VERSION = ENTITY_VER
 
-    async def validate_input(self, data: dict[str, Any]) -> dict[str, Any]:
-        """Validate input in step user."""
-        return data
-
     async def async_step_user(self, user_input: dict[str, Any] | None = None):
         """Handle initial step."""
-        data_schema = vol.Schema(
+        schema = vol.Schema(
             {
                 vol.Required(CONF_ID, default="REMKO_MQTT"): cv.string,
                 vol.Required(CONF_MODEL, default=WKF): selector.SelectSelector(
@@ -52,85 +75,59 @@ class DomainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 ),
                 vol.Required(CONF_MQTT_NODE, default="V04P28"): cv.string,
                 vol.Required(CONF_FREQ, default=60): cv.positive_int,
+                vol.Optional(
+                    CONF_ENABLED_GROUPS, default=DEFAULT_ENABLED_GROUPS
+                ): selector.SelectSelector(
+                    selector.SelectSelectorConfig(
+                        options=GROUP_OPTIONS,
+                        multiple=True,
+                        mode=selector.SelectSelectorMode.LIST,
+                    ),
+                ),
             }
         )
 
         if user_input is None:
-            return self.async_show_form(step_id="user", data_schema=data_schema)
+            return self.async_show_form(step_id="user", data_schema=schema)
 
-        # Helper to normalise mqtt prefix
-        def _normalize_prefix(prefix: str) -> str:
-            if prefix.endswith("/#"):
-                prefix = prefix[:-2]
-            elif prefix.endswith("/"):
-                prefix = prefix[:-1]
-            return prefix
-
-        # Build error schema preserving supplied defaults
-        error_schema = vol.Schema(
-            {
-                vol.Required(CONF_ID, default=user_input.get(CONF_ID, "")): cv.string,
-                vol.Required(
-                    CONF_MODEL, default=user_input.get(CONF_MODEL, WKF)
-                ): selector.SelectSelector(
-                    selector.SelectSelectorConfig(
-                        options=MODEL_OPTIONS,
-                        mode=selector.SelectSelectorMode.DROPDOWN,
-                    ),
-                ),
-                vol.Required(
-                    CONF_MQTT_NODE, default=user_input.get(CONF_MQTT_NODE, "")
-                ): cv.string,
-                vol.Required(
-                    CONF_FREQ, default=user_input.get(CONF_FREQ, 60)
-                ): cv.positive_int,
-            }
-        )
-
-        # Validate id / unique id
         id_name = user_input.get(CONF_ID, "")
         if not id_name or " " in id_name:
-            _LOGGER.debug("Invalid id provided: %s", id_name)
             return self.async_show_form(
-                step_id="user", data_schema=error_schema, errors={"base": "invalid_id"}
+                step_id="user", data_schema=schema, errors={"base": "invalid_id"}
             )
-        # Use the provided id_name as the unique ID for this config entry
+
         await self.async_set_unique_id(id_name)
-        # Abort if an entry with this unique ID already exists
         self._abort_if_unique_id_configured()
 
-        # Validate mqtt prefix
-        prefix = user_input.get(CONF_MQTT_NODE, "")
+        prefix = _normalize_prefix(user_input.get(CONF_MQTT_NODE, ""))
         try:
-            prefix = _normalize_prefix(prefix)
             valid_subscribe_topic(f"{prefix}/#")
-        except (ValueError, TypeError) as ex:
-            _LOGGER.debug("Invalid mqtt node '%s': %s", prefix, ex)
+        except ValueError, TypeError:
             return self.async_show_form(
-                step_id="user",
-                data_schema=error_schema,
-                errors={"base": "invalid_nodename"},
+                step_id="user", data_schema=schema, errors={"base": "invalid_nodename"}
             )
 
-        # All validations passed; create the entry
-        try:
-            return self.async_create_entry(
-                title=id_name,
-                data={
-                    CONF_ID: id_name,
-                    CONF_MODEL: user_input.get(CONF_MODEL, WKF),
-                    CONF_MQTT_NODE: prefix,
-                    CONF_FREQ: user_input.get(CONF_FREQ, 60),
-                },
-                options={},
-            )
-        except Exception:  # defensive: surface creation failure
-            _LOGGER.exception("Failed to create config entry")
-            return self.async_show_form(
-                step_id="user",
-                data_schema=error_schema,
-                errors={"base": "creation_error"},
-            )
+        selected_groups = [
+            g
+            for g in user_input.get(CONF_ENABLED_GROUPS, DEFAULT_ENABLED_GROUPS)
+            if g in ALLOWED_GROUPS and g != GROUP_CORE
+        ]
+
+        return self.async_create_entry(
+            title=id_name,
+            data={
+                CONF_ID: id_name,
+                CONF_MODEL: user_input[CONF_MODEL],
+                CONF_MQTT_NODE: prefix,
+                CONF_FREQ: user_input[CONF_FREQ],
+            },
+            options={
+                CONF_MODEL: user_input[CONF_MODEL],
+                CONF_MQTT_NODE: prefix,
+                CONF_FREQ: user_input[CONF_FREQ],
+                CONF_ENABLED_GROUPS: selected_groups,
+            },
+        )
 
     @staticmethod
     @callback
@@ -146,101 +143,65 @@ class OptionsFlow(config_entries.OptionsFlow):
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None):
         """Manage the options."""
-        return await self.async_step_user(user_input)
+        opts = self.config_entry.options
+        data = self.config_entry.data
 
-    async def validate_input(self, data: dict[str, Any]) -> dict[str, Any]:
-        """Validate input in step user."""
-        return data
+        current_model = opts.get(CONF_MODEL, data.get(CONF_MODEL, WKF))
+        current_node = opts.get(CONF_MQTT_NODE, data.get(CONF_MQTT_NODE, ""))
+        current_freq = opts.get(CONF_FREQ, data.get(CONF_FREQ, 60))
+        current_groups = [
+            g
+            for g in opts.get(CONF_ENABLED_GROUPS, DEFAULT_ENABLED_GROUPS)
+            if g in ALLOWED_GROUPS and g != GROUP_CORE
+        ]
 
-    async def async_step_user(self, user_input: dict[str, Any] | None = None):
-        """Handle options step."""
-        data_schema = vol.Schema(
+        schema = vol.Schema(
             {
                 vol.Required(
-                    CONF_MODEL,
-                    default=self.config_entry.data.get(CONF_MODEL, WKF),
+                    CONF_MODEL, default=current_model
                 ): selector.SelectSelector(
                     selector.SelectSelectorConfig(
                         options=MODEL_OPTIONS,
                         mode=selector.SelectSelectorMode.DROPDOWN,
                     ),
                 ),
-                vol.Required(
-                    CONF_MQTT_NODE,
-                    default=self.config_entry.data.get(CONF_MQTT_NODE),
-                ): cv.string,
-                vol.Required(
-                    CONF_FREQ, default=self.config_entry.data.get(CONF_FREQ)
-                ): cv.positive_int,
+                vol.Required(CONF_MQTT_NODE, default=current_node): cv.string,
+                vol.Required(CONF_FREQ, default=current_freq): cv.positive_int,
+                vol.Optional(
+                    CONF_ENABLED_GROUPS, default=current_groups
+                ): selector.SelectSelector(
+                    selector.SelectSelectorConfig(
+                        options=GROUP_OPTIONS,
+                        multiple=True,
+                        mode=selector.SelectSelectorMode.LIST,
+                    ),
+                ),
             }
         )
 
         if user_input is None:
-            return self.async_show_form(step_id="user", data_schema=data_schema)
+            return self.async_show_form(step_id="init", data_schema=schema)
 
-        error_schema = vol.Schema(
-            {
-                vol.Required(
-                    CONF_MODEL, default=user_input[CONF_MODEL]
-                ): selector.SelectSelector(
-                    selector.SelectSelectorConfig(
-                        options=MODEL_OPTIONS,
-                        mode=selector.SelectSelectorMode.DROPDOWN,
-                    ),
-                ),
-                vol.Required(
-                    CONF_MQTT_NODE, default=user_input[CONF_MQTT_NODE]
-                ): cv.string,
-                vol.Required(CONF_FREQ, default=user_input[CONF_FREQ]): cv.positive_int,
-            }
-        )
-
+        prefix = _normalize_prefix(user_input.get(CONF_MQTT_NODE, ""))
         try:
-            id_name = self.config_entry.data[CONF_ID]
-        except (KeyError, AttributeError) as ex:
-            _LOGGER.error("Failed to get config entry data: %s", ex)
-            return self.async_show_form(
-                step_id="user",
-                data_schema=error_schema,
-                errors={"base": "invalid_id"},
-            )
-
-        try:
-            prefix = user_input[CONF_MQTT_NODE]
-            if prefix.endswith("/#"):
-                prefix = prefix[:-2]
-            elif prefix.endswith("/"):
-                prefix = prefix[:-1]
             valid_subscribe_topic(f"{prefix}/#")
-        except (ValueError, TypeError) as ex:
-            _LOGGER.debug("Invalid mqtt node '%s': %s", prefix, ex)
+        except ValueError, TypeError:
             return self.async_show_form(
-                step_id="user",
-                data_schema=error_schema,
-                errors={"base": "invalid_nodename"},
+                step_id="init", data_schema=schema, errors={"base": "invalid_nodename"}
             )
 
-        try:
-            data = {
-                CONF_ID: id_name,
+        selected_groups = [
+            g
+            for g in user_input.get(CONF_ENABLED_GROUPS, [])
+            if g in ALLOWED_GROUPS and g != GROUP_CORE
+        ]
+
+        return self.async_create_entry(
+            title="",
+            data={
                 CONF_MODEL: user_input[CONF_MODEL],
                 CONF_MQTT_NODE: prefix,
                 CONF_FREQ: user_input[CONF_FREQ],
-            }
-
-            self.hass.config_entries.async_update_entry(
-                self.config_entry,
-                data=data,
-                options={},
-            )
-
-            # This is the options entry, keep it empty
-            return self.async_create_entry(title="", data={})
-
-        except Exception:
-            _LOGGER.exception("Failed to update config entry: %s")
-            return self.async_show_form(
-                step_id="user",
-                data_schema=error_schema,
-                errors={"base": "update_error"},
-            )
+                CONF_ENABLED_GROUPS: selected_groups,
+            },
+        )

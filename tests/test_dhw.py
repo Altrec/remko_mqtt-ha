@@ -8,22 +8,21 @@ from unittest.mock import AsyncMock, Mock, patch
 
 from homeassistant.exceptions import HomeAssistantError
 
-from custom_components.remko_mqtt import heatpump
-from custom_components.remko_mqtt.button import HeatPumpButton
+from custom_components.remko_mqtt import button, heatpump, switch
 from custom_components.remko_mqtt.const import (
     CONF_FREQ,
     CONF_ID,
     CONF_MODEL,
     CONF_MQTT_NODE,
+    DOMAIN,
 )
-from custom_components.remko_mqtt.remko_regs import WKF, WSP
-from custom_components.remko_mqtt.switch import HeatPumpSwitch
+from custom_components.remko_mqtt.remko_regs import GROUP_DHW, WKF, WSP
 
 
 class TestWSPOneTimeDHW(IsolatedAsyncioTestCase):
     model = WSP
 
-    def setUp(self):
+    async def asyncSetUp(self):
         hass = Mock()
         data = {
             CONF_ID: "test",
@@ -31,16 +30,55 @@ class TestWSPOneTimeDHW(IsolatedAsyncioTestCase):
             CONF_FREQ: 60,
             CONF_MQTT_NODE: "test",
         }
-        entry = SimpleNamespace(data=data, options={}, entry_id="test")
-        self.hp = heatpump.HeatPump(hass, entry)
-        self.button = HeatPumpButton(
-            hass, self.hp, entry, "dhw_heating", "5693", "action", True
+        self.entry = SimpleNamespace(
+            data=data,
+            options={heatpump.CONF_ENABLED_GROUPS: [GROUP_DHW]},
+            entry_id="test",
         )
-        self.switch = HeatPumpSwitch(hass, self.hp, entry, "dhw_once", "5058", True)
+        self.hp = heatpump.HeatPump(hass, self.entry)
+        hass.data = {DOMAIN: Mock(get_heatpump=Mock(return_value=self.hp))}
+        entities = await self.discover()
+        self.button = entities["test_dhw_heating"]
+        self.switch = entities["test_dhw_once"]
         self.hp._active_regs = [5058, 5693]
         self.publish = self.enterContext(
             patch.object(heatpump.mqtt, "async_publish", new_callable=AsyncMock)
         )
+
+    async def discover(self):
+        entities = []
+        for platform in (button, switch):
+            await platform.async_setup_entry(self.hp._hass, self.entry, entities.extend)
+        return {entity._attr_unique_id: entity for entity in entities}
+
+    async def test_group_changes_require_fresh_feedback(self):
+        self.assertTrue(self.switch._attr_entity_registry_enabled_default)
+        self.assertFalse(self.button._attr_entity_registry_enabled_default)
+        self.hp.setup_mqtt = AsyncMock()
+        self.hp.mqtt_keep_alive = AsyncMock()
+        self.hp._update_hpstate("5032", "0055")
+        await self.sample("00", "01")
+        self.hp._active_regs = [5027, 5032, 5058, 5693]
+        self.entry.options[heatpump.CONF_ENABLED_GROUPS] = []
+        await self.hp.update_config(self.entry)
+        entities = await self.discover()
+        self.assertNotIn("test_dhw_once", entities)
+        self.assertNotIn("test_dhw_heating", entities)
+        self.assertNotIn("5058", self.hp._reg_name)
+        self.assertNotIn("5693", self.hp._reg_name)
+        self.assertFalse(self.hp._toggles)
+        self.assertEqual(self.hp._active_regs, [5032])
+        self.assertEqual(self.hp.get_value("5032"), 8.5)
+
+        self.entry.options[heatpump.CONF_ENABLED_GROUPS] = [GROUP_DHW]
+        await self.hp.update_config(self.entry)
+        entities = await self.discover()
+        with self.assertRaises(HomeAssistantError):
+            await entities["test_dhw_heating"].async_press()
+        self.assertFalse(self.writes())
+        await self.sample(" 00 ", "01")
+        await entities["test_dhw_once"].async_turn_on()
+        self.assertEqual(self.writes(), [{"5693": "00"}])
 
     async def sample(self, active, bit, retain=False):
         values = {"5058": active}

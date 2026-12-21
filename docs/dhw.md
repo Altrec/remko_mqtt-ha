@@ -1,5 +1,10 @@
 # WKF and WSP one-time DHW heating
 
+Select the DHW group in the integration options to expose these controls.
+The switch defaults to enabled and the existing start button stays opt-in.
+Removing DHW removes both entities. After re-enabling it, wait for a fresh
+MQTT update before requesting a cycle.
+
 The switch follows the controller's single-cycle request, including changes
 made at the controller. It does not show compressor operation. The existing
 button requests ON only. Either enabled entity polls both registers.
