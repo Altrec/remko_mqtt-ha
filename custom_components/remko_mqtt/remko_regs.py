@@ -92,10 +92,12 @@ REMKO_REGISTERS = [
     ("hc1_setpoint_offset", ["5718", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_pump_demand", ["5799", "binary_sensor", "", "", "", "", False], ALL, {GROUP_HC1}),
     # --- hc2 ---
+
     ("hc2_return_temp", ["5256", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC2}),
     ("hc2_target_temp", ["5774", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC2}),
     ("hc2_actual_temp", ["5775", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC2}),
     ("hc2_flow_temp", ["5784", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC2}),
+
     # --- shared / multi-group ---
     ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1, GROUP_HC2}),
     ("room_climate", ["5148", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),
