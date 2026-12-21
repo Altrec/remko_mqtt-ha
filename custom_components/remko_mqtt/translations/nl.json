@@ -12,18 +12,19 @@
     },
     "step": {
       "user": {
+        "title": "Warmtepompconfiguratie",
+        "description": "Maak een nieuwe Remko_MQTT-instantie aan",
         "data": {
           "id_name": "Unieke ID",
           "model": "Warmtepompmodel",
           "mqtt_node": "MQTT-nodenaam",
-          "freq": "Maximaal update-interval (in seconden)"
+          "freq": "Maximaal update-interval (in seconden)",
+          "enabled_groups": "Entiteitsgroepen"
         },
-        "title": "Warmtepompconfiguratie",
-        "description": "Maak een nieuwe Remko_MQTT-instantie aan"
+        "data_description": {
+          "enabled_groups": "Selecteer welke optionele groepen moeten worden aangemaakt."
+        }
       }
-    },
-    "progress": {
-      "slow_task": "Dit bericht wordt weergegeven als `slow_task` wordt geretourneerd als `progress_action` voor `async_show_progress`."
     }
   },
   "options": {
@@ -32,12 +33,16 @@
     },
     "step": {
       "user": {
+        "title": "Opties",
         "data": {
           "model": "Warmtepompmodel",
           "mqtt_node": "MQTT-nodenaam",
-          "freq": "Maximaal update-interval (in seconden)"
+          "freq": "Maximaal update-interval (in seconden)",
+          "enabled_groups": "Entiteitsgroepen"
         },
-        "title": "Opties"
+        "data_description": {
+          "enabled_groups": "Toegevoegde groepen maken entiteiten aan; verwijderde groepen worden bij het herladen opgeschoond."
+        }
       }
     }
   },
@@ -46,6 +51,18 @@
       "options": {
         "wkf": "WKF-serie",
         "wsp": "WSP-serie"
+      }
+    },
+    "enabled_groups": {
+      "options": {
+        "dhw": "Tapwater (DHW)",
+        "circulation": "Circulatie",
+        "buffer": "Buffervat",
+        "hc0": "Ongemengde groep (HC0)",
+        "hc1": "Verwarmingsgroep 1 (HC1)",
+        "hc2": "Verwarmingsgroep 2 (HC2)",
+        "schedules": "Tijdprogramma's",
+        "diagnostics": "Diagnose"
       }
     }
   },
@@ -85,46 +102,19 @@
     "button": {
       "dhw_heating": {
         "name": "1x SWW-opwarming"
-      },
-      "timeprogram_circ": {
-        "name": "Tijdsprogramma circ."
-      },
-      "timeprogram_dhw_a": {
-        "name": "Tijdsprogramma SWW A"
-      },
-      "timeprogram_dhw_b": {
-        "name": "Tijdsprogramma SWW B"
-      },
-      "timeprogram_dhw_c": {
-        "name": "Tijdsprogramma SWW C"
-      },
-      "timeprogram_hc_a": {
-        "name": "Tijdsprogramma VK A"
-      },
-      "timeprogram_hc_b": {
-        "name": "Tijdsprogramma VK B"
-      },
-      "timeprogram_hc_c": {
-        "name": "Tijdsprogramma VK C"
       }
     },
     "number": {
-      "fixed_temp_req": {
+      "hc1_fixed_temp_req": {
         "name": "Vaste waarde temp."
       },
-      "heat_water_temp_req": {
+      "hc1_heat_water_temp_req": {
         "name": "Gewenste verwarmingswatertemp."
-      },
-      "heating_power_limit_normal": {
-        "name": "Vermogengrens Verw."
-      },
-      "heating_power_limit_reduced": {
-        "name": "Vermogensgrens verw. (gereduceerd)"
       },
       "temp_adjust": {
         "name": "Kouder / Warmer"
       },
-      "water_temp_req": {
+      "dhw_water_temp_req": {
         "name": "Gewenste watertemp."
       }
     },
@@ -138,45 +128,6 @@
           "3": "Uit"
         }
       },
-      "hc0_room_control": {
-        "name": "VK0 Afstandsbediening",
-        "state": {
-          "0": "Uit",
-          "1": "ControlPanel 1",
-          "2": "ControlPanel 2",
-          "3": "ControlPanel 3",
-          "4": "KNX",
-          "5": "Ruimtesensor",
-          "6": "Easy Control EC-1",
-          "7": "Ruimtesensor & Easy Control EC-1"
-        }
-      },
-      "hc1_room_control": {
-        "name": "VK1 Afstandsbediening",
-        "state": {
-          "0": "Uit",
-          "1": "ControlPanel 1",
-          "2": "ControlPanel 2",
-          "3": "ControlPanel 3",
-          "4": "KNX",
-          "5": "Ruimtesensor",
-          "6": "Easy Control EC-1",
-          "7": "Ruimtesensor & Easy Control EC-1"
-        }
-      },
-      "hc2_room_control": {
-        "name": "VK2 Afstandsbediening",
-        "state": {
-          "0": "Uit",
-          "1": "ControlPanel 1",
-          "2": "ControlPanel 2",
-          "3": "ControlPanel 3",
-          "4": "KNX",
-          "5": "Ruimtesensor",
-          "6": "Easy Control EC-1",
-          "7": "Ruimtesensor & Easy Control EC-1"
-        }
-      },
       "main_mode": {
         "name": "Ruimteklimaat-Modus",
         "state": {
@@ -187,7 +138,7 @@
           "4": "Koelen"
         }
       },
-      "timemode": {
+      "hc0_timemode": {
         "name": "Functie Tijdsprogramma",
         "state": {
           "0": "Verlaging",
@@ -204,8 +155,8 @@
       }
     },
     "sensor": {
-      "actual_temp": {
-        "name": "VK0 Werkelijke temperatuur"
+      "hc0_actual_temp": {
+        "name": "VK act. temp."
       },
       "air_temp_mod": {
         "name": "Luchttemperatuurmodule"
@@ -219,26 +170,25 @@
       "brine_outlet_temp": {
         "name": "Uitgangstemp. Bron"
       },
-      "buff_temp": {
+      "buffer_temp": {
         "name": "Buffer temp. Midden"
       },
       "buffer_target_temp": {
         "name": "Instelpunt buffervat"
       },
       "circulation_demand": {
-        "name": "Vraag naar circulatie"
-      },
-      "circulation_enabled": {
-        "name": "Sanitair warm water circulatie"
+        "name": "Vraag naar circulatie",
+        "state": {
+          "0": "Stand-by",
+          "1": "Actief",
+          "2": "Geblokkeerd"
+        }
       },
       "circulation_target_temp": {
         "name": "Circulatie gew. temp."
       },
       "circulation_temp": {
         "name": "Circulatie temp."
-      },
-      "circulation_type": {
-        "name": "Type circulatie"
       },
       "compressor_frequency": {
         "name": "Compressor frequentie"
@@ -262,17 +212,11 @@
           "1": "Actief"
         }
       },
-      "dhw_enabled": {
-        "name": "Sanitair warm water verwarming"
-      },
       "dhw_pump_speed_rel": {
         "name": "SWW Pomptoerental rel."
       },
       "dhw_tank_target_temp": {
         "name": "SWW buffer gew. temp."
-      },
-      "dhw_tank_temp": {
-        "name": "SWW buffer act. temp."
       },
       "discharge_temp": {
         "name": "Perstemperatuur"
@@ -280,7 +224,7 @@
       "el_consumption": {
         "name": "Elektr. vermogen"
       },
-      "energy_dhw_heating": {
+      "dhw_energy_heating": {
         "name": "Energie warm water"
       },
       "energy_electric": {
@@ -346,19 +290,14 @@
         "name": "VK0 Doeltemperatuur"
       },
       "hc1_absence": {
-        "name": "VK1 Afwezigheidsstatus"
+        "name": "VK1 Afwezigheidsstatus",
+        "state": {
+          "0": "Aanwezig",
+          "1": "Afwezig"
+        }
       },
       "hc1_actual_temp": {
         "name": "VK1 Werkelijke temperatuur"
-      },
-      "hc1_dewpoint": {
-        "name": "VK1 Dauwpunt"
-      },
-      "hc1_dewpoint_control": {
-        "name": "VK1 Dauwpuntbewaking"
-      },
-      "hc1_enabled": {
-        "name": "VK1 1e gemengde kring"
       },
       "hc1_energy_cooling": {
         "name": "VK1 Energie koelen"
@@ -373,13 +312,25 @@
         "name": "VK1 Aanvoertemp."
       },
       "hc1_hvac_mode": {
-        "name": "VK1 HVAC-modus"
+        "name": "VK1 HVAC-modus",
+        "state": {
+          "0": "Auto",
+          "1": "Comfort",
+          "2": "Stand-by",
+          "3": "Eco",
+          "4": "Beveiligd"
+        }
       },
       "hc1_mixer_position": {
         "name": "VK1 Mengkleppositie"
       },
       "hc1_mixer_status": {
-        "name": "VK1 Mengklepstatus"
+        "name": "VK1 Mengklepstatus",
+        "state": {
+          "0": "Stop",
+          "1": "Openen",
+          "2": "Sluiten"
+        }
       },
       "hc1_op_mode": {
         "name": "VK1 Bedrijfsmodus",
@@ -403,11 +354,15 @@
       "hc1_return_temp": {
         "name": "VK1 Retourtemp."
       },
-      "hc1_room_climate": {
-        "name": "VK1 Ruimteklimaat"
-      },
-      "hc1_room_device": {
-        "name": "VK1 Ruimteregeling"
+      "room_climate": {
+        "name": "VK1 Ruimteklimaat",
+        "state": {
+          "0": "Onbekend",
+          "1": "Auto",
+          "2": "Verwarmen",
+          "3": "Stand-by",
+          "4": "Koelen"
+        }
       },
       "hc1_room_humidity": {
         "name": "VK1 Werkelijke luchtvochtigheid"
@@ -428,18 +383,19 @@
         "name": "VK1 Doeltemperatuur"
       },
       "hc1_timeprog_mode": {
-        "name": "VK1 Modus"
+        "name": "VK1 Modus",
+        "state": {
+          "0": "Automatisch",
+          "1": "Handmatig"
+        }
       },
-      "heating_actual_temp": {
+      "hc1_heating_actual_temp": {
         "name": "Verw. watertemp (act. waarde)"
       },
       "heating_flow_rate": {
         "name": "Actueel debiet"
       },
-      "heatpump": {
-        "name": "Warmtepomp"
-      },
-      "hp_flow_temp": {
+      "hc0_flow_temp": {
         "name": "Vertrektemp."
       },
       "hp_mode": {
@@ -468,14 +424,32 @@
       "hp_target_temp": {
         "name": "Verlangde temperatuur"
       },
-      "hygiene_mode": {
-        "name": "Hygiëne functie"
+      "dhw_hygiene_mode": {
+        "name": "Hygiëne functie",
+        "state": {
+          "0": "Uit",
+          "1": "Statisch",
+          "2": "Dynamisch"
+        }
       },
-      "hygiene_status": {
-        "name": "Hygiëne functie"
+      "dhw_hygiene_status": {
+        "name": "Hygiëne functie Status",
+        "state": {
+          "0": "Stand-by",
+          "1": "Actief"
+        }
       },
       "indoor_units_mode": {
-        "name": "Alle binnenunits"
+        "name": "Alle binnenunits",
+        "state": {
+          "0": "Manual",
+          "1": "Automatisch",
+          "2": "Verwarmen",
+          "3": "Luchtcirculatie",
+          "4": "Koelen",
+          "5": "Aan",
+          "6": "Uit"
+        }
       },
       "liquid_temp": {
         "name": "Vloeistoftemp."
@@ -514,14 +488,11 @@
       "power_own_use": {
         "name": "Vermogen eigengebruik"
       },
-      "pump_speed_rel": {
-        "name": "VK0 Pomptoerental rel."
+      "hc0_pump_speed_rel": {
+        "name": "Toerental pomp rel."
       },
       "pump_speed_sec_rel": {
         "name": "Toerental pomp sec. rel."
-      },
-      "refrigerant": {
-        "name": "Koudemiddel"
       },
       "source_flow_rate": {
         "name": "Actueel debiet"
@@ -535,11 +506,12 @@
       "source_pump_speed": {
         "name": "Toerental bronnenpomp"
       },
-      "storage_tank_status": {
-        "name": "Buffer energie"
-      },
-      "storage_tank_type": {
-        "name": "Buffer energie"
+      "dhw_storage_tank_status": {
+        "name": "Buffer energie",
+        "state": {
+          "0": "Stand-by",
+          "1": "Actief"
+        }
       },
       "suction_temp": {
         "name": "Aanzuigtemperatuur"
@@ -547,8 +519,26 @@
       "th_consumption": {
         "name": "Therm. vermogen"
       },
-      "utility_block_signal": {
-        "name": "Blokkeringssignaal"
+      "timeprogram_circ": {
+        "name": "Tijdsprogramma circ."
+      },
+      "timeprogram_dhw_a": {
+        "name": "Tijdsprogramma SWW A"
+      },
+      "timeprogram_dhw_b": {
+        "name": "Tijdsprogramma SWW B"
+      },
+      "timeprogram_dhw_c": {
+        "name": "Tijdsprogramma SWW C"
+      },
+      "timeprogram_hc0_a": {
+        "name": "Tijdsprogramma VK A"
+      },
+      "timeprogram_hc0_b": {
+        "name": "Tijdsprogramma VK B"
+      },
+      "timeprogram_hc0_c": {
+        "name": "Tijdsprogramma VK C"
       },
       "water_inlet_temp": {
         "name": "Water inlaat temp."
@@ -556,16 +546,13 @@
       "water_outlet_temp": {
         "name": "Water uitlaat temp."
       },
-      "water_temp": {
+      "dhw_water_temp": {
         "name": "Watertemp."
       }
     },
     "switch": {
       "absence_mode": {
         "name": "Afwezigheidsmodus"
-      },
-      "heating_circ_mode": {
-        "name": "Verwarmingscircuit modus"
       },
       "party_mode": {
         "name": "Partymodus"

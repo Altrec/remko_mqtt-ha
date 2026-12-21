@@ -16,9 +16,11 @@ from custom_components.remko_mqtt.const import (
 )
 from custom_components.remko_mqtt.heatpump import HeatPump
 from custom_components.remko_mqtt.remko_regs import (
+    FIELD_REGID,
+    GROUP_HC0,
+    GROUP_HC1,
     WKF,
     WSP,
-    FIELD_REGID,
     get_remko_regs,
 )
 
@@ -34,23 +36,31 @@ HC0 = {
 class TestHC0(IsolatedAsyncioTestCase):
     def test_scope_and_existing_registers(self):
         for model in (WSP, WKF):
-            regs = get_remko_regs(model)
+            regs = get_remko_regs(model, {GROUP_HC0, GROUP_HC1})
             for name, code in {
                 **HC0,
-                "pump_speed_rel": "5576",
-                "actual_temp": "5034",
+                "hc0_pump_speed_rel": "5576",
+                "hc0_actual_temp": "5034",
             }.items():
                 matches = [
                     key for key, fields in regs.items() if fields[FIELD_REGID] == code
                 ]
                 self.assertEqual(matches, [name])
 
+    async def test_without_hc0(self):
+        for model in (WKF, WSP):
+            for groups in ([], [GROUP_HC1]):
+                with self.subTest(model=model, groups=groups):
+                    pump, entities = await self._discover(model, groups)
+                    self.assertTrue(HC0.keys().isdisjoint(entities))
+                    self.assertTrue(set(HC0.values()).isdisjoint(pump._reg_name))
+
     async def test_platforms_and_readings(self):
         for model in (WKF, WSP):
             with self.subTest(model=model):
                 await self._check_platforms_and_readings(model)
 
-    async def _check_platforms_and_readings(self, model):
+    async def _discover(self, model, groups):
         hass = Mock()
         data = {
             CONF_ID: "test",
@@ -58,7 +68,7 @@ class TestHC0(IsolatedAsyncioTestCase):
             CONF_MODEL: model,
             CONF_MQTT_NODE: "test",
         }
-        entry = SimpleNamespace(data=data, options={})
+        entry = SimpleNamespace(data=data, options={sensor.CONF_ENABLED_GROUPS: groups})
         pump = HeatPump(hass, entry)
         hass.data = {DOMAIN: Mock()}
         hass.data[DOMAIN].get_heatpump.return_value = pump
@@ -66,6 +76,10 @@ class TestHC0(IsolatedAsyncioTestCase):
         for platform in (sensor, binary_sensor):
             await platform.async_setup_entry(hass, entry, entities.extend)
         by_name = {item._attr_translation_key: item for item in entities}
+        return pump, by_name
+
+    async def _check_platforms_and_readings(self, model):
+        pump, by_name = await self._discover(model, [GROUP_HC0])
         for name, code in HC0.items():
             item = by_name[name]
             self.assertFalse(item._attr_entity_registry_enabled_default)
@@ -75,7 +89,7 @@ class TestHC0(IsolatedAsyncioTestCase):
             ("hc0_room_temp", "00C8", 20.0),
             ("hc0_room_target_temp", "00C8", 20.0),
             ("hc0_op_mode", "03", 3),
-            ("pump_speed_rel", "0000", 0),
+            ("hc0_pump_speed_rel", "0000", 0),
         ]:
             item = by_name[name]
             pump._update_hpstate(item.extra_state_attributes["remko_code"], raw)
