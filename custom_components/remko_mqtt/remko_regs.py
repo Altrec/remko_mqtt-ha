@@ -25,6 +25,9 @@ FIELD_MAXVALUE = 4
 FIELD_FACTOR = 5
 FIELD_ACTIVE = 6
 
+ACTIVE_SUFFIX = "active"
+CHANGED_SUFFIX = "changed"
+
 # Registers definition list
 # Format: (Entity_Key, [Register_ID, Type, Unit, Min, Max, Factor, Active], Supported_Models, Groups)
 # fmt: off
@@ -147,6 +150,37 @@ REMKO_REGISTERS = [
     ("compressor_starts", ["5822", "sensor_counter", "", 0, 65535, "", False], ALL, {GROUP_DIAGNOSTICS}),
     ("compressor_hours", ["5824", "sensor_counter", "h", 0, "", "", False], ALL, {GROUP_DIAGNOSTICS}),
     ("errorcode", ["5892", "sensor_err", "", "", "", "", False], {WKF}, {GROUP_DIAGNOSTICS}),
+    ("fault_7103", ["7103", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7109", ["7109", "fault_record", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("fault_7150", ["7150", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7156", ["7156", "fault_record", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("fault_7206", ["7206", "fault_record", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("fault_7246", ["7246", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7255", ["7255", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7258", ["7258", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7259", ["7259", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7260", ["7260", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7263", ["7263", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7264", ["7264", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7267", ["7267", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7269", ["7269", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7270", ["7270", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7271", ["7271", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7272", ["7272", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7278", ["7278", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7282", ["7282", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7285", ["7285", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7287", ["7287", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7288", ["7288", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7289", ["7289", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7321", ["7321", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7322", ["7322", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7325", ["7325", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7326", ["7326", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_7332", ["7332", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_8101", ["8101", "fault_record", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("fault_8109", ["8109", "fault_record", "", "", "", "", False], {WSP}, {GROUP_DIAGNOSTICS}),
+    ("fault_8132", ["8132", "mode_record", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
 ]
 # fmt: on
 

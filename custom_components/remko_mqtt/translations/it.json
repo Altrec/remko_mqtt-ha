@@ -77,6 +77,99 @@
       "compressor_status": {
         "name": "Stato compressore"
       },
+      "diagnostic_7103": {
+        "name": "Errore di fase (ID7103)"
+      },
+      "diagnostic_7109": {
+        "name": "Errore di comunicazione con la pompa di calore 1 (ID7109)"
+      },
+      "diagnostic_7150": {
+        "name": "Guasto al motore della valvola di espansione elettronica (ID7150)"
+      },
+      "diagnostic_7156": {
+        "name": "CR0 Termostato ambiente offline (ID7156)"
+      },
+      "diagnostic_7206": {
+        "name": "Circuito aperto della sonda esterna (ID7206)"
+      },
+      "diagnostic_7246": {
+        "name": "Bassa pressione (ID7246)"
+      },
+      "diagnostic_7255": {
+        "name": "Errore EEPROM (ID7255)"
+      },
+      "diagnostic_7258": {
+        "name": "Temperatura massima di mandata del compressore (ID7258)"
+      },
+      "diagnostic_7259": {
+        "name": "Alta pressione (ID7259)"
+      },
+      "diagnostic_7260": {
+        "name": "Arresto per alta pressione rilevata dal trasduttore (ID7260)"
+      },
+      "diagnostic_7263": {
+        "name": "Guasto alla sonda di temperatura in uscita della salamoia (ID7263)"
+      },
+      "diagnostic_7264": {
+        "name": "Guasto alla sonda di temperatura in ingresso (ID7264)"
+      },
+      "diagnostic_7267": {
+        "name": "Guasto alla sonda di temperatura in uscita (ID7267)"
+      },
+      "diagnostic_7269": {
+        "name": "Guasto alla sonda di temperatura di mandata del compressore (ID7269)"
+      },
+      "diagnostic_7270": {
+        "name": "Guasto alla sonda di temperatura di aspirazione (ID7270)"
+      },
+      "diagnostic_7271": {
+        "name": "Guasto al sensore di alta pressione (ID7271)"
+      },
+      "diagnostic_7272": {
+        "name": "Guasto al sensore di bassa pressione (ID7272)"
+      },
+      "diagnostic_7278": {
+        "name": "Surriscaldamento insufficiente (ID7278)"
+      },
+      "diagnostic_7282": {
+        "name": "Differenza di pressione insufficiente (ID7282)"
+      },
+      "diagnostic_7285": {
+        "name": "Temperatura di aspirazione troppo bassa (ID7285)"
+      },
+      "diagnostic_7287": {
+        "name": "Temperatura di evaporazione troppo bassa (ID7287)"
+      },
+      "diagnostic_7288": {
+        "name": "Temperatura di evaporazione troppo alta (ID7288)"
+      },
+      "diagnostic_7289": {
+        "name": "Temperatura di condensazione troppo alta (ID7289)"
+      },
+      "diagnostic_7321": {
+        "name": "Portata della salamoia insufficiente (ID7321)"
+      },
+      "diagnostic_7322": {
+        "name": "Protezione antigelo del circuito della salamoia (ID7322)"
+      },
+      "diagnostic_7325": {
+        "name": "Mancato avviamento del compressore (ID7325)"
+      },
+      "diagnostic_7326": {
+        "name": "Intervento della protezione del circuito della salamoia (ID7326)"
+      },
+      "diagnostic_7332": {
+        "name": "Protezione antigelo dello scambiatore di calore (ID7332)"
+      },
+      "diagnostic_8101": {
+        "name": "Portata insufficiente per avviare la pompa di calore (ID8101)"
+      },
+      "diagnostic_8109": {
+        "name": "Guasto alla sonda EVD EVO (ID8109)"
+      },
+      "diagnostic_8132": {
+        "name": "Modalità antigelo attiva"
+      },
       "error_status": {
         "name": "Stato guasto"
       },
@@ -214,6 +307,99 @@
       },
       "dhw_tank_target_temp": {
         "name": "Setpoint ACS"
+      },
+      "diagnostic_7103": {
+        "name": "Errore di fase – ultima modifica"
+      },
+      "diagnostic_7109": {
+        "name": "Errore di comunicazione con la pompa di calore 1 – ultima modifica"
+      },
+      "diagnostic_7150": {
+        "name": "Guasto al motore della valvola di espansione elettronica – ultima modifica"
+      },
+      "diagnostic_7156": {
+        "name": "CR0 Termostato ambiente offline – ultima modifica"
+      },
+      "diagnostic_7206": {
+        "name": "Circuito aperto della sonda esterna – ultima modifica"
+      },
+      "diagnostic_7246": {
+        "name": "Bassa pressione – ultima modifica"
+      },
+      "diagnostic_7255": {
+        "name": "Errore EEPROM – ultima modifica"
+      },
+      "diagnostic_7258": {
+        "name": "Temperatura massima di mandata del compressore – ultima modifica"
+      },
+      "diagnostic_7259": {
+        "name": "Alta pressione – ultima modifica"
+      },
+      "diagnostic_7260": {
+        "name": "Arresto per alta pressione rilevata dal trasduttore – ultima modifica"
+      },
+      "diagnostic_7263": {
+        "name": "Guasto alla sonda di temperatura in uscita della salamoia – ultima modifica"
+      },
+      "diagnostic_7264": {
+        "name": "Guasto alla sonda di temperatura in ingresso – ultima modifica"
+      },
+      "diagnostic_7267": {
+        "name": "Guasto alla sonda di temperatura in uscita – ultima modifica"
+      },
+      "diagnostic_7269": {
+        "name": "Guasto alla sonda di temperatura di mandata del compressore – ultima modifica"
+      },
+      "diagnostic_7270": {
+        "name": "Guasto alla sonda di temperatura di aspirazione – ultima modifica"
+      },
+      "diagnostic_7271": {
+        "name": "Guasto al sensore di alta pressione – ultima modifica"
+      },
+      "diagnostic_7272": {
+        "name": "Guasto al sensore di bassa pressione – ultima modifica"
+      },
+      "diagnostic_7278": {
+        "name": "Surriscaldamento insufficiente – ultima modifica"
+      },
+      "diagnostic_7282": {
+        "name": "Differenza di pressione insufficiente – ultima modifica"
+      },
+      "diagnostic_7285": {
+        "name": "Temperatura di aspirazione troppo bassa – ultima modifica"
+      },
+      "diagnostic_7287": {
+        "name": "Temperatura di evaporazione troppo bassa – ultima modifica"
+      },
+      "diagnostic_7288": {
+        "name": "Temperatura di evaporazione troppo alta – ultima modifica"
+      },
+      "diagnostic_7289": {
+        "name": "Temperatura di condensazione troppo alta – ultima modifica"
+      },
+      "diagnostic_7321": {
+        "name": "Portata della salamoia insufficiente – ultima modifica"
+      },
+      "diagnostic_7322": {
+        "name": "Protezione antigelo del circuito della salamoia – ultima modifica"
+      },
+      "diagnostic_7325": {
+        "name": "Mancato avviamento del compressore – ultima modifica"
+      },
+      "diagnostic_7326": {
+        "name": "Intervento della protezione del circuito della salamoia – ultima modifica"
+      },
+      "diagnostic_7332": {
+        "name": "Protezione antigelo dello scambiatore di calore – ultima modifica"
+      },
+      "diagnostic_8101": {
+        "name": "Portata insufficiente per avviare la pompa di calore – ultima modifica"
+      },
+      "diagnostic_8109": {
+        "name": "Guasto alla sonda EVD EVO – ultima modifica"
+      },
+      "diagnostic_8132": {
+        "name": "Modalità antigelo – ultima modifica"
       },
       "discharge_temp": {
         "name": "Temp. Espansione"

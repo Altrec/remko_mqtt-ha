@@ -1,11 +1,12 @@
 """Remko MQTT heat pump main code."""
 
-from collections.abc import Callable
-from datetime import timedelta
 import json
 import logging
 import time
-from typing import Any
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
+from string import hexdigits
+from typing import Any, NamedTuple
 
 from homeassistant.components import mqtt
 from homeassistant.config_entries import ConfigEntry
@@ -23,6 +24,7 @@ CONF_ENABLED_GROUPS = "enabled_groups"
 DEFAULT_MODEL = "WKF"
 
 # Constants
+RECORD_TYPES = {"fault_record", "mode_record"}
 _KEEP_ALIVE_INTERVAL = 30  # seconds
 _WATCHDOG_TIMEOUT = 300  # 5 minutes
 _WATCHDOG_CHECK_INTERVAL = timedelta(minutes=1)
@@ -222,7 +224,9 @@ class HeatPump:
         value_str = str(value).strip()
 
         try:
-            if reg_type == "switch":
+            if reg_type in RECORD_TYPES:
+                self._hpstate[reg_id] = decode_record(reg_id, value)
+            elif reg_type == "switch":
                 self._hpstate[reg_id] = int(value_str, 16) > 0
             elif reg_type == "timeprogram":
                 self._hpstate[reg_id] = RemkoTimeProgramConverter.hex_to_timeprogram(
@@ -424,3 +428,28 @@ class HeatPump:
         self._watchdog_unsub = async_track_time_interval(
             self._hass, _check, _WATCHDOG_CHECK_INTERVAL
         )
+
+
+class DiagnosticRecord(NamedTuple):
+    """Controller-reported condition and time of its most recent transition."""
+
+    active: bool
+    changed: datetime | None
+
+
+def decode_record(reg_id: str, value: str) -> DiagnosticRecord | None:
+    """Decode eight bytes of hex containing epoch seconds, auxiliary word and ID."""
+    if (
+        not isinstance(value, str)
+        or len(value) != 16
+        or any(c not in hexdigits for c in value)
+    ):
+        return None
+
+    code = int(value[12:], 16)
+    if code not in (0, int(reg_id)):
+        return None
+
+    seconds = int(value[:8], 16)
+    changed = datetime.fromtimestamp(seconds, UTC) if seconds else None
+    return DiagnosticRecord(bool(code), changed)

@@ -77,6 +77,99 @@
       "compressor_status": {
         "name": "Status sprężarki"
       },
+      "diagnostic_7103": {
+        "name": "Błąd faz (ID7103)"
+      },
+      "diagnostic_7109": {
+        "name": "Błąd komunikacji z pompą ciepła 1 (ID7109)"
+      },
+      "diagnostic_7150": {
+        "name": "Awaria silnika elektronicznego zaworu rozprężnego (ID7150)"
+      },
+      "diagnostic_7156": {
+        "name": "OG0 Termostat pokojowy offline (ID7156)"
+      },
+      "diagnostic_7206": {
+        "name": "Przerwa w obwodzie czujnika zewnętrznego (ID7206)"
+      },
+      "diagnostic_7246": {
+        "name": "Niskie ciśnienie (ID7246)"
+      },
+      "diagnostic_7255": {
+        "name": "Błąd pamięci EEPROM (ID7255)"
+      },
+      "diagnostic_7258": {
+        "name": "Maksymalna temperatura tłoczenia (ID7258)"
+      },
+      "diagnostic_7259": {
+        "name": "Wysokie ciśnienie (ID7259)"
+      },
+      "diagnostic_7260": {
+        "name": "Wyłączenie z powodu wysokiego ciśnienia wykrytego przez przetwornik (ID7260)"
+      },
+      "diagnostic_7263": {
+        "name": "Awaria czujnika temperatury solanki na wylocie (ID7263)"
+      },
+      "diagnostic_7264": {
+        "name": "Awaria czujnika temperatury na wlocie (ID7264)"
+      },
+      "diagnostic_7267": {
+        "name": "Awaria czujnika temperatury na wylocie (ID7267)"
+      },
+      "diagnostic_7269": {
+        "name": "Awaria czujnika temperatury tłoczenia (ID7269)"
+      },
+      "diagnostic_7270": {
+        "name": "Awaria czujnika temperatury ssania (ID7270)"
+      },
+      "diagnostic_7271": {
+        "name": "Awaria czujnika wysokiego ciśnienia (ID7271)"
+      },
+      "diagnostic_7272": {
+        "name": "Awaria czujnika niskiego ciśnienia (ID7272)"
+      },
+      "diagnostic_7278": {
+        "name": "Zbyt niskie przegrzanie (ID7278)"
+      },
+      "diagnostic_7282": {
+        "name": "Zbyt mała różnica ciśnień (ID7282)"
+      },
+      "diagnostic_7285": {
+        "name": "Zbyt niska temperatura ssania (ID7285)"
+      },
+      "diagnostic_7287": {
+        "name": "Zbyt niska temperatura parowania (ID7287)"
+      },
+      "diagnostic_7288": {
+        "name": "Zbyt wysoka temperatura parowania (ID7288)"
+      },
+      "diagnostic_7289": {
+        "name": "Zbyt wysoka temperatura skraplania (ID7289)"
+      },
+      "diagnostic_7321": {
+        "name": "Zbyt mały przepływ solanki (ID7321)"
+      },
+      "diagnostic_7322": {
+        "name": "Ochrona obiegu solanki przed zamarzaniem (ID7322)"
+      },
+      "diagnostic_7325": {
+        "name": "Błąd uruchomienia sprężarki (ID7325)"
+      },
+      "diagnostic_7326": {
+        "name": "Zadziałanie zabezpieczenia obiegu solanki (ID7326)"
+      },
+      "diagnostic_7332": {
+        "name": "Ochrona wymiennika ciepła przed zamarzaniem (ID7332)"
+      },
+      "diagnostic_8101": {
+        "name": "Zbyt mały przepływ do uruchomienia pompy ciepła (ID8101)"
+      },
+      "diagnostic_8109": {
+        "name": "Awaria czujnika EVD EVO (ID8109)"
+      },
+      "diagnostic_8132": {
+        "name": "Tryb ochrony przeciwzamrożeniowej aktywny"
+      },
       "error_status": {
         "name": "Status błędu"
       },
@@ -214,6 +307,99 @@
       },
       "dhw_tank_target_temp": {
         "name": "Temp. wymagana w zbiorniku CWU"
+      },
+      "diagnostic_7103": {
+        "name": "Błąd faz – ostatnia zmiana"
+      },
+      "diagnostic_7109": {
+        "name": "Błąd komunikacji z pompą ciepła 1 – ostatnia zmiana"
+      },
+      "diagnostic_7150": {
+        "name": "Awaria silnika elektronicznego zaworu rozprężnego – ostatnia zmiana"
+      },
+      "diagnostic_7156": {
+        "name": "OG0 Termostat pokojowy offline – ostatnia zmiana"
+      },
+      "diagnostic_7206": {
+        "name": "Przerwa w obwodzie czujnika zewnętrznego – ostatnia zmiana"
+      },
+      "diagnostic_7246": {
+        "name": "Niskie ciśnienie – ostatnia zmiana"
+      },
+      "diagnostic_7255": {
+        "name": "Błąd pamięci EEPROM – ostatnia zmiana"
+      },
+      "diagnostic_7258": {
+        "name": "Maksymalna temperatura tłoczenia – ostatnia zmiana"
+      },
+      "diagnostic_7259": {
+        "name": "Wysokie ciśnienie – ostatnia zmiana"
+      },
+      "diagnostic_7260": {
+        "name": "Wyłączenie z powodu wysokiego ciśnienia wykrytego przez przetwornik – ostatnia zmiana"
+      },
+      "diagnostic_7263": {
+        "name": "Awaria czujnika temperatury solanki na wylocie – ostatnia zmiana"
+      },
+      "diagnostic_7264": {
+        "name": "Awaria czujnika temperatury na wlocie – ostatnia zmiana"
+      },
+      "diagnostic_7267": {
+        "name": "Awaria czujnika temperatury na wylocie – ostatnia zmiana"
+      },
+      "diagnostic_7269": {
+        "name": "Awaria czujnika temperatury tłoczenia – ostatnia zmiana"
+      },
+      "diagnostic_7270": {
+        "name": "Awaria czujnika temperatury ssania – ostatnia zmiana"
+      },
+      "diagnostic_7271": {
+        "name": "Awaria czujnika wysokiego ciśnienia – ostatnia zmiana"
+      },
+      "diagnostic_7272": {
+        "name": "Awaria czujnika niskiego ciśnienia – ostatnia zmiana"
+      },
+      "diagnostic_7278": {
+        "name": "Zbyt niskie przegrzanie – ostatnia zmiana"
+      },
+      "diagnostic_7282": {
+        "name": "Zbyt mała różnica ciśnień – ostatnia zmiana"
+      },
+      "diagnostic_7285": {
+        "name": "Zbyt niska temperatura ssania – ostatnia zmiana"
+      },
+      "diagnostic_7287": {
+        "name": "Zbyt niska temperatura parowania – ostatnia zmiana"
+      },
+      "diagnostic_7288": {
+        "name": "Zbyt wysoka temperatura parowania – ostatnia zmiana"
+      },
+      "diagnostic_7289": {
+        "name": "Zbyt wysoka temperatura skraplania – ostatnia zmiana"
+      },
+      "diagnostic_7321": {
+        "name": "Zbyt mały przepływ solanki – ostatnia zmiana"
+      },
+      "diagnostic_7322": {
+        "name": "Ochrona obiegu solanki przed zamarzaniem – ostatnia zmiana"
+      },
+      "diagnostic_7325": {
+        "name": "Błąd uruchomienia sprężarki – ostatnia zmiana"
+      },
+      "diagnostic_7326": {
+        "name": "Zadziałanie zabezpieczenia obiegu solanki – ostatnia zmiana"
+      },
+      "diagnostic_7332": {
+        "name": "Ochrona wymiennika ciepła przed zamarzaniem – ostatnia zmiana"
+      },
+      "diagnostic_8101": {
+        "name": "Zbyt mały przepływ do uruchomienia pompy ciepła – ostatnia zmiana"
+      },
+      "diagnostic_8109": {
+        "name": "Awaria czujnika EVD EVO – ostatnia zmiana"
+      },
+      "diagnostic_8132": {
+        "name": "Tryb ochrony przeciwzamrożeniowej – ostatnia zmiana"
       },
       "discharge_temp": {
         "name": "Temp. rury tłocznej"

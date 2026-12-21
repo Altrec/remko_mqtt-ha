@@ -9,8 +9,14 @@ from homeassistant.core import Event, HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
 from .const import CONF_ID, CONF_MODEL, DOMAIN, ENTITY_VER
-from .heatpump import HeatPump
-from .remko_regs import GROUP_CORE, get_remko_regs
+from .heatpump import RECORD_TYPES, HeatPump
+from .remko_regs import (
+    ACTIVE_SUFFIX,
+    CHANGED_SUFFIX,
+    FIELD_REGTYPE,
+    GROUP_CORE,
+    get_remko_regs,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -54,7 +60,15 @@ def _expected_unique_ids(entry: ConfigEntry) -> set[str]:
     except TypeError:
         regs = get_remko_regs(model)
 
-    return {f"{entry_id_prefix}_{reg_key}" for reg_key in regs}
+    expected = set()
+    for key, fields in regs.items():
+        unique_id = f"{entry_id_prefix}_{key}"
+        if fields[FIELD_REGTYPE] in RECORD_TYPES:
+            expected.add(f"{unique_id}_{ACTIVE_SUFFIX}")
+            expected.add(f"{unique_id}_{CHANGED_SUFFIX}")
+        else:
+            expected.add(unique_id)
+    return expected
 
 
 async def _async_prune_stale_entities(

@@ -77,6 +77,99 @@
       "compressor_status": {
         "name": "Compressor status"
       },
+      "diagnostic_7103": {
+        "name": "Fasefout (ID7103)"
+      },
+      "diagnostic_7109": {
+        "name": "Communicatiestoring warmtepomp 1 (ID7109)"
+      },
+      "diagnostic_7150": {
+        "name": "Motorstoring elektronisch expansieventiel (ID7150)"
+      },
+      "diagnostic_7156": {
+        "name": "VK0 Ruimtethermostaat offline (ID7156)"
+      },
+      "diagnostic_7206": {
+        "name": "Buitenvoeler onderbroken (ID7206)"
+      },
+      "diagnostic_7246": {
+        "name": "Lage druk (ID7246)"
+      },
+      "diagnostic_7255": {
+        "name": "EEPROM-fout (ID7255)"
+      },
+      "diagnostic_7258": {
+        "name": "Maximale persgastemperatuur (ID7258)"
+      },
+      "diagnostic_7259": {
+        "name": "Hoge druk (ID7259)"
+      },
+      "diagnostic_7260": {
+        "name": "Hogedrukstoring via druktransmitter (ID7260)"
+      },
+      "diagnostic_7263": {
+        "name": "Storing temperatuurvoeler bronuitlaat (ID7263)"
+      },
+      "diagnostic_7264": {
+        "name": "Storing inlaattemperatuursensor (ID7264)"
+      },
+      "diagnostic_7267": {
+        "name": "Storing uitlaattemperatuursensor (ID7267)"
+      },
+      "diagnostic_7269": {
+        "name": "Storing persgastemperatuursensor (ID7269)"
+      },
+      "diagnostic_7270": {
+        "name": "Storing zuiggastemperatuursensor (ID7270)"
+      },
+      "diagnostic_7271": {
+        "name": "Storing hogedruksensor (ID7271)"
+      },
+      "diagnostic_7272": {
+        "name": "Storing lagedruksensor (ID7272)"
+      },
+      "diagnostic_7278": {
+        "name": "Lage oververhitting (ID7278)"
+      },
+      "diagnostic_7282": {
+        "name": "Laag drukverschil (ID7282)"
+      },
+      "diagnostic_7285": {
+        "name": "Lage zuiggastemperatuur (ID7285)"
+      },
+      "diagnostic_7287": {
+        "name": "Lage verdampingstemperatuur (ID7287)"
+      },
+      "diagnostic_7288": {
+        "name": "Hoge verdampingstemperatuur (ID7288)"
+      },
+      "diagnostic_7289": {
+        "name": "Hoge condensatietemperatuur (ID7289)"
+      },
+      "diagnostic_7321": {
+        "name": "Te laag debiet broncircuit (ID7321)"
+      },
+      "diagnostic_7322": {
+        "name": "Vorstbeveiliging broncircuit (ID7322)"
+      },
+      "diagnostic_7325": {
+        "name": "Startfout compressor (ID7325)"
+      },
+      "diagnostic_7326": {
+        "name": "Beveiliging broncircuit aangesproken (ID7326)"
+      },
+      "diagnostic_7332": {
+        "name": "Vorstbeveiliging warmtewisselaar (ID7332)"
+      },
+      "diagnostic_8101": {
+        "name": "Onvoldoende debiet om warmtepomp te starten (ID8101)"
+      },
+      "diagnostic_8109": {
+        "name": "Storing EVD EVO-sensor (ID8109)"
+      },
+      "diagnostic_8132": {
+        "name": "Vorstbeveiligingsmodus actief"
+      },
       "error_status": {
         "name": "Fout status"
       },
@@ -214,6 +307,99 @@
       },
       "dhw_tank_target_temp": {
         "name": "SWW buffer gew. temp."
+      },
+      "diagnostic_7103": {
+        "name": "Fasefout laatste wijziging"
+      },
+      "diagnostic_7109": {
+        "name": "Communicatiestoring warmtepomp 1 laatste wijziging"
+      },
+      "diagnostic_7150": {
+        "name": "Motorstoring elektronisch expansieventiel laatste wijziging"
+      },
+      "diagnostic_7156": {
+        "name": "VK0 Ruimtethermostaat offline laatste wijziging"
+      },
+      "diagnostic_7206": {
+        "name": "Buitenvoeler onderbroken laatste wijziging"
+      },
+      "diagnostic_7246": {
+        "name": "Lage druk laatste wijziging"
+      },
+      "diagnostic_7255": {
+        "name": "EEPROM-fout laatste wijziging"
+      },
+      "diagnostic_7258": {
+        "name": "Maximale persgastemperatuur laatste wijziging"
+      },
+      "diagnostic_7259": {
+        "name": "Hoge druk laatste wijziging"
+      },
+      "diagnostic_7260": {
+        "name": "Hogedrukstoring via druktransmitter laatste wijziging"
+      },
+      "diagnostic_7263": {
+        "name": "Storing temperatuurvoeler bronuitlaat laatste wijziging"
+      },
+      "diagnostic_7264": {
+        "name": "Storing inlaattemperatuursensor laatste wijziging"
+      },
+      "diagnostic_7267": {
+        "name": "Storing uitlaattemperatuursensor laatste wijziging"
+      },
+      "diagnostic_7269": {
+        "name": "Storing persgastemperatuursensor laatste wijziging"
+      },
+      "diagnostic_7270": {
+        "name": "Storing zuiggastemperatuursensor laatste wijziging"
+      },
+      "diagnostic_7271": {
+        "name": "Storing hogedruksensor laatste wijziging"
+      },
+      "diagnostic_7272": {
+        "name": "Storing lagedruksensor laatste wijziging"
+      },
+      "diagnostic_7278": {
+        "name": "Lage oververhitting laatste wijziging"
+      },
+      "diagnostic_7282": {
+        "name": "Laag drukverschil laatste wijziging"
+      },
+      "diagnostic_7285": {
+        "name": "Lage zuiggastemperatuur laatste wijziging"
+      },
+      "diagnostic_7287": {
+        "name": "Lage verdampingstemperatuur laatste wijziging"
+      },
+      "diagnostic_7288": {
+        "name": "Hoge verdampingstemperatuur laatste wijziging"
+      },
+      "diagnostic_7289": {
+        "name": "Hoge condensatietemperatuur laatste wijziging"
+      },
+      "diagnostic_7321": {
+        "name": "Te laag debiet broncircuit laatste wijziging"
+      },
+      "diagnostic_7322": {
+        "name": "Vorstbeveiliging broncircuit laatste wijziging"
+      },
+      "diagnostic_7325": {
+        "name": "Startfout compressor laatste wijziging"
+      },
+      "diagnostic_7326": {
+        "name": "Beveiliging broncircuit aangesproken laatste wijziging"
+      },
+      "diagnostic_7332": {
+        "name": "Vorstbeveiliging warmtewisselaar laatste wijziging"
+      },
+      "diagnostic_8101": {
+        "name": "Onvoldoende debiet om warmtepomp te starten laatste wijziging"
+      },
+      "diagnostic_8109": {
+        "name": "Storing EVD EVO-sensor laatste wijziging"
+      },
+      "diagnostic_8132": {
+        "name": "Vorstbeveiligingsmodus laatste wijziging"
       },
       "discharge_temp": {
         "name": "Perstemperatuur"
