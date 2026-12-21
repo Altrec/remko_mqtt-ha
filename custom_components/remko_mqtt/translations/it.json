@@ -12,18 +12,19 @@
     },
     "step": {
       "user": {
+        "title": "Configurazione pompa di calore",
+        "description": "Crea una nuova istanza Remko_MQTT",
         "data": {
           "id_name": "ID univoco",
           "model": "Modello pompa di calore",
           "mqtt_node": "Nome nodo MQTT",
-          "freq": "Intervallo massimo di aggiornamento (in secondi)"
+          "freq": "Intervallo massimo di aggiornamento (in secondi)",
+          "enabled_groups": "Gruppi di entità"
         },
-        "title": "Configurazione pompa di calore",
-        "description": "Crea una nuova istanza Remko_MQTT"
+        "data_description": {
+          "enabled_groups": "Seleziona quali gruppi opzionali creare."
+        }
       }
-    },
-    "progress": {
-      "slow_task": "Questo messaggio verrà visualizzato se `slow_task` viene restituito come `progress_action` per `async_show_progress`."
     }
   },
   "options": {
@@ -32,12 +33,16 @@
     },
     "step": {
       "user": {
+        "title": "Opzioni",
         "data": {
           "model": "Modello pompa di calore",
           "mqtt_node": "Nome nodo MQTT",
-          "freq": "Intervallo massimo di aggiornamento (in secondi)"
+          "freq": "Intervallo massimo di aggiornamento (in secondi)",
+          "enabled_groups": "Gruppi di entità"
         },
-        "title": "Opzioni"
+        "data_description": {
+          "enabled_groups": "I gruppi aggiunti creano entità; quelli rimossi vengono ripuliti al ricaricamento."
+        }
       }
     }
   },
@@ -46,6 +51,20 @@
       "options": {
         "wkf": "Serie WKF",
         "wsp": "Serie WSP"
+      }
+    },
+    "enabled_groups": {
+      "options": {
+        "dhw": "Acqua calda sanitaria (ACS)",
+        "circulation": "Ricircolo",
+        "buffer": "Accumulo inerziale",
+        "hc0": "Circuito non miscelato (HC0)",
+        "hc1": "Circuito di riscaldamento 1 (HC1)",
+        "hc2": "Circuito di riscaldamento 2 (HC2)",
+        "hc3": "Circuito di riscaldamento 3 (HC3)",
+        "hc4": "Circuito di riscaldamento 4 (HC4)",
+        "schedules": "Programmi orari",
+        "diagnostics": "Diagnostica"
       }
     }
   },
@@ -82,37 +101,19 @@
     "button": {
       "dhw_heating": {
         "name": "1x riscaldamento ACS"
-      },
-      "timeprogram_circ": {
-        "name": "Programma orario ricirc."
-      },
-      "timeprogram_dhw_a": {
-        "name": "Programma orario ACS A"
-      },
-      "timeprogram_dhw_b": {
-        "name": "Programma orario ACS B"
-      },
-      "timeprogram_dhw_c": {
-        "name": "Programma orario ACS C"
       }
     },
     "number": {
-      "fixed_temp_req": {
+      "hc1_fixed_temp_req": {
         "name": "Temp. valore fisso"
       },
-      "heat_water_temp_req": {
+      "hc1_heat_water_temp_req": {
         "name": "Richiesta temp. acqua risc."
-      },
-      "heating_power_limit_normal": {
-        "name": "Limite potenza risc."
-      },
-      "heating_power_limit_reduced": {
-        "name": "Potenza Risc. Ridotta"
       },
       "temp_adjust": {
         "name": "Più freddo / più caldo"
       },
-      "water_temp_req": {
+      "dhw_water_temp_req": {
         "name": "Richiesta temp. acqua"
       }
     },
@@ -126,30 +127,21 @@
           "3": "Spento"
         }
       },
-      "hc0_room_control": {
-        "name": "CR0 Regolatore temp. ambiente",
+      "main_mode": {
+        "name": "Modalità Clima ambiente",
         "state": {
-          "0": "Spento",
-          "1": "ControlPanel 1",
-          "2": "ControlPanel 2",
-          "3": "ControlPanel 3",
-          "4": "KNX",
-          "5": "Sonda ambiente",
-          "6": "Easy Control EC-1",
-          "7": "Sonda ambiente & Easy Control EC-1"
+          "0": "Sconosciuto",
+          "1": "Auto",
+          "2": "Riscaldamento",
+          "3": "Standby",
+          "4": "Raffrescamento"
         }
       },
-      "hc1_room_control": {
-        "name": "CR1 Regolatore temp. ambiente",
+      "hc0_timemode": {
+        "name": "CR0 Funzione prog. Orario",
         "state": {
-          "0": "Spento",
-          "1": "ControlPanel 1",
-          "2": "ControlPanel 2",
-          "3": "ControlPanel 3",
-          "4": "KNX",
-          "5": "Sonda ambiente",
-          "6": "Easy Control EC-1",
-          "7": "Sonda ambiente & Easy Control EC-1"
+          "0": "Attenuazione",
+          "1": "Disattivazione"
         }
       },
       "hc1_timemode": {
@@ -157,19 +149,6 @@
         "state": {
           "0": "Attenuazione",
           "1": "Disattivazione"
-        }
-      },
-      "hc2_room_control": {
-        "name": "CR2 Regolatore temp. ambiente",
-        "state": {
-          "0": "Spento",
-          "1": "ControlPanel 1",
-          "2": "ControlPanel 2",
-          "3": "ControlPanel 3",
-          "4": "KNX",
-          "5": "Sonda ambiente",
-          "6": "Easy Control EC-1",
-          "7": "Sonda ambiente & Easy Control EC-1"
         }
       },
       "hc2_timemode": {
@@ -193,23 +172,6 @@
           "1": "Disattivazione"
         }
       },
-      "main_mode": {
-        "name": "Modalità Clima ambiente",
-        "state": {
-          "0": "Sconosciuto",
-          "1": "Auto",
-          "2": "Riscaldamento",
-          "3": "Standby",
-          "4": "Raffrescamento"
-        }
-      },
-      "timemode": {
-        "name": "CR0 Funzione prog. Orario",
-        "state": {
-          "0": "Attenuazione",
-          "1": "Disattivazione"
-        }
-      },
       "user_profile": {
         "name": "Profilo utente",
         "state": {
@@ -220,7 +182,7 @@
       }
     },
     "sensor": {
-      "actual_temp": {
+      "hc0_actual_temp": {
         "name": "Temp. Circ."
       },
       "air_temp_mod": {
@@ -235,26 +197,25 @@
       "brine_outlet_temp": {
         "name": "Temp. di uscita Sorgente"
       },
-      "buff_temp": {
+      "buffer_temp": {
         "name": "Temp. Puffer"
       },
       "buffer_target_temp": {
         "name": "Setpoint accumulo"
       },
       "circulation_demand": {
-        "name": "Richiesta ricircolo"
-      },
-      "circulation_enabled": {
-        "name": "Ricircolo acqua calda sanitaria"
+        "name": "Richiesta ricircolo",
+        "state": {
+          "0": "Standby",
+          "1": "Attivo",
+          "2": "Bloccato"
+        }
       },
       "circulation_target_temp": {
         "name": "Setpoint ricircolo"
       },
       "circulation_temp": {
         "name": "Temp. ricircolo"
-      },
-      "circulation_type": {
-        "name": "Tipo di circolazione"
       },
       "compressor_frequency": {
         "name": "Frequenza Compressore"
@@ -278,17 +239,11 @@
           "1": "Attivo"
         }
       },
-      "dhw_enabled": {
-        "name": "Riscaldamento acqua calda sanitaria"
-      },
       "dhw_pump_speed_rel": {
         "name": "ACS Velocità pompa rel."
       },
       "dhw_tank_target_temp": {
         "name": "Setpoint ACS"
-      },
-      "dhw_tank_temp": {
-        "name": "Temp. attuale boiler ACS"
       },
       "discharge_temp": {
         "name": "Temp. Espansione"
@@ -296,7 +251,7 @@
       "el_consumption": {
         "name": "Potenza elettr."
       },
-      "energy_dhw_heating": {
+      "dhw_energy_heating": {
         "name": "Energia ACS"
       },
       "energy_electric": {
@@ -343,19 +298,14 @@
         "name": "Apertura Valvola Espans."
       },
       "hc1_absence": {
-        "name": "CR1 Stato assenza"
+        "name": "CR1 Stato assenza",
+        "state": {
+          "0": "Presente",
+          "1": "Assente"
+        }
       },
       "hc1_actual_temp": {
         "name": "CR1 Temperatura attuale"
-      },
-      "hc1_dewpoint": {
-        "name": "CR1 Punto di rugiada"
-      },
-      "hc1_dewpoint_control": {
-        "name": "CR1 Controllo punto di rugiada"
-      },
-      "hc1_enabled": {
-        "name": "CR1 1° circuito miscelato"
       },
       "hc1_energy_cooling": {
         "name": "CR1 Energia raffrescamento"
@@ -370,13 +320,25 @@
         "name": "CR1 Temp. mandata"
       },
       "hc1_hvac_mode": {
-        "name": "CR1 Modalità HVAC"
+        "name": "CR1 Modalità HVAC",
+        "state": {
+          "0": "Auto",
+          "1": "Comfort",
+          "2": "Standby",
+          "3": "Eco",
+          "4": "Protezione"
+        }
       },
       "hc1_mixer_position": {
         "name": "CR1 Posizione miscelatore"
       },
       "hc1_mixer_status": {
-        "name": "CR1 Stato miscelatore"
+        "name": "CR1 Stato miscelatore",
+        "state": {
+          "0": "Stop",
+          "1": "Aperto",
+          "2": "Chiuso"
+        }
       },
       "hc1_op_mode": {
         "name": "CR1 Modalità operativa",
@@ -400,11 +362,15 @@
       "hc1_return_temp": {
         "name": "CR1 Temp. ritorno"
       },
-      "hc1_room_climate": {
-        "name": "CR1 Clima ambiente"
-      },
-      "hc1_room_device": {
-        "name": "CR1 Regolatore ambiente"
+      "room_climate": {
+        "name": "CR1 Clima ambiente",
+        "state": {
+          "0": "Sconosciuto",
+          "1": "Auto",
+          "2": "Riscaldamento",
+          "3": "Standby",
+          "4": "Raffrescamento"
+        }
       },
       "hc1_room_humidity": {
         "name": "CR1 Umidità attuale"
@@ -425,18 +391,19 @@
         "name": "CR1 Temperatura impostata"
       },
       "hc1_timeprog_mode": {
-        "name": "CR1 Modalità"
+        "name": "CR1 Modalità",
+        "state": {
+          "0": "Automatico",
+          "1": "Manuale"
+        }
       },
-      "heating_actual_temp": {
+      "hc1_heating_actual_temp": {
         "name": "Temp. Produzione"
       },
       "heating_flow_rate": {
         "name": "Portata acqua PDC"
       },
-      "heatpump": {
-        "name": "Pompa di calore"
-      },
-      "hp_flow_temp": {
+      "hc0_flow_temp": {
         "name": "Temp. mandata"
       },
       "hp_mode": {
@@ -465,14 +432,32 @@
       "hp_target_temp": {
         "name": "Temperatura finale"
       },
-      "hygiene_mode": {
-        "name": "Antilegionella"
+      "dhw_hygiene_mode": {
+        "name": "Antilegionella",
+        "state": {
+          "0": "Spento",
+          "1": "Statico",
+          "2": "Dinamico"
+        }
       },
-      "hygiene_status": {
-        "name": "Antilegionella"
+      "dhw_hygiene_status": {
+        "name": "Antilegionella Status",
+        "state": {
+          "0": "Standby",
+          "1": "Attivo"
+        }
       },
       "indoor_units_mode": {
-        "name": "Tutte le unità interne"
+        "name": "Tutte le unità interne",
+        "state": {
+          "0": "Manuale",
+          "1": "Automatica",
+          "2": "Riscaldamento",
+          "3": "Circolazione",
+          "4": "Raffreddamento",
+          "5": "Acceso",
+          "6": "Spento"
+        }
       },
       "liquid_temp": {
         "name": "Temp. del liquido"
@@ -511,14 +496,11 @@
       "power_own_use": {
         "name": "Potenza autoconsumo"
       },
-      "pump_speed_rel": {
+      "hc0_pump_speed_rel": {
         "name": "Velocità Pompa"
       },
       "pump_speed_sec_rel": {
         "name": "N. giri pompa sec. rel."
-      },
-      "refrigerant": {
-        "name": "Refrigerante"
       },
       "source_flow_rate": {
         "name": "Portata acqua PDC"
@@ -532,17 +514,39 @@
       "source_pump_speed": {
         "name": "Numero di giri pompa sorgente"
       },
-      "storage_tank_status": {
-        "name": "Accumulo Inerziale"
-      },
-      "storage_tank_type": {
-        "name": "Accumulo Inerziale"
+      "dhw_storage_tank_status": {
+        "name": "Accumulo Inerziale",
+        "state": {
+          "0": "Standby",
+          "1": "Attivo"
+        }
       },
       "suction_temp": {
         "name": "Temp. Aspirazione"
       },
       "th_consumption": {
         "name": "Potenza term."
+      },
+      "timeprogram_circ": {
+        "name": "Programma orario ricirc."
+      },
+      "timeprogram_dhw_a": {
+        "name": "Programma orario ACS A"
+      },
+      "timeprogram_dhw_b": {
+        "name": "Programma orario ACS B"
+      },
+      "timeprogram_dhw_c": {
+        "name": "Programma orario ACS C"
+      },
+      "timeprogram_hc0_a": {
+        "name": "CR0 Programma orario A"
+      },
+      "timeprogram_hc0_b": {
+        "name": "CR0 Programma orario B"
+      },
+      "timeprogram_hc0_c": {
+        "name": "CR0 Programma orario C"
       },
       "timeprogram_hc1_a": {
         "name": "CR1 Programma orario A"
@@ -580,34 +584,19 @@
       "timeprogram_hc4_c": {
         "name": "CR4 Programma orario C"
       },
-      "timeprogram_hc_a": {
-        "name": "CR0 Programma orario A"
-      },
-      "timeprogram_hc_b": {
-        "name": "CR0 Programma orario B"
-      },
-      "timeprogram_hc_c": {
-        "name": "CR0 Programma orario C"
-      },
-      "utility_block_signal": {
-        "name": "Segnale di blocco"
-      },
       "water_inlet_temp": {
         "name": "Temp. Acqua Ritorno"
       },
       "water_outlet_temp": {
         "name": "Temp. Acqua Mandata"
       },
-      "water_temp": {
+      "dhw_water_temp": {
         "name": "Temp. acqua"
       }
     },
     "switch": {
       "absence_mode": {
         "name": "Modalità Assenza"
-      },
-      "heating_circ_mode": {
-        "name": "Modalità circuito riscaldamento"
       },
       "party_mode": {
         "name": "Modalità Party"

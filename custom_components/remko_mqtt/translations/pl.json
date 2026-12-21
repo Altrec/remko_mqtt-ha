@@ -12,18 +12,19 @@
     },
     "step": {
       "user": {
+        "title": "Konfiguracja pompy ciepła",
+        "description": "Utwórz nową instancję Remko_MQTT",
         "data": {
           "id_name": "Unikalny identyfikator",
           "model": "Model pompy ciepła",
           "mqtt_node": "Nazwa węzła MQTT",
-          "freq": "Maksymalny interwał aktualizacji (w sekundach)"
+          "freq": "Maksymalny interwał aktualizacji (w sekundach)",
+          "enabled_groups": "Grupy encji"
         },
-        "title": "Konfiguracja pompy ciepła",
-        "description": "Utwórz nową instancję Remko_MQTT"
+        "data_description": {
+          "enabled_groups": "Wybierz opcjonalne grupy, które mają zostać utworzone."
+        }
       }
-    },
-    "progress": {
-      "slow_task": "Ten komunikat zostanie wyświetlony, jeśli `slow_task` zostanie zwrócony jako `progress_action` dla `async_show_progress`."
     }
   },
   "options": {
@@ -32,12 +33,16 @@
     },
     "step": {
       "user": {
+        "title": "Opcje",
         "data": {
           "model": "Model pompy ciepła",
           "mqtt_node": "Nazwa węzła MQTT",
-          "freq": "Maksymalny interwał aktualizacji (w sekundach)"
+          "freq": "Maksymalny interwał aktualizacji (w sekundach)",
+          "enabled_groups": "Grupy encji"
         },
-        "title": "Opcje"
+        "data_description": {
+          "enabled_groups": "Dodane grupy tworzą encje; usunięte grupy są czyszczone przy ponownym wczytaniu."
+        }
       }
     }
   },
@@ -46,6 +51,20 @@
       "options": {
         "wkf": "Seria WKF",
         "wsp": "Seria WSP"
+      }
+    },
+    "enabled_groups": {
+      "options": {
+        "dhw": "Ciepła woda użytkowa (CWU)",
+        "circulation": "Cyrkulacja",
+        "buffer": "Zbiornik buforowy",
+        "hc0": "Obieg bez mieszacza (HC0)",
+        "hc1": "Obieg grzewczy 1 (HC1)",
+        "hc2": "Obieg grzewczy 2 (HC2)",
+        "hc3": "Obieg grzewczy 3 (HC3)",
+        "hc4": "Obieg grzewczy 4 (HC4)",
+        "schedules": "Harmonogramy czasowe",
+        "diagnostics": "Diagnostyka"
       }
     }
   },
@@ -82,37 +101,19 @@
     "button": {
       "dhw_heating": {
         "name": "1x podgrzewanie CWU"
-      },
-      "timeprogram_circ": {
-        "name": "Program czasowy cyrk."
-      },
-      "timeprogram_dhw_a": {
-        "name": "Program czasowy CWU A"
-      },
-      "timeprogram_dhw_b": {
-        "name": "Program czasowy CWU B"
-      },
-      "timeprogram_dhw_c": {
-        "name": "Program czasowy CWU C"
       }
     },
     "number": {
-      "fixed_temp_req": {
+      "hc1_fixed_temp_req": {
         "name": "Temp. stałej wartości"
       },
-      "heat_water_temp_req": {
+      "hc1_heat_water_temp_req": {
         "name": "Żądana temp. wody grzewczej"
-      },
-      "heating_power_limit_normal": {
-        "name": "Ograniczenie mocy grzewczej"
-      },
-      "heating_power_limit_reduced": {
-        "name": "Ograniczenie mocy grzewczej (zredukowane)"
       },
       "temp_adjust": {
         "name": "Chłodniej / cieplej"
       },
-      "water_temp_req": {
+      "dhw_water_temp_req": {
         "name": "Żądana temp. wody"
       }
     },
@@ -126,30 +127,21 @@
           "3": "Wył."
         }
       },
-      "hc0_room_control": {
-        "name": "OG0 Jednostka pokojowa",
+      "main_mode": {
+        "name": "Tryb klimatu pomieszczenia",
         "state": {
-          "0": "Wył.",
-          "1": "ControlPanel 1",
-          "2": "ControlPanel 2",
-          "3": "ControlPanel 3",
-          "4": "KNX",
-          "5": "Czujnik pokojowy",
-          "6": "Easy Control EC-1",
-          "7": "Czujnik pokojowy & Easy Control EC-1"
+          "0": "Nieznany",
+          "1": "Auto",
+          "2": "Ogrzewanie",
+          "3": "Czuwanie",
+          "4": "Chłodzenie"
         }
       },
-      "hc1_room_control": {
-        "name": "OG1 Jednostka pokojowa",
+      "hc0_timemode": {
+        "name": "OG0 Funkcja programu czasowego",
         "state": {
-          "0": "Wył.",
-          "1": "ControlPanel 1",
-          "2": "ControlPanel 2",
-          "3": "ControlPanel 3",
-          "4": "KNX",
-          "5": "Czujnik pokojowy",
-          "6": "Easy Control EC-1",
-          "7": "Czujnik pokojowy & Easy Control EC-1"
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
         }
       },
       "hc1_timemode": {
@@ -157,19 +149,6 @@
         "state": {
           "0": "Obniżenie",
           "1": "Wyłączenie"
-        }
-      },
-      "hc2_room_control": {
-        "name": "OG2 Jednostka pokojowa",
-        "state": {
-          "0": "Wył.",
-          "1": "ControlPanel 1",
-          "2": "ControlPanel 2",
-          "3": "ControlPanel 3",
-          "4": "KNX",
-          "5": "Czujnik pokojowy",
-          "6": "Easy Control EC-1",
-          "7": "Czujnik pokojowy & Easy Control EC-1"
         }
       },
       "hc2_timemode": {
@@ -193,23 +172,6 @@
           "1": "Wyłączenie"
         }
       },
-      "main_mode": {
-        "name": "Tryb klimatu pomieszczenia",
-        "state": {
-          "0": "Nieznany",
-          "1": "Auto",
-          "2": "Ogrzewanie",
-          "3": "Czuwanie",
-          "4": "Chłodzenie"
-        }
-      },
-      "timemode": {
-        "name": "OG0 Funkcja programu czasowego",
-        "state": {
-          "0": "Obniżenie",
-          "1": "Wyłączenie"
-        }
-      },
       "user_profile": {
         "name": "Profil użytkownika",
         "state": {
@@ -220,7 +182,7 @@
       }
     },
     "sensor": {
-      "actual_temp": {
+      "hc0_actual_temp": {
         "name": "Temperatura rzeczywista"
       },
       "air_temp_mod": {
@@ -235,26 +197,25 @@
       "brine_outlet_temp": {
         "name": "Temp. wylotu źródła"
       },
-      "buff_temp": {
+      "buffer_temp": {
         "name": "Temp. zbiornika buforowego"
       },
       "buffer_target_temp": {
         "name": "Wartość zadana bufora"
       },
       "circulation_demand": {
-        "name": "Zapotrzebowanie na cyrkulację"
-      },
-      "circulation_enabled": {
-        "name": "Cyrkulacja ciepłej wody użytkowej"
+        "name": "Zapotrzebowanie na cyrkulację",
+        "state": {
+          "0": "Czuwanie",
+          "1": "Aktywny",
+          "2": "Zablokowany"
+        }
       },
       "circulation_target_temp": {
         "name": "Temp. wymagana cyrk."
       },
       "circulation_temp": {
         "name": "Temp. cyrkulacji"
-      },
-      "circulation_type": {
-        "name": "Typ cyrkulacji"
       },
       "compressor_frequency": {
         "name": "Częstotliwość sprężarki"
@@ -278,17 +239,11 @@
           "1": "Aktywny"
         }
       },
-      "dhw_enabled": {
-        "name": "Podgrzewanie ciepłej wody użytkowej"
-      },
       "dhw_pump_speed_rel": {
         "name": "CWU Prędkość pompy wzgl."
       },
       "dhw_tank_target_temp": {
         "name": "Temp. wymagana w zbiorniku CWU"
-      },
-      "dhw_tank_temp": {
-        "name": "Temp. rzeczywista w zbiorniku CWU"
       },
       "discharge_temp": {
         "name": "Temp. rury tłocznej"
@@ -296,7 +251,7 @@
       "el_consumption": {
         "name": "Moc elektr."
       },
-      "energy_dhw_heating": {
+      "dhw_energy_heating": {
         "name": "Energia ogrzewania CWU"
       },
       "energy_electric": {
@@ -343,19 +298,14 @@
         "name": "Stopień otwarcia zaworu rozprężnego"
       },
       "hc1_absence": {
-        "name": "OG1 Status nieobecności"
+        "name": "OG1 Status nieobecności",
+        "state": {
+          "0": "Nieobecny",
+          "1": "Obecny"
+        }
       },
       "hc1_actual_temp": {
         "name": "OG1 Temperatura rzeczywista"
-      },
-      "hc1_dewpoint": {
-        "name": "OG1 Punkt rosy"
-      },
-      "hc1_dewpoint_control": {
-        "name": "OG1 Kontrola punktu rosy"
-      },
-      "hc1_enabled": {
-        "name": "OG1 1. obieg mieszany"
       },
       "hc1_energy_cooling": {
         "name": "OG1 Energia chłodzenia"
@@ -370,13 +320,25 @@
         "name": "OG1 Temp. zasilania"
       },
       "hc1_hvac_mode": {
-        "name": "OG1 Tryb HVAC"
+        "name": "OG1 Tryb HVAC",
+        "state": {
+          "0": "Auto",
+          "1": "Komfort",
+          "2": "Czuwanie",
+          "3": "Eko",
+          "4": "Tryb ochrony"
+        }
       },
       "hc1_mixer_position": {
         "name": "OG1 Pozycja mieszacza"
       },
       "hc1_mixer_status": {
-        "name": "OG1 Status mieszacza"
+        "name": "OG1 Status mieszacza",
+        "state": {
+          "0": "Stop",
+          "1": "Otwarty",
+          "2": "Zamknięty"
+        }
       },
       "hc1_op_mode": {
         "name": "OG1 Tryb pracy",
@@ -400,11 +362,15 @@
       "hc1_return_temp": {
         "name": "OG1 Temp. powrotu"
       },
-      "hc1_room_climate": {
-        "name": "OG1 Klimat pomieszczenia"
-      },
-      "hc1_room_device": {
-        "name": "OG1 Sterowanie pokojowe"
+      "room_climate": {
+        "name": "OG1 Klimat pomieszczenia",
+        "state": {
+          "0": "Nieznany",
+          "1": "Auto",
+          "2": "Ogrzewanie",
+          "3": "Czuwanie",
+          "4": "Chłodzenie"
+        }
       },
       "hc1_room_humidity": {
         "name": "OG1 Rzeczywista wilgotność"
@@ -425,18 +391,19 @@
         "name": "OG1 Temperatura docelowa"
       },
       "hc1_timeprog_mode": {
-        "name": "OG1 Tryb"
+        "name": "OG1 Tryb",
+        "state": {
+          "0": "Automatyczny",
+          "1": "Ręczny"
+        }
       },
-      "heating_actual_temp": {
+      "hc1_heating_actual_temp": {
         "name": "Temp. wody grzewczej (rzeczywista)"
       },
       "heating_flow_rate": {
         "name": "Rzeczywiste natężenie przepływu"
       },
-      "heatpump": {
-        "name": "Pompa ciepła"
-      },
-      "hp_flow_temp": {
+      "hc0_flow_temp": {
         "name": "Temp. zasilania"
       },
       "hp_mode": {
@@ -465,14 +432,32 @@
       "hp_target_temp": {
         "name": "Temperatura docelowa"
       },
-      "hygiene_mode": {
-        "name": "Funkcja higieny"
+      "dhw_hygiene_mode": {
+        "name": "Funkcja higieny",
+        "state": {
+          "0": "Wył.",
+          "1": "Statyczny",
+          "2": "Dynamiczny"
+        }
       },
-      "hygiene_status": {
-        "name": "Funkcja higieny"
+      "dhw_hygiene_status": {
+        "name": "Funkcja higieny Status",
+        "state": {
+          "0": "Czuwanie",
+          "1": "Aktywny"
+        }
       },
       "indoor_units_mode": {
-        "name": "Wszystkie jednostki wewnętrzne"
+        "name": "Wszystkie jednostki wewnętrzne",
+        "state": {
+          "0": "Ręczny",
+          "1": "Automatyczny",
+          "2": "Ogrzewanie",
+          "3": "Wentylacja",
+          "4": "Chłodzenie",
+          "5": "Wł.",
+          "6": "Wył."
+        }
       },
       "liquid_temp": {
         "name": "Temp. cieczy"
@@ -511,14 +496,11 @@
       "power_own_use": {
         "name": "Moc na własny użytek"
       },
-      "pump_speed_rel": {
+      "hc0_pump_speed_rel": {
         "name": "Prędkość pompy wzgl."
       },
       "pump_speed_sec_rel": {
         "name": "Prędkość pompy wtór. wzgl."
-      },
-      "refrigerant": {
-        "name": "Czynnik chłodniczy"
       },
       "source_flow_rate": {
         "name": "Rzeczywiste natężenie przepływu"
@@ -532,17 +514,39 @@
       "source_pump_speed": {
         "name": "Prędkość pompy źródła"
       },
-      "storage_tank_status": {
-        "name": "Energia bufora"
-      },
-      "storage_tank_type": {
-        "name": "Energia bufora"
+      "dhw_storage_tank_status": {
+        "name": "Energia bufora",
+        "state": {
+          "0": "Czuwanie",
+          "1": "Aktywny"
+        }
       },
       "suction_temp": {
         "name": "Temperatura linii ssawnej"
       },
       "th_consumption": {
         "name": "Moc cieplna"
+      },
+      "timeprogram_circ": {
+        "name": "Program czasowy cyrk."
+      },
+      "timeprogram_dhw_a": {
+        "name": "Program czasowy CWU A"
+      },
+      "timeprogram_dhw_b": {
+        "name": "Program czasowy CWU B"
+      },
+      "timeprogram_dhw_c": {
+        "name": "Program czasowy CWU C"
+      },
+      "timeprogram_hc0_a": {
+        "name": "OG0 Program czasowy A"
+      },
+      "timeprogram_hc0_b": {
+        "name": "OG0 Program czasowy B"
+      },
+      "timeprogram_hc0_c": {
+        "name": "OG0 Program czasowy C"
       },
       "timeprogram_hc1_a": {
         "name": "OG1 Program czasowy A"
@@ -580,34 +584,19 @@
       "timeprogram_hc4_c": {
         "name": "OG4 Program czasowy C"
       },
-      "timeprogram_hc_a": {
-        "name": "OG0 Program czasowy A"
-      },
-      "timeprogram_hc_b": {
-        "name": "OG0 Program czasowy B"
-      },
-      "timeprogram_hc_c": {
-        "name": "OG0 Program czasowy C"
-      },
-      "utility_block_signal": {
-        "name": "Sygnał blokady"
-      },
       "water_inlet_temp": {
         "name": "Temperatura wlotu wody"
       },
       "water_outlet_temp": {
         "name": "Temperatura wylotu wody"
       },
-      "water_temp": {
+      "dhw_water_temp": {
         "name": "Temp. wody"
       }
     },
     "switch": {
       "absence_mode": {
         "name": "Tryb nieobecności"
-      },
-      "heating_circ_mode": {
-        "name": "Tryb obiegu grzewczego"
       },
       "party_mode": {
         "name": "Tryb imprezowy"
