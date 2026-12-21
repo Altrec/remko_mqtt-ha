@@ -19,6 +19,9 @@ from .timeprogram_converter import RemkoTimeProgramConverter
 
 _LOGGER = logging.getLogger(__name__)
 
+CONF_ENABLED_GROUPS = "enabled_groups"
+DEFAULT_MODEL = "WKF"
+
 # Constants
 _KEEP_ALIVE_INTERVAL = 30  # seconds
 _WATCHDOG_TIMEOUT = 300  # 5 minutes
@@ -30,44 +33,34 @@ class HeatPump:
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         """Initialize heat pump instance."""
-        # Core HomeAssistant references
         self._hass = hass
         self._entry = entry
 
-        # Device identification
         self._domain = DOMAIN
-        self._id = entry.data[CONF_ID]
+        self._id = entry.data.get(CONF_ID) or entry.entry_id
 
-        # Model setup & Register mapping
-        self._model = entry.options.get(CONF_MODEL, entry.data.get(CONF_MODEL, "WKF"))
-        self._remko_reg = get_remko_regs(self._model)
+        self._model = DEFAULT_MODEL
+        self._freq = 60
+        self._remko_reg: dict[str, dict[str, Any]] = {}
 
-        # Configuration
-        self._freq = entry.options.get(CONF_FREQ, entry.data[CONF_FREQ])
+        self._mqtt_base = ""
+        self._data_topic = ""
+        self._cmd_topic = ""
 
-        # MQTT configuration
-        mqtt_node = entry.options.get(CONF_MQTT_NODE, entry.data[CONF_MQTT_NODE])
-        self._mqtt_base = mqtt_node + "/SMTID/"
-        self._data_topic = self._mqtt_base + "HOST2CLIENT"
-        self._cmd_topic = self._mqtt_base + "CLIENT2HOST"
-
-        # Device state and register mapping
         self._reg_name: dict[str, str] = {}
         self._hpstate: dict[str, Any] = {}
         self._reg_time: dict[str, float] = {}
-        self._build_reverse_lookup()
 
-        # Active registries
-        self._active_regs = [5001]
+        self._active_regs: list[int] = [5001]
 
-        # MQTT subscriptions
         self._unsub_data: Callable[[], None] | None = None
         self._unsub_cmd: Callable[[], None] | None = None
         self._watchdog_unsub: Callable[[], None] | None = None
 
-        # Timing and counters
         self._last_time = time.time()
         self._keep_alive_delay = time.time() - _KEEP_ALIVE_INTERVAL
+
+        self._apply_entry_config(entry)
 
     # --- Public Properties ---
 
@@ -93,17 +86,59 @@ class HeatPump:
 
     # --- Internal & Public Methods ---
 
+    def _effective_groups(self, entry: ConfigEntry) -> list[str]:
+        """Return configured optional entity groups."""
+        raw = entry.options.get(
+            CONF_ENABLED_GROUPS,
+            entry.data.get(CONF_ENABLED_GROUPS, []),
+        )
+        return [g for g in raw if isinstance(g, str)]
+
+    def _apply_entry_config(self, entry: ConfigEntry) -> None:
+        """Apply config entry values, register set, and lookup tables."""
+        self._entry = entry
+        self._model = entry.options.get(
+            CONF_MODEL, entry.data.get(CONF_MODEL, DEFAULT_MODEL)
+        )
+        self._freq = entry.options.get(CONF_FREQ, entry.data.get(CONF_FREQ, 60))
+
+        mqtt_node = str(
+            entry.options.get(CONF_MQTT_NODE, entry.data.get(CONF_MQTT_NODE, ""))
+        ).rstrip("/")
+        self._mqtt_base = f"{mqtt_node}/SMTID/"
+        self._data_topic = f"{self._mqtt_base}HOST2CLIENT"
+        self._cmd_topic = f"{self._mqtt_base}CLIENT2HOST"
+
+        enabled_groups = self._effective_groups(entry)
+        self._remko_reg = get_remko_regs(self._model, enabled_groups=enabled_groups)
+
+        previous_state = self._hpstate
+        self._reg_name.clear()
+        self._build_reverse_lookup()
+        self._hpstate = {
+            reg_id: (
+                None
+                if previous_state.get(reg_id) == "unknown"
+                else previous_state.get(reg_id)
+            )
+            for reg_id in self._reg_name
+        }
+        self._reg_time = {
+            reg_id: ts
+            for reg_id, ts in self._reg_time.items()
+            if reg_id in self._reg_name
+        }
+
     def _build_reverse_lookup(self) -> None:
         """Build reverse lookup dictionary for register mapping."""
         for name, data in self._remko_reg.items():
-            reg_id = data[FIELD_REGID]
+            reg_id = str(data[FIELD_REGID])
             self._reg_name[reg_id] = name
-            self._hpstate[reg_id] = "unknown"
 
     async def build_query_list(self, hass: HomeAssistant) -> None:
         """Check entity registry for entity state (enabled/disabled) and build query list."""
         ent_reg = er.async_get(hass)
-        current_active_regs = []
+        current_active_regs: list[int] = []
 
         entries = er.async_entries_for_config_entry(ent_reg, self._entry.entry_id)
 
@@ -113,108 +148,133 @@ class HeatPump:
                 if state_obj:
                     remko_code = state_obj.attributes.get("remko_code")
                     if remko_code is not None:
-                        current_active_regs.append(int(remko_code))
+                        try:
+                            code_int = int(remko_code)
+                        except ValueError, TypeError:
+                            continue
+                        if str(code_int) in self._reg_name:
+                            current_active_regs.append(code_int)
 
-        current_active_regs.sort()
+        current_active_regs = sorted(set(current_active_regs))
 
         if current_active_regs != self._active_regs:
-            _LOGGER.info("Build new Remko query list")
+            _LOGGER.info("[%s] Build new Remko query list", self._id)
             self._active_regs = current_active_regs
-            await self.mqtt_keep_alive()
+            if self._active_regs:
+                await self.mqtt_keep_alive()
 
     async def message_received(self, message) -> None:
         """Handle new MQTT messages."""
         _LOGGER.debug("[%s] MQTT message received: topic=%s", self._id, message.topic)
         try:
             await self._process_message(message)
-        except ValueError:
+        except ValueError, TypeError:
             _LOGGER.error(
                 "MQTT payload could not be parsed as JSON: %s", message.payload
             )
 
     async def _process_message(self, message) -> None:
         """Process MQTT message by topic."""
-        # Check for other clients controlling the heat pump
         if message.topic == self._cmd_topic:
-            if "CLIENT_ID" in message.payload:
+            if "CLIENT_ID" in str(message.payload):
                 _LOGGER.debug(
                     "Message from other client, delaying query_list for 30 seconds"
                 )
                 self._keep_alive_delay = time.time()
                 return
 
-        # Process data from heat pump
         if message.topic == self._data_topic:
             self._last_time = time.time()
-            json_dict = json.loads(message.payload.strip()).get("values", {})
+            payload_obj = json.loads(str(message.payload).strip())
+            json_dict = (
+                payload_obj.get("values", {}) if isinstance(payload_obj, dict) else {}
+            )
 
             for register_id, value in json_dict.items():
-                if register_id in self._reg_name:
-                    self._update_hpstate(register_id, value)
+                reg_id_str = str(register_id)
+                if reg_id_str in self._reg_name:
+                    self._update_hpstate(reg_id_str, value)
 
-            # Check if all registries have been send. Else resend request.
             active_regs_str = {str(reg) for reg in self._active_regs}
-            received_regs_str = set(json_dict.keys())
+            received_regs_str = {str(reg) for reg in json_dict}
 
-            if not active_regs_str.issubset(received_regs_str):
+            if active_regs_str and not active_regs_str.issubset(received_regs_str):
                 _LOGGER.debug("Missing registries in MQTT message, sending keep-alive")
                 await self.mqtt_keep_alive()
 
             self._hass.bus.async_fire(f"{self._domain}_{self._id}_msg_rec_event", {})
 
-    def _update_hpstate(self, reg_id: str, value: str) -> None:
+    def _update_hpstate(self, reg_id: str, value: Any) -> None:
         """Update heat pump state with converted register value."""
         _LOGGER.debug("[%s] Register %s: %s", self._id, reg_id, value)
-        reg_type = self._remko_reg[self._reg_name[reg_id]][FIELD_REGTYPE]
+        reg_meta = self._remko_reg.get(self._reg_name[reg_id])
+        if not reg_meta:
+            return
 
-        if reg_type == "switch":
-            self._hpstate[reg_id] = int(value, 16) > 0
-        elif reg_type == "timeprogram":
-            self._hpstate[reg_id] = RemkoTimeProgramConverter.hex_to_timeprogram(value)
-        elif reg_type == "sensor_el":
-            if (
-                reg_id not in self._reg_time
-                or time.time() - self._reg_time[reg_id] > self._freq
+        reg_type = reg_meta[FIELD_REGTYPE]
+        value_str = str(value).strip()
+
+        try:
+            if reg_type == "switch":
+                self._hpstate[reg_id] = int(value_str, 16) > 0
+            elif reg_type == "timeprogram":
+                self._hpstate[reg_id] = RemkoTimeProgramConverter.hex_to_timeprogram(
+                    value_str
+                )
+            elif reg_type == "sensor_el":
+                if (
+                    reg_id not in self._reg_time
+                    or time.time() - self._reg_time[reg_id] > self._freq
+                ):
+                    self._reg_time[reg_id] = time.time()
+                    self._hpstate[reg_id] = int(value_str, 16) * 100
+            elif reg_type in (
+                "sensor_en",
+                "sensor_counter",
+                "sensor_freq",
+                "sensor_num",
+                "sensor_percent_inp",
             ):
-                self._reg_time[reg_id] = time.time()
-                self._hpstate[reg_id] = int(value, 16) * 100
-        elif reg_type in (
-            "sensor_en",
-            "sensor_counter",
-            "sensor_freq",
-            "sensor_num",
-            "sensor_percent_inp",
-        ):
-            if (
-                reg_id not in self._reg_time
-                or time.time() - self._reg_time[reg_id] > self._freq
-            ):
-                self._reg_time[reg_id] = time.time()
-                factor = self._remko_reg[self._reg_name[reg_id]][FIELD_FACTOR]
-                if factor == "" or factor is None:
-                    factor = 1
-                self._hpstate[reg_id] = int(value, 16) * factor
-        elif reg_type in ("sensor_temp", "sensor_temp_inp"):
-            if (
-                reg_id not in self._reg_time
-                or time.time() - self._reg_time[reg_id] > self._freq
-            ):
-                self._reg_time[reg_id] = time.time()
-                raw = int(value, 16)
-                self._hpstate[reg_id] = (raw - 0x10000 if raw >= 0x8000 else raw) / 10.0
-        elif reg_type in ("sensor_mode", "select_input"):
-            self._hpstate[reg_id] = int(value, 16)
-        elif reg_type == "binary_sensor":
-            self._hpstate[reg_id] = f"{int(value, 16):02X}"
-        elif reg_type == "sensor_err":
-            raw = int(value, 16)
-            if raw == 0:
-                self._hpstate[reg_id] = "0"
-            else:
-                self._hpstate[reg_id] = f"E{raw:02d}"
+                if (
+                    reg_id not in self._reg_time
+                    or time.time() - self._reg_time[reg_id] > self._freq
+                ):
+                    self._reg_time[reg_id] = time.time()
+                    factor = reg_meta.get(FIELD_FACTOR)
+                    if factor == "" or factor is None:
+                        factor = 1
+                    self._hpstate[reg_id] = int(value_str, 16) * factor
+            elif reg_type in ("sensor_temp", "sensor_temp_inp"):
+                if (
+                    reg_id not in self._reg_time
+                    or time.time() - self._reg_time[reg_id] > self._freq
+                ):
+                    self._reg_time[reg_id] = time.time()
+                    raw = int(value_str, 16)
+                    self._hpstate[reg_id] = (
+                        raw - 0x10000 if raw >= 0x8000 else raw
+                    ) / 10.0
+            elif reg_type in ("sensor_mode", "select_input"):
+                self._hpstate[reg_id] = int(value_str, 16)
+            elif reg_type == "binary_sensor":
+                self._hpstate[reg_id] = f"{int(value_str, 16):02X}"
+            elif reg_type == "sensor_err":
+                raw = int(value_str, 16)
+                self._hpstate[reg_id] = "0" if raw == 0 else f"E{raw:02d}"
+        except (ValueError, TypeError) as err:
+            _LOGGER.warning(
+                "[%s] Failed to parse register %s (%s) value %r: %s",
+                self._id,
+                reg_id,
+                reg_type,
+                value,
+                err,
+            )
 
     async def setup_mqtt(self) -> None:
         """Initialize MQTT subscriptions and watchdog."""
+        await self.remove_mqtt()
+
         self._unsub_data = await mqtt.async_subscribe(
             self._hass,
             self._data_topic,
@@ -231,7 +291,7 @@ class HeatPump:
         self._hass.bus.async_fire(f"{self._domain}_{self._id}_msg_rec_event", {})
 
     async def remove_mqtt(self) -> None:
-        """Remove all MQTT subscriptions."""
+        """Remove all MQTT subscriptions and timers."""
         unsubs = [self._unsub_data, self._unsub_cmd, self._watchdog_unsub]
         for unsub in unsubs:
             if unsub is not None:
@@ -246,22 +306,12 @@ class HeatPump:
 
     async def update_config(self, entry: ConfigEntry) -> None:
         """Update configuration from config entry."""
-        await self.remove_mqtt()
-
-        mqtt_node = entry.options.get(CONF_MQTT_NODE, entry.data[CONF_MQTT_NODE])
-        self._mqtt_base = mqtt_node + "/SMTID/"
-        self._data_topic = self._mqtt_base + "HOST2CLIENT"
-        self._cmd_topic = self._mqtt_base + "CLIENT2HOST"
-
-        self._freq = entry.options.get(CONF_FREQ, entry.data[CONF_FREQ])
-
-        self._model = entry.options.get(CONF_MODEL, entry.data.get(CONF_MODEL, "wkf"))
-        self._remko_reg = get_remko_regs(self._model)
+        self._apply_entry_config(entry)
 
         _LOGGER.debug(
-            "Heat pump %s configured with MQTT node: %s, model: %s",
+            "Heat pump %s configured with MQTT base: %s, model: %s",
             self._id,
-            mqtt_node,
+            self._mqtt_base,
             self._model,
         )
 
@@ -288,8 +338,13 @@ class HeatPump:
             _LOGGER.error("Cannot send register - value is None: %s", reg_name)
             return
 
-        reg_id = self._remko_reg[reg_name][FIELD_REGID]
-        reg_type = self._remko_reg[reg_name][FIELD_REGTYPE]
+        reg_meta = self._remko_reg.get(reg_name)
+        if not reg_meta:
+            _LOGGER.error("Unknown register name: %s", reg_name)
+            return
+
+        reg_id = str(reg_meta[FIELD_REGID])
+        reg_type = reg_meta[FIELD_REGTYPE]
         if reg_id not in self._reg_name:
             _LOGGER.error("Unknown register: %s", reg_id)
             return
@@ -304,8 +359,6 @@ class HeatPump:
             self._hass, self._cmd_topic, payload, qos=2, retain=False
         )
 
-        # self._hass.bus.async_fire(f"{self._domain}_{self._id}_msg_rec_event", {})
-
     def _build_mqtt_payload(
         self, reg_id: str, reg_type: str, reg_name: str, value: Any
     ) -> str:
@@ -318,7 +371,6 @@ class HeatPump:
         if reg_type == "sensor_percent_inp":
             hex_str = f"{round(value) & 0xFFFF:04X}"
             return json.dumps({"values": {reg_id: hex_str}})
-
         if reg_type == "select_input":
             int_value = int(value) + (1 if reg_name == "main_mode" else 0)
             return json.dumps({"values": {reg_id: str(int_value).zfill(2)}})

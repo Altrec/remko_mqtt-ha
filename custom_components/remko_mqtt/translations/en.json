@@ -12,18 +12,19 @@
     },
     "step": {
       "user": {
+        "title": "Heat Pump Configuration",
+        "description": "Create a new Remko_MQTT instance",
         "data": {
           "id_name": "Unique ID",
           "model": "Heat Pump Model",
           "mqtt_node": "MQTT Node Name",
-          "freq": "Maximum Update Interval (in seconds)"
+          "freq": "Maximum Update Interval (in seconds)",
+          "enabled_groups": "Entity groups"
         },
-        "title": "Heat Pump Configuration",
-        "description": "Create a new Remko_MQTT instance"
+        "data_description": {
+          "enabled_groups": "Select which optional groups should be created."
+        }
       }
-    },
-    "progress": {
-      "slow_task": "This message will be displayed if `slow_task` is returned as `progress_action` for `async_show_progress`."
     }
   },
   "options": {
@@ -32,12 +33,16 @@
     },
     "step": {
       "user": {
+        "title": "Options",
         "data": {
           "model": "Heat Pump Model",
           "mqtt_node": "MQTT Node Name",
-          "freq": "Maximum Update Interval (in seconds)"
+          "freq": "Maximum Update Interval (in seconds)",
+          "enabled_groups": "Entity groups"
         },
-        "title": "Options"
+        "data_description": {
+          "enabled_groups": "Adding groups creates entities; removing groups prunes stale entities on reload."
+        }
       }
     }
   },
@@ -46,6 +51,18 @@
       "options": {
         "wkf": "WKF Series",
         "wsp": "WSP Series"
+      }
+    },
+    "enabled_groups": {
+      "options": {
+        "dhw": "Domestic Hot Water (DHW)",
+        "circulation": "Circulation",
+        "buffer": "Buffer tank",
+        "hc0": "Unmixed Circuit (HC0)",
+        "hc1": "Heating Circuit 1 (HC1)",
+        "hc2": "Heating Circuit 2 (HC2)",
+        "schedules": "Time programs (Schedules)",
+        "diagnostics": "Diagnostics"
       }
     }
   },
@@ -82,46 +99,19 @@
     "button": {
       "dhw_heating": {
         "name": "1x DHW heating"
-      },
-      "timeprogram_circ": {
-        "name": "Time program circ."
-      },
-      "timeprogram_dhw_a": {
-        "name": "Time program DHW A"
-      },
-      "timeprogram_dhw_b": {
-        "name": "Time program DHW B"
-      },
-      "timeprogram_dhw_c": {
-        "name": "Time program DHW C"
-      },
-      "timeprogram_hc_a": {
-        "name": "Time program HC A"
-      },
-      "timeprogram_hc_b": {
-        "name": "Time program HC B"
-      },
-      "timeprogram_hc_c": {
-        "name": "Time program HC C"
       }
     },
     "number": {
-      "fixed_temp_req": {
+      "hc1_fixed_temp_req": {
         "name": "Fixed value temp."
       },
-      "heat_water_temp_req": {
+      "hc1_heat_water_temp_req": {
         "name": "Heating water temp. req."
-      },
-      "heating_power_limit_normal": {
-        "name": "Capacity limit HTG"
-      },
-      "heating_power_limit_reduced": {
-        "name": "Capacity limit HTG (reduced)"
       },
       "temp_adjust": {
         "name": "Colder / hotter"
       },
-      "water_temp_req": {
+      "dhw_water_temp_req": {
         "name": "Water temp. req."
       }
     },
@@ -135,45 +125,6 @@
           "3": "Off"
         }
       },
-      "hc0_room_control": {
-        "name": "HC0 Room control",
-        "state": {
-          "0": "Off",
-          "1": "ControlPanel 1",
-          "2": "ControlPanel 2",
-          "3": "ControlPanel 3",
-          "4": "KNX",
-          "5": "Room sensor",
-          "6": "Easy Control EC-1",
-          "7": "Room sensor & Easy Control EC-1"
-        }
-      },
-      "hc1_room_control": {
-        "name": "HC1 Room control",
-        "state": {
-          "0": "Off",
-          "1": "ControlPanel 1",
-          "2": "ControlPanel 2",
-          "3": "ControlPanel 3",
-          "4": "KNX",
-          "5": "Room sensor",
-          "6": "Easy Control EC-1",
-          "7": "Room sensor & Easy Control EC-1"
-        }
-      },
-      "hc2_room_control": {
-        "name": "HC0 Room control",
-        "state": {
-          "0": "Off",
-          "1": "ControlPanel 1",
-          "2": "ControlPanel 2",
-          "3": "ControlPanel 3",
-          "4": "KNX",
-          "5": "Room sensor",
-          "6": "Easy Control EC-1",
-          "7": "Room sensor & Easy Control EC-1"
-        }
-      },
       "main_mode": {
         "name": "Room climate mode",
         "state": {
@@ -184,7 +135,7 @@
           "4": "Cooling"
         }
       },
-      "timemode": {
+      "hc0_timemode": {
         "name": "Timeprogram function",
         "state": {
           "0": "Reduction",
@@ -201,7 +152,7 @@
       }
     },
     "sensor": {
-      "actual_temp": {
+      "hc0_actual_temp": {
         "name": "Actual temperature"
       },
       "air_temp_mod": {
@@ -216,26 +167,25 @@
       "brine_outlet_temp": {
         "name": "Outlet temp. source"
       },
-      "buff_temp": {
+      "buffer_temp": {
         "name": "Buffer tank temp."
       },
       "buffer_target_temp": {
         "name": "Storage tank setpoint"
       },
       "circulation_demand": {
-        "name": "Circulation demand"
-      },
-      "circulation_enabled": {
-        "name": "Domestic hot water circulation"
+        "name": "Circulation demand",
+        "state": {
+          "0": "Standby",
+          "1": "Active",
+          "2": "Blocked"
+        }
       },
       "circulation_target_temp": {
         "name": "Circulation target temp."
       },
       "circulation_temp": {
         "name": "Circulation temp."
-      },
-      "circulation_type": {
-        "name": "Type of circulation"
       },
       "compressor_frequency": {
         "name": "Compressor frequency"
@@ -259,17 +209,11 @@
           "1": "Active"
         }
       },
-      "dhw_enabled": {
-        "name": "Domestic hot water heating"
-      },
       "dhw_pump_speed_rel": {
         "name": "DHW Pump speed rel."
       },
       "dhw_tank_target_temp": {
         "name": "DHW tank target temp."
-      },
-      "dhw_tank_temp": {
-        "name": "DHW tank actual temp."
       },
       "discharge_temp": {
         "name": "Discharge pipe temp."
@@ -277,7 +221,7 @@
       "el_consumption": {
         "name": "Electr. power"
       },
-      "energy_dhw_heating": {
+      "dhw_energy_heating": {
         "name": "Energy DHW heating"
       },
       "energy_electric": {
@@ -324,19 +268,14 @@
         "name": "Opening perc. expansion valve"
       },
       "hc1_absence": {
-        "name": "HC1 Absence status"
+        "name": "HC1 Absence status",
+        "state": {
+          "0": "Present",
+          "1": "Absent"
+        }
       },
       "hc1_actual_temp": {
         "name": "HC1 Actual temperature"
-      },
-      "hc1_dewpoint": {
-        "name": "HC1 Dewpoint"
-      },
-      "hc1_dewpoint_control": {
-        "name": "HC1 Dewpoint control"
-      },
-      "hc1_enabled": {
-        "name": "HC1 1st mixed circuit"
       },
       "hc1_energy_cooling": {
         "name": "HC1 Energy cooling"
@@ -351,13 +290,25 @@
         "name": "HC1 Flow temp."
       },
       "hc1_hvac_mode": {
-        "name": "HC1 HVAC mode"
+        "name": "HC1 HVAC mode",
+        "state": {
+          "0": "Auto",
+          "1": "Comfort",
+          "2": "Standby",
+          "3": "Eco",
+          "4": "Protection"
+        }
       },
       "hc1_mixer_position": {
         "name": "HC1 Mixer position"
       },
       "hc1_mixer_status": {
-        "name": "HC1 Mixer status"
+        "name": "HC1 Mixer status",
+        "state": {
+          "0": "Stop",
+          "1": "Open",
+          "2": "Close"
+        }
       },
       "hc1_op_mode": {
         "name": "HC1 Operation Mode",
@@ -381,11 +332,15 @@
       "hc1_return_temp": {
         "name": "HC1 Return temp."
       },
-      "hc1_room_climate": {
-        "name": "HC1 Room climate"
-      },
-      "hc1_room_device": {
-        "name": "HC1 Room control"
+      "room_climate": {
+        "name": "HC1 Room climate",
+        "state": {
+          "0": "Unknown",
+          "1": "Auto",
+          "2": "Heating",
+          "3": "Standby",
+          "4": "Cooling"
+        }
       },
       "hc1_room_humidity": {
         "name": "HC1 Actual humidity"
@@ -406,18 +361,19 @@
         "name": "HC1 Target temperature"
       },
       "hc1_timeprog_mode": {
-        "name": "HC1 Mode"
+        "name": "HC1 Mode",
+        "state": {
+          "0": "Automatic",
+          "1": "Manual"
+        }
       },
-      "heating_actual_temp": {
+      "hc1_heating_actual_temp": {
         "name": "Heating water temp. (actual)"
       },
       "heating_flow_rate": {
         "name": "Actual flow rate"
       },
-      "heatpump": {
-        "name": "Heat pump"
-      },
-      "hp_flow_temp": {
+      "hc0_flow_temp": {
         "name": "Flow temp."
       },
       "hp_mode": {
@@ -446,14 +402,32 @@
       "hp_target_temp": {
         "name": "Target temperature"
       },
-      "hygiene_mode": {
-        "name": "Hygiene function"
+      "dhw_hygiene_mode": {
+        "name": "Hygiene function",
+        "state": {
+          "0": "Off",
+          "1": "Static",
+          "2": "Dynamic"
+        }
       },
-      "hygiene_status": {
-        "name": "hygiene function"
+      "dhw_hygiene_status": {
+        "name": "Hygiene function status",
+        "state": {
+          "0": "Standby",
+          "1": "Active"
+        }
       },
       "indoor_units_mode": {
-        "name": "All indoor units"
+        "name": "All indoor units",
+        "state": {
+          "0": "Manual",
+          "1": "Automatic",
+          "2": "Heating",
+          "3": "Ventilation",
+          "4": "Cooling",
+          "5": "On",
+          "6": "Off"
+        }
       },
       "liquid_temp": {
         "name": "Liquid temp."
@@ -492,14 +466,11 @@
       "power_own_use": {
         "name": "Power own use"
       },
-      "pump_speed_rel": {
+      "hc0_pump_speed_rel": {
         "name": "Pump speed rel."
       },
       "pump_speed_sec_rel": {
         "name": "Pump speed sec. rel."
-      },
-      "refrigerant": {
-        "name": "Refrigerant"
       },
       "source_flow_rate": {
         "name": "Actual flow rate"
@@ -513,11 +484,12 @@
       "source_pump_speed": {
         "name": "Source pump speed"
       },
-      "storage_tank_status": {
-        "name": "Storage energy"
-      },
-      "storage_tank_type": {
-        "name": "Storage energy"
+      "dhw_storage_tank_status": {
+        "name": "Storage energy",
+        "state": {
+          "0": "Standby",
+          "1": "Active"
+        }
       },
       "suction_temp": {
         "name": "Suction line temperature"
@@ -525,8 +497,26 @@
       "th_consumption": {
         "name": "Therm. power"
       },
-      "utility_block_signal": {
-        "name": "Blocking signal"
+      "timeprogram_circ": {
+        "name": "Time program circ."
+      },
+      "timeprogram_dhw_a": {
+        "name": "Time program DHW A"
+      },
+      "timeprogram_dhw_b": {
+        "name": "Time program DHW B"
+      },
+      "timeprogram_dhw_c": {
+        "name": "Time program DHW C"
+      },
+      "timeprogram_hc0_a": {
+        "name": "Time program HC A"
+      },
+      "timeprogram_hc0_b": {
+        "name": "Time program HC B"
+      },
+      "timeprogram_hc0_c": {
+        "name": "Time program HC C"
       },
       "water_inlet_temp": {
         "name": "Water inlet temperature"
@@ -534,16 +524,13 @@
       "water_outlet_temp": {
         "name": "Water outlet temperature"
       },
-      "water_temp": {
+      "dhw_water_temp": {
         "name": "Water temp."
       }
     },
     "switch": {
       "absence_mode": {
         "name": "Absence mode"
-      },
-      "heating_circ_mode": {
-        "name": "Heating circuit mode"
       },
       "party_mode": {
         "name": "Party mode"
