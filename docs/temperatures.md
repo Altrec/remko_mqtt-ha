@@ -10,6 +10,7 @@ limits `0BB8` (+300 °C) and `F448` (−300 °C) as **unknown**. A missing
 probe or a sensor fault can therefore give the same displayed state.
 Check the controller if a fitted probe persistently shows unknown.
 
+An empty MQTT field is skipped and leaves the previous reading unchanged.
 The next valid sample restores the reading immediately. Zero and ordinary
 negative values remain valid. Existing history is unchanged.
 

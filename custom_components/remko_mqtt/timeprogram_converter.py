@@ -79,7 +79,7 @@ class RemkoTimeProgramConverter:
             hex_string = ""
 
             for weekday in REMKO_WEEKDAYS:
-                bit_string = ["0"] * 96
+                bit_string = ["0"] * SLOTS_PER_DAY
 
                 timeslots = timeprogram.get(weekday, {}).get("timeslots", [])
 
@@ -92,27 +92,17 @@ class RemkoTimeProgramConverter:
                             ts.get("stop", "00:00")
                         )
 
-                        if stop_slot == 0:
-                            stop_slot = 96
+                        if start_slot == SLOTS_PER_DAY:
+                            raise ValueError("24:00 is only valid as a stop time")
+                        if stop_slot == 0:  # Legacy midnight stop
+                            stop_slot = SLOTS_PER_DAY
 
                         for i in range(start_slot, stop_slot):
-                            if i < 96:
-                                bit_string[i] = "1"
+                            bit_string[i] = "1"
 
-                bit_str = "".join(bit_string)
-
-                # Reverse the bit string (right to left reading)
-                bit_str_reversed = bit_str[::-1]
-
-                day_hex = ""
-                for hour_idx in range(24):
-                    bits_for_hour = bit_str_reversed[hour_idx * 4 : (hour_idx + 1) * 4]
-                    # Reverse bits within each nibble
-                    bits_for_hour_reversed = bits_for_hour[::-1]
-                    hex_nibble = format(int(bits_for_hour_reversed, 2), "X")
-                    day_hex += hex_nibble
-
-                hex_string += day_hex
+                # Slot zero is the least significant bit of the 96-bit day.
+                day_bits = "".join(reversed(bit_string))
+                hex_string += f"{int(day_bits, 2):024X}"
 
         except (ValueError, KeyError, TypeError, AttributeError) as err:
             _LOGGER.error("Error converting time program to hex: %s", err)
@@ -156,27 +146,19 @@ class RemkoTimeProgramConverter:
 
     @staticmethod
     def _slot_to_time(slot: int) -> str:
-        """Convert a 15-minute slot index (0..95) into 'HH:MM' format."""
-        hours = slot // 4
-        minutes = (slot % 4) * 15
-
-        if hours >= 24:
-            hours = 0
-
-        return f"{hours:02d}:{minutes:02d}"
+        """Format a slot boundary, including 24:00 at the end of the day."""
+        hours, quarters = divmod(slot, SLOTS_PER_HOUR)
+        return f"{hours:02d}:{quarters * 15:02d}"
 
     @staticmethod
     def _time_to_slot(time_str: str) -> int:
-        """Convert 'HH:MM' string to 15-minute slot index."""
-        try:
-            parts = time_str.split(":")
-            hours = int(parts[0])
-            minutes = int(parts[1])
-
-            slot = hours * 4 + minutes // 15
-            return min(slot, SLOTS_PER_DAY - 1)
-        except (ValueError, IndexError, AttributeError):
-            return 0
+        """Parse a quarter-hour boundary from 00:00 through 24:00."""
+        if time_str == "24:00":
+            return SLOTS_PER_DAY
+        hours, minutes = map(int, time_str.split(":"))
+        if not 0 <= hours < 24 or minutes not in (0, 15, 30, 45):
+            raise ValueError(f"Invalid quarter-hour boundary: {time_str}")
+        return hours * SLOTS_PER_HOUR + minutes // 15
 
     @staticmethod
     def _create_empty_timeprogram() -> dict:
