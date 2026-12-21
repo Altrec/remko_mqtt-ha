@@ -16,9 +16,12 @@ from custom_components.remko_mqtt.const import (
 )
 from custom_components.remko_mqtt.heatpump import HeatPump
 from custom_components.remko_mqtt.remko_regs import (
+    FIELD_REGID,
+    GROUP_HC0,
+    GROUP_HC1,
+    GROUP_HC2,
     WKF,
     WSP,
-    FIELD_REGID,
     get_remko_regs,
 )
 
@@ -33,19 +36,28 @@ HC2 = {
 class TestHC2(IsolatedAsyncioTestCase):
     def test_scope_and_shared_outdoor_sensor(self):
         for model in (WSP, WKF):
-            regs = get_remko_regs(model)
+            regs = get_remko_regs(model, {GROUP_HC0, GROUP_HC1, GROUP_HC2})
             for name, code in {**HC2, "mixed_temp": "5055"}.items():
                 matches = [
                     key for key, fields in regs.items() if fields[FIELD_REGID] == code
                 ]
                 self.assertEqual(matches, [name])
 
+    async def test_without_hc2(self):
+        for model in (WSP, WKF):
+            for groups in ([], [GROUP_HC0], [GROUP_HC1], [GROUP_HC0, GROUP_HC1]):
+                with self.subTest(model=model, groups=groups):
+                    pump, entities = await self._discover(model, groups)
+                    self.assertTrue(HC2.keys().isdisjoint(entities))
+                    self.assertTrue(set(HC2.values()).isdisjoint(pump._reg_name))
+                    self.assertEqual("mixed_temp" in entities, bool(groups))
+
     async def test_temperature_entities(self):
         for model in (WSP, WKF):
             with self.subTest(model=model):
                 await self._check_temperature_entities(model)
 
-    async def _check_temperature_entities(self, model):
+    async def _discover(self, model, groups):
         hass = Mock()
         data = {
             CONF_ID: "test",
@@ -53,13 +65,18 @@ class TestHC2(IsolatedAsyncioTestCase):
             CONF_MODEL: model,
             CONF_MQTT_NODE: "test",
         }
-        entry = SimpleNamespace(data=data, options={})
+        entry = SimpleNamespace(data=data, options={sensor.CONF_ENABLED_GROUPS: groups})
         pump = HeatPump(hass, entry)
         hass.data = {DOMAIN: Mock()}
         hass.data[DOMAIN].get_heatpump.return_value = pump
         entities = []
         await sensor.async_setup_entry(hass, entry, entities.extend)
         by_name = {item._attr_translation_key: item for item in entities}
+        return pump, by_name
+
+    async def _check_temperature_entities(self, model):
+        pump, by_name = await self._discover(model, [GROUP_HC2])
+        self.assertIn("mixed_temp", by_name)
         for name, code in HC2.items():
             item = by_name[name]
             self.assertFalse(item._attr_entity_registry_enabled_default)
