@@ -1,4 +1,4 @@
-"""Verify the WSP second mixed circuit temperature sensors."""
+"""Verify the WKF and WSP second mixed circuit temperature sensors."""
 
 import json
 from pathlib import Path
@@ -38,13 +38,21 @@ class TestHC2(IsolatedAsyncioTestCase):
                 matches = [
                     key for key, fields in regs.items() if fields[FIELD_REGID] == code
                 ]
-                self.assertEqual(
-                    matches, [] if model == WKF and name in HC2 else [name]
-                )
+                self.assertEqual(matches, [name])
 
     async def test_temperature_entities(self):
+        for model in (WSP, WKF):
+            with self.subTest(model=model):
+                await self._check_temperature_entities(model)
+
+    async def _check_temperature_entities(self, model):
         hass = Mock()
-        data = {CONF_ID: "test", CONF_FREQ: 60, CONF_MODEL: WSP, CONF_MQTT_NODE: "test"}
+        data = {
+            CONF_ID: "test",
+            CONF_FREQ: 60,
+            CONF_MODEL: model,
+            CONF_MQTT_NODE: "test",
+        }
         entry = SimpleNamespace(data=data, options={})
         pump = HeatPump(hass, entry)
         hass.data = {DOMAIN: Mock()}

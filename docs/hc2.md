@@ -1,4 +1,4 @@
-# Second mixed heating circuit (HC2) on WSP
+# Second mixed heating circuit (HC2) on WKF and WSP
 
 If your system has a second mixed circuit, open the Remko MQTT device in
 Home Assistant and enable the HC2 temperature sensors you need. All four
@@ -12,8 +12,8 @@ are read-only and disabled by default.
 | Return temperature | 5256 | `hc2_return_temp` |
 
 Smart-Control 4.29.37741 shows the HC2 menu when register 2210 is 1.
-The controller calculates the actual circuit temperature from two internal
-sensor signals. The integration reads that result directly from 5775.
+The controller calculates the actual circuit temperature by averaging internal
+flow and return signals. The integration reads that result directly from 5775.
 For mixed outside temperature use the existing shared sensor (5055).
 
 Thanks to [Joris (@jorismocking)](https://github.com/Altrec/remko_mqtt-ha/issues/41#issuecomment-7675912960)
