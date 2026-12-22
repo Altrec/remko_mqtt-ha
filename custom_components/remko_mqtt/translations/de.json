@@ -125,6 +125,48 @@
           "3": "Aus"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "HK0 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
+      "hc0_timemode": {
+        "name": "HK0 Funktion Zeitprogramm",
+        "state": {
+          "0": "Absenkung",
+          "1": "Abschaltung"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "HK1 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
+      "hc1_timemode": {
+        "name": "HK1 Funktion Zeitprogramm",
+        "state": {
+          "0": "Absenkung",
+          "1": "Abschaltung"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "HK2 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
+      "hc2_timemode": {
+        "name": "HK2 Funktion Zeitprogramm",
+        "state": {
+          "0": "Absenkung",
+          "1": "Abschaltung"
+        }
+      },
       "main_mode": {
         "name": "Raumklima Modus",
         "state": {
@@ -133,13 +175,6 @@
           "2": "Heizen",
           "3": "Standby",
           "4": "Kühlen"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Funktion Zeitprogramm",
-        "state": {
-          "0": "Absenkung",
-          "1": "Abschaltung"
         }
       },
       "user_profile": {
@@ -510,13 +545,31 @@
         "name": "Zeitprogramm WW C"
       },
       "timeprogram_hc0_a": {
-        "name": "Zeitprogramm HK A"
+        "name": "HK0 Zeitprogramm A"
       },
       "timeprogram_hc0_b": {
-        "name": "Zeitprogramm HK B"
+        "name": "HK0 Zeitprogramm B"
       },
       "timeprogram_hc0_c": {
-        "name": "Zeitprogramm HK C"
+        "name": "HK0 Zeitprogramm C"
+      },
+      "timeprogram_hc1_a": {
+        "name": "HK1 Zeitprogramm A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "HK1 Zeitprogramm B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "HK1 Zeitprogramm C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "HK2 Zeitprogramm A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "HK2 Zeitprogramm B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "HK2 Zeitprogramm C"
       },
       "water_inlet_temp": {
         "name": "Wasser Eintrittstemperatur"

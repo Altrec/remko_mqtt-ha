@@ -125,6 +125,48 @@
           "3": "Off"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "HC0 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
+        }
+      },
+      "hc0_timemode": {
+        "name": "HC0 Timeprogram function",
+        "state": {
+          "0": "Reduction",
+          "1": "Deactivation"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "HC1 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
+        }
+      },
+      "hc1_timemode": {
+        "name": "HC1 Timeprogram function",
+        "state": {
+          "0": "Reduction",
+          "1": "Deactivation"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "HC2 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
+        }
+      },
+      "hc2_timemode": {
+        "name": "HC2 Timeprogram function",
+        "state": {
+          "0": "Reduction",
+          "1": "Deactivation"
+        }
+      },
       "main_mode": {
         "name": "Room climate mode",
         "state": {
@@ -133,13 +175,6 @@
           "2": "Heating",
           "3": "Standby",
           "4": "Cooling"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Timeprogram function",
-        "state": {
-          "0": "Reduction",
-          "1": "Deactivation"
         }
       },
       "user_profile": {
@@ -510,13 +545,31 @@
         "name": "Time program DHW C"
       },
       "timeprogram_hc0_a": {
-        "name": "Time program HC A"
+        "name": "HC0 Time program A"
       },
       "timeprogram_hc0_b": {
-        "name": "Time program HC B"
+        "name": "HC0 Time program B"
       },
       "timeprogram_hc0_c": {
-        "name": "Time program HC C"
+        "name": "HC0 Time program C"
+      },
+      "timeprogram_hc1_a": {
+        "name": "HC1 Time program A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "HC1 Time program B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "HC1 Time program C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "HC2 Time program A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "HC2 Time program B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "HC2 Time program C"
       },
       "water_inlet_temp": {
         "name": "Water inlet temperature"

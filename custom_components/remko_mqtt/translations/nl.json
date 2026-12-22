@@ -125,6 +125,48 @@
           "3": "Uit"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "VK0 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
+      "hc0_timemode": {
+        "name": "VK0 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "VK1 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
+      "hc1_timemode": {
+        "name": "VK1 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "VK2 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
+      "hc2_timemode": {
+        "name": "VK2 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
       "main_mode": {
         "name": "Ruimteklimaat-Modus",
         "state": {
@@ -133,13 +175,6 @@
           "2": "Verwarmen",
           "3": "Stand-by",
           "4": "Koelen"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Functie Tijdsprogramma",
-        "state": {
-          "0": "Verlaging",
-          "1": "Uitschakeling"
         }
       },
       "user_profile": {
@@ -510,13 +545,31 @@
         "name": "Tijdsprogramma SWW C"
       },
       "timeprogram_hc0_a": {
-        "name": "Tijdsprogramma VK A"
+        "name": "VK0 Tijdsprogramma A"
       },
       "timeprogram_hc0_b": {
-        "name": "Tijdsprogramma VK B"
+        "name": "VK0 Tijdsprogramma B"
       },
       "timeprogram_hc0_c": {
-        "name": "Tijdsprogramma VK C"
+        "name": "VK0 Tijdsprogramma C"
+      },
+      "timeprogram_hc1_a": {
+        "name": "VK1 Tijdsprogramma A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "VK1 Tijdsprogramma B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "VK1 Tijdsprogramma C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "VK2 Tijdsprogramma A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "VK2 Tijdsprogramma B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "VK2 Tijdsprogramma C"
       },
       "water_inlet_temp": {
         "name": "Water inlaat temp."

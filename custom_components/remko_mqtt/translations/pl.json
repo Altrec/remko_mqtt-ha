@@ -125,6 +125,48 @@
           "3": "Wył."
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "OG0 Tryb ogrzewania",
+        "state": {
+          "0": "Krzywa grzewcza",
+          "1": "Stała temperatura"
+        }
+      },
+      "hc0_timemode": {
+        "name": "OG0 Funkcja programu czasowego",
+        "state": {
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "OG1 Tryb ogrzewania",
+        "state": {
+          "0": "Krzywa grzewcza",
+          "1": "Stała temperatura"
+        }
+      },
+      "hc1_timemode": {
+        "name": "OG1 Funkcja programu czasowego",
+        "state": {
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "OG2 Tryb ogrzewania",
+        "state": {
+          "0": "Krzywa grzewcza",
+          "1": "Stała temperatura"
+        }
+      },
+      "hc2_timemode": {
+        "name": "OG2 Funkcja programu czasowego",
+        "state": {
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
+        }
+      },
       "main_mode": {
         "name": "Tryb klimatu pomieszczenia",
         "state": {
@@ -133,13 +175,6 @@
           "2": "Ogrzewanie",
           "3": "Czuwanie",
           "4": "Chłodzenie"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Funkcja programu czasowego",
-        "state": {
-          "0": "Obniżenie",
-          "1": "Wyłączenie"
         }
       },
       "user_profile": {
@@ -510,13 +545,31 @@
         "name": "Program czasowy CWU C"
       },
       "timeprogram_hc0_a": {
-        "name": "Program czasowy OG A"
+        "name": "OG0 Program czasowy A"
       },
       "timeprogram_hc0_b": {
-        "name": "Program czasowy OG B"
+        "name": "OG0 Program czasowy B"
       },
       "timeprogram_hc0_c": {
-        "name": "Program czasowy OG C"
+        "name": "OG0 Program czasowy C"
+      },
+      "timeprogram_hc1_a": {
+        "name": "OG1 Program czasowy A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "OG1 Program czasowy B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "OG1 Program czasowy C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "OG2 Program czasowy A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "OG2 Program czasowy B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "OG2 Program czasowy C"
       },
       "water_inlet_temp": {
         "name": "Temperatura wlotu wody"

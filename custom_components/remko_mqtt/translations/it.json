@@ -125,6 +125,48 @@
           "3": "Spento"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "CR0 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
+      "hc0_timemode": {
+        "name": "CR0 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "CR1 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
+      "hc1_timemode": {
+        "name": "CR1 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "CR2 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
+      "hc2_timemode": {
+        "name": "CR2 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
       "main_mode": {
         "name": "Modalità Clima ambiente",
         "state": {
@@ -133,13 +175,6 @@
           "2": "Riscaldamento",
           "3": "Standby",
           "4": "Raffrescamento"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Funzione prog. Orario",
-        "state": {
-          "0": "Attenuazione",
-          "1": "Disattivazione"
         }
       },
       "user_profile": {
@@ -510,13 +545,31 @@
         "name": "Programma orario ACS C"
       },
       "timeprogram_hc0_a": {
-        "name": "Programma orario CR A"
+        "name": "CR0 Programma orario A"
       },
       "timeprogram_hc0_b": {
-        "name": "Programma orario CR B"
+        "name": "CR0 Programma orario B"
       },
       "timeprogram_hc0_c": {
-        "name": "Programma orario CR C"
+        "name": "CR0 Programma orario C"
+      },
+      "timeprogram_hc1_a": {
+        "name": "CR1 Programma orario A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "CR1 Programma orario B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "CR1 Programma orario C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "CR2 Programma orario A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "CR2 Programma orario B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "CR2 Programma orario C"
       },
       "water_inlet_temp": {
         "name": "Temp. Acqua Ritorno"

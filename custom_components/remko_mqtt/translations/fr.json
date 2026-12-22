@@ -125,6 +125,48 @@
           "3": "Arrêt"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "CC0 Mode de chauffage",
+        "state": {
+          "0": "Courbe de chauffe",
+          "1": "Température fixe"
+        }
+      },
+      "hc0_timemode": {
+        "name": "CC0 Fonction programme temporisé",
+        "state": {
+          "0": "Abaissement",
+          "1": "Désactivation"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "CC1 Mode de chauffage",
+        "state": {
+          "0": "Courbe de chauffe",
+          "1": "Température fixe"
+        }
+      },
+      "hc1_timemode": {
+        "name": "CC1 Fonction programme temporisé",
+        "state": {
+          "0": "Abaissement",
+          "1": "Désactivation"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "CC2 Mode de chauffage",
+        "state": {
+          "0": "Courbe de chauffe",
+          "1": "Température fixe"
+        }
+      },
+      "hc2_timemode": {
+        "name": "CC2 Fonction programme temporisé",
+        "state": {
+          "0": "Abaissement",
+          "1": "Désactivation"
+        }
+      },
       "main_mode": {
         "name": "Mode de climat ambiant",
         "state": {
@@ -133,13 +175,6 @@
           "2": "Chauffage",
           "3": "Veille",
           "4": "Refroidissement"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Fonction programme temporisé",
-        "state": {
-          "0": "Abaissement",
-          "1": "Désactivation"
         }
       },
       "user_profile": {
@@ -510,13 +545,31 @@
         "name": "Programme horaire ECS C"
       },
       "timeprogram_hc0_a": {
-        "name": "Programme horaire CC A"
+        "name": "CC0 Programme horaire A"
       },
       "timeprogram_hc0_b": {
-        "name": "Programme horaire CC B"
+        "name": "CC0 Programme horaire B"
       },
       "timeprogram_hc0_c": {
-        "name": "Programme horaire CC C"
+        "name": "CC0 Programme horaire C"
+      },
+      "timeprogram_hc1_a": {
+        "name": "CC1 Programme horaire A"
+      },
+      "timeprogram_hc1_b": {
+        "name": "CC1 Programme horaire B"
+      },
+      "timeprogram_hc1_c": {
+        "name": "CC1 Programme horaire C"
+      },
+      "timeprogram_hc2_a": {
+        "name": "CC2 Programme horaire A"
+      },
+      "timeprogram_hc2_b": {
+        "name": "CC2 Programme horaire B"
+      },
+      "timeprogram_hc2_c": {
+        "name": "CC2 Programme horaire C"
       },
       "water_inlet_temp": {
         "name": "Température d’entrée eau"

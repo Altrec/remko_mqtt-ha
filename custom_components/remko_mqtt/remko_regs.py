@@ -67,6 +67,8 @@ REMKO_REGISTERS = [
     ("hc0_pump_speed_rel", ["5576", "sensor_num", "%", "", "", "", False], ALL, {GROUP_HC0}),
     # --- hc1 ---
     ("hc1_fixed_temp_req", ["1974", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False], ALL, {GROUP_HC1}),
+
+    ("hc1_timemode", ["2150", "select_input", "", 0, 1, "", False], ALL, {GROUP_HC1}),
     ("hc1_target_temp", ["5035", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_actual_temp", ["5036", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_pump_speed_abs", ["5044", "sensor_num", "rpm", "", "", "", False], ALL, {GROUP_HC1}),
@@ -91,17 +93,28 @@ REMKO_REGISTERS = [
     ("hc1_hvac_mode", ["5711", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_setpoint_offset", ["5718", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_pump_demand", ["5799", "binary_sensor", "", "", "", "", False], ALL, {GROUP_HC1}),
+    # --- hc2 ---
+    ("hc2_timemode", ["2153", "select_input", "", 0, 1, "", False], ALL, {GROUP_HC2}),
+    # The second mixed circuit must be enabled on the controller (2210 = 1).
+
+
     # --- shared / multi-group ---
     ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),
     ("room_climate", ["5148", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),
     # --- schedules ---
     ("timeprogram_dhw_a", ["1081", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_circ", ["1555", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    ("timeprogram_hc1_a", ["1784", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_hc0_a", ["1785", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_dhw_b", ["1939", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_dhw_c", ["1940", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_hc0_b", ["1941", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_hc0_c", ["1942", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    ("timeprogram_hc1_b", ["1943", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    ("timeprogram_hc1_c", ["1944", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    ("timeprogram_hc2_a", ["2194", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    ("timeprogram_hc2_b", ["2195", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    ("timeprogram_hc2_c", ["2196", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     # --- diagnostics (optional add-on group, not for everyday users) ---
     ("indoor_units_mode", ["1249", "sensor_mode", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
     ("error_status", ["5002", "binary_sensor", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
