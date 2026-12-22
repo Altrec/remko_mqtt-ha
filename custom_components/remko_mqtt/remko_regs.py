@@ -67,6 +67,7 @@ REMKO_REGISTERS = [
     ("hc0_room_temp", ["5050", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0}),
     ("hc0_op_mode", ["5069", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC0}),
     ("hc0_room_target_temp", ["5075", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0}),
+
     ("hc0_flow_temp", ["5132", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0}),
     ("hc0_pump_speed_rel", ["5576", "sensor_num", "%", "", "", "", False], ALL, {GROUP_HC0}),
     ("hc0_pump_demand", ["5849", "binary_sensor", "", "", "", "", False], ALL, {GROUP_HC0}),
