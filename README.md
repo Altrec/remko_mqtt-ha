@@ -35,11 +35,13 @@ The integration can be installed via [HACS](https://hacs.xyz/), or by manually c
 
 There's a [`custom card`](https://github.com/Altrec/remko_mqtt-ha/blob/master/remko_timeprogram_card.js) available to edit the heatpump's time programs (dhw and hc) which has to be added manually.
 
+Use 15-minute boundaries for heating and DHW time programs. A full day is displayed as `00:00` to `24:00`. The `remko_mqtt.update_timeprogram` action also accepts `00:00` as a midnight stop for existing automations. Use `24:00` only as a stop time.
+
 ## Heating water target (ID5085)
 
-The heating water target is calculated by the heat pump. It is now a read-only temperature sensor, disabled by default on new installations.
+WKF and WSP report the heat pump's calculated heating water target as a read-only temperature sensor in Core, independent of HC1 selection. The sensor is disabled by default on new installations.
 
-On upgrade, the sensor inherits the old number's enabled state. Check its new `sensor.` entity ID and update dashboard and automation references to the old `number.` entity. Remove actions that tried to set this value.
+On upgrade, the sensor inherits the old number's settings when available. Check the new `sensor.` entity ID, update dashboard and automation references to the old `number.` entity and remove actions that set it. History stays with the old entity.
 
 # Configuration
 This integration can be configured through the Home Assistant UI. From the Devices & Services page click 'Add Integration' and search for 'Remko MQTT'.

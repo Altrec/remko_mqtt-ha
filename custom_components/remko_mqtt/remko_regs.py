@@ -5,6 +5,17 @@ WKF = "WKF"
 WSP = "WSP"
 ALL = {WKF, WSP}
 
+# Group definitions (for Config/Options Flow filtering)
+GROUP_CORE = "core"
+GROUP_DHW = "dhw"
+GROUP_CIRCULATION = "circulation"
+GROUP_BUFFER = "buffer"
+GROUP_HC0 = "hc0"
+GROUP_HC1 = "hc1"
+GROUP_HC2 = "hc2"
+GROUP_SCHEDULES = "schedules"
+GROUP_DIAGNOSTICS = "diagnostics"
+
 # Remko generated register definitions
 FIELD_REGID = 0
 FIELD_REGTYPE = 1
@@ -15,151 +26,144 @@ FIELD_FACTOR = 5
 FIELD_ACTIVE = 6
 
 # Registers definition list
-# Format: (Entity_Key, [Register_ID, Type, Unit, Min, Max, Factor, Active], Supported_Models)
+# Format: (Entity_Key, [Register_ID, Type, Unit, Min, Max, Factor, Active], Supported_Models, Groups)
+# fmt: off
 REMKO_REGISTERS = [
-    ("heatpump", ["1003", "sensor_mode", "", "", "", "", False], ALL),
-    ("dhw_opmode", ["1079", "select_input", "", 0, 16, "", False], ALL),
-    ("timeprogram_dhw_a", ["1081", "timeprogram", "", "", "", "", False], ALL),
-    ("water_temp_req", ["1082", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False], ALL),
-    ("circulation_type", ["1085", "sensor_mode", "", "", "", "", False], ALL),
-    ("main_mode", ["1088", "select_input", "", "", "", "", True], {WSP}),
-    ("dhw_enabled", ["1137", "sensor_mode", "", "", "", "", False], ALL),
-    ("hygiene_mode", ["1144", "sensor_mode", "", "", "", "", False], ALL),
-    ("hc1_enabled", ["1145", "sensor_mode", "", "", "", "", False], ALL),
-    ("buffer_target_temp", ["1220", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("indoor_units_mode", ["1249", "sensor_mode", "", "", "", "", False], ALL),
-    ("hc1_dewpoint_control", ["1271", "sensor_mode", "", "", "", "", False], ALL),
-    ("circulation_enabled", ["1274", "sensor_mode", "", "", "", "", False], ALL),
-    ("hc1_room_control", ["1285", "select_input", "", "", "", "", False], ALL),
-    ("hc0_room_control", ["1287", "select_input", "", "", "", "", False], ALL),
-    ("timeprogram_circ", ["1555", "timeprogram", "", "", "", "", False], ALL),
-    ("storage_tank_type", ["1561", "sensor_mode", "", "", "", "", False], ALL),
-    (
-        "heating_power_limit_reduced",
-        ["1566", "sensor_percent_inp", "%", 30, 100, "", False],
-        ALL,
-    ),
-    (
-        "heating_power_limit_normal",
-        ["1576", "sensor_percent_inp", "%", 30, 100, "", False],
-        ALL,
-    ),
-    ("hc2_room_control", ["1757", "select_input", "", "", "", "", False], ALL),
-    ("timeprogram_hc_a", ["1785", "timeprogram", "", "", "", "", False], ALL),
-    ("absence_mode", ["1893", "switch", "", "", "", "", True], ALL),
-    ("party_mode", ["1894", "switch", "", "", "", "", True], ALL),
-    ("user_profile", ["1936", "select_input", "", "", "", "", True], ALL),
-    ("timeprogram_dhw_b", ["1939", "timeprogram", "", "", "", "", False], ALL),
-    ("timeprogram_dhw_c", ["1940", "timeprogram", "", "", "", "", False], ALL),
-    ("timeprogram_hc_b", ["1941", "timeprogram", "", "", "", "", False], ALL),
-    ("timeprogram_hc_c", ["1942", "timeprogram", "", "", "", "", False], ALL),
-    ("temp_adjust", ["1946", "sensor_temp_inp", "ºC", -10.0, 10.0, "", True], ALL),
-    ("main_mode", ["1951", "select_input", "", "", "", "", True], {WKF}),
-    ("system_separation", ["1967", "sensor_mode", "", "", "", "", False], ALL),
-    ("heating_circ_mode", ["1972", "switch", "", "", "", "", False], ALL),
-    ("fixed_temp_req", ["1974", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False], ALL),
-    ("timemode", ["2149", "select_input", "", "", "", "", True], ALL),
-    ("opmode", ["5001", "sensor_mode", "", "", "", "", True], ALL),
-    ("error_status", ["5002", "binary_sensor", "", "", "", "", False], ALL),
-    ("hp_target_temp", ["5003", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("release_signal", ["5004", "binary_sensor", "", "", "", "", False], ALL),
-    ("compressor_cutoff", ["5005", "binary_sensor", "", "", "", "", False], ALL),
-    ("hp_mode", ["5006", "sensor_mode", "", "", "", "", False], ALL),
-    ("circulation_temp", ["5027", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("out_temp", ["5032", "sensor_temp", "ºC", "", "", "", True], ALL),
-    ("actual_temp", ["5034", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("hc1_target_temp", ["5035", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("hc1_actual_temp", ["5036", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("dhw_tank_target_temp", ["5038", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("water_temp", ["5039", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("circulation_target_temp", ["5041", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("hc1_pump_speed_abs", ["5044", "sensor_num", "rpm", "", "", "", False], ALL),
-    ("hc1_room_temp", ["5048", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("hp_state", ["5049", "sensor_mode", "", "", "", "", False], ALL),
-    ("heat_gen_status", ["5051", "binary_sensor", "", "", "", "", False], ALL),
-    ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("damped_out_temp", ["5056", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("hc1_flow_rate", ["5059", "sensor_num", "l/min", "", "", "", False], ALL),
-    ("dhw_demand", ["5064", "sensor_mode", "", "", "", "", False], ALL),
-    ("hc1_room_humidity", ["5067", "sensor_num", "%rH", "", "", "", False], ALL),
-    ("hc1_op_mode", ["5068", "sensor_mode", "", "", "", "", False], ALL),
-    ("hc1_power", ["5071", "sensor_num", "kW", "", "", "", False], ALL),
-    ("source_outlet_temp", ["5076", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("hc1_room_target_temp", ["5077", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("errorcode_outdoor", ["5078", "sensor_err", "", "", "", "", False], ALL),
-    ("heat_water_temp_req", ["5085", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("hc1_energy_heating", ["5089", "sensor_en", "kWh", "", "", "", False], ALL),
-    ("hc1_energy_cooling", ["5093", "sensor_en", "kWh", "", "", "", False], ALL),
-    ("energy_electric", ["5105", "sensor_en", "kWh", "", "", "", False], ALL),
-    ("source_inlet_temp", ["5107", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("source_pump_speed", ["5113", "sensor_num", "%", "", "", "", False], ALL),
-    ("energy_thermal", ["5119", "sensor_en", "kWh", "", "", "", False], ALL),
-    ("hc1_return_temp", ["5123", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("hc1_flow_temp", ["5124", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("storage_tank_status", ["5130", "sensor_mode", "", "", "", "", False], ALL),
-    ("buff_temp", ["5131", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("hp_flow_temp", ["5132", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("circulation_demand", ["5133", "sensor_mode", "", "", "", "", False], ALL),
-    ("liquid_temp", ["5139", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("air_temp_mod", ["5145", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("discharge_temp", ["5146", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("hc1_room_climate", ["5148", "sensor_mode", "", "", "", "", False], ALL),
-    ("circulation_pump", ["5151", "binary_sensor", "", "", "", "", False], ALL),
-    ("hc1_mixer_status", ["5156", "sensor_mode", "", "", "", "", False], ALL),
-    ("hc1_mixer_position", ["5157", "sensor_num", "%", "", "", "", False], ALL),
-    ("brine_inlet_temp", ["5158", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("switch_valve", ["5162", "binary_sensor", "", "", "", "", False], ALL),
-    ("energy_provider_signal", ["5174", "sensor_mode", "", "", "", "", False], ALL),
-    ("heating_actual_temp", ["5190", "sensor_temp", "ºC", "", "", "", True], ALL),
-    ("errorcode_indoor", ["5204", "sensor_err", "", "", "", "", False], ALL),
-    ("compressor_frequency", ["5205", "sensor_freq", "Hz", "", "", "", False], ALL),
-    ("pid_status", ["5213", "sensor_num", "%", "", "", "", False], {WKF}),
-    ("power_own_use", ["5231", "sensor_el", "W", "", "", "", False], ALL),
-    ("el_consumption", ["5320", "sensor_el", "W", "", "", "", False], ALL),
-    ("th_consumption", ["5321", "sensor_el", "W", "", "", "", False], ALL),
-    ("energy_heating", ["5374", "sensor_en", "kWh", "", "", "", False], ALL),
-    ("energy_dhw_heating", ["5376", "sensor_en", "kWh", "", "", "", False], ALL),
-    ("brine_outlet_temp", ["5466", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("hc1_setpoint_adjust", ["5520", "sensor_temp", "K", "", "", "", False], ALL),
-    ("hc1_absence", ["5525", "sensor_mode", "", "", "", "", False], ALL),
-    ("source_flow_rate", ["5529", "sensor_num", "l/min", "", "", "", False], ALL),
-    ("hc1_timeprog_mode", ["5551", "sensor_mode", "", "", "", "", False], ALL),
-    ("block_time_remaining", ["5572", "sensor_num", "min", "", "", "", False], ALL),
-    ("dhw_pump_speed_rel", ["5575", "sensor_num", "%", "", "", "", False], ALL),
-    ("pump_speed_rel", ["5576", "sensor_num", "%", "", "", "", False], ALL),
-    ("hc1_pump_speed_rel", ["5577", "sensor_num", "%", "", "", "", False], ALL),
-    ("pump_speed_sec_rel", ["5578", "sensor_num", "%", "", "", "", False], ALL),
-    ("hp_return_temp", ["5581", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("heating_flow_rate", ["5582", "sensor_num", "l/min", "", "", 0.1, False], ALL),
-    ("energy_environmental", ["5600", "sensor_en", "kWh", "", "", "", False], ALL),
-    ("water_inlet_temp", ["5609", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("water_outlet_temp", ["5610", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("suction_temp", ["5612", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("evaporating_pressure", ["5613", "sensor_num", "bar", "", "", "", False], ALL),
-    ("condensing_pressure", ["5614", "sensor_num", "bar", "", "", "", False], ALL),
-    ("expansion_valve", ["5615", "sensor_num", "%", "", "", "", False], ALL),
-    ("compressor_status", ["5625", "binary_sensor", "", "", "", "", False], ALL),
-    ("dhw_heating", ["5693", "action", "", "", "", "", False], ALL),
-    ("hc1_hvac_mode", ["5711", "sensor_mode", "", "", "", "", False], ALL),
-    ("hc1_setpoint_offset", ["5718", "sensor_temp", "ºC", "", "", "", False], ALL),
-    ("source_pump", ["5722", "binary_sensor", "", "", "", "", False], ALL),
-    ("hc1_pump_demand", ["5799", "binary_sensor", "", "", "", "", False], ALL),
-    ("hygiene_status", ["5803", "sensor_mode", "", "", "", "", False], ALL),
-    ("compressor_starts", ["5822", "sensor_counter", "", 0, 65535, "", False], ALL),
-    ("compressor_hours", ["5824", "sensor_counter", "h", 0, "", "", False], ALL),
-    ("refrigerant", ["5891", "sensor_mode", "", "", "", "", False], ALL),
-    ("errorcode", ["5892", "sensor_err", "", "", "", "", False], ALL),
+    # --- core (always active, not selectable in Config/Options Flow) ---
+    ("main_mode", ["1088", "select_input", "", "", "", "", True], {WSP}, {GROUP_CORE}),
+    ("absence_mode", ["1893", "switch", "", "", "", "", True], ALL, {GROUP_CORE}),
+    ("party_mode", ["1894", "switch", "", "", "", "", True], ALL, {GROUP_CORE}),
+    ("user_profile", ["1936", "select_input", "", "", "", "", True], ALL, {GROUP_CORE}),
+    ("temp_adjust", ["1946", "sensor_temp_inp", "ºC", -10.0, 10.0, "", True], ALL, {GROUP_CORE}),
+    ("main_mode", ["1951", "select_input", "", "", "", "", True], {WKF}, {GROUP_CORE}),
+    ("opmode", ["5001", "sensor_mode", "", "", "", "", True], ALL, {GROUP_CORE}),
+    ("out_temp", ["5032", "sensor_temp", "ºC", "", "", "", True], ALL, {GROUP_CORE}),
+    ("hp_state", ["5049", "sensor_mode", "", "", "", "", False], ALL, {GROUP_CORE}),
+    ("damped_out_temp", ["5056", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_CORE}),
+    ("heat_water_temp_req", ["5085", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_CORE}),
+    # --- dhw ---
+    ("dhw_opmode", ["1079", "select_input", "", 0, 16, "", False], ALL, {GROUP_DHW}),
+    ("dhw_water_temp_req", ["1082", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False], ALL, {GROUP_DHW}),
+    ("dhw_hygiene_mode", ["1144", "sensor_mode", "", "", "", "", False], ALL, {GROUP_DHW}),
+    ("dhw_tank_target_temp", ["5038", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DHW}),
+    ("dhw_water_temp", ["5039", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DHW}),
+    ("dhw_demand", ["5064", "sensor_standby", "", "", "", "", False], ALL, {GROUP_DHW}),
+    ("dhw_storage_tank_status", ["5130", "sensor_standby", "", "", "", "", False], ALL, {GROUP_DHW}),
+    ("dhw_energy_heating", ["5376", "sensor_en", "kWh", "", "", "", False], ALL, {GROUP_DHW}),
+    ("dhw_pump_speed_rel", ["5575", "sensor_num", "%", "", "", "", False], ALL, {GROUP_DHW}),
+    ("dhw_heating", ["5693", "action", "", "", "", "", False], ALL, {GROUP_DHW}),
+    ("dhw_hygiene_status", ["5803", "sensor_standby", "", "", "", "", False], ALL, {GROUP_DHW}),
+    # --- circulation ---
+    ("circulation_target_temp", ["5041", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_CIRCULATION}),
+    ("circulation_temp", ["5027", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_CIRCULATION}),
+    ("circulation_demand", ["5133", "sensor_mode", "", "", "", "", False], ALL, {GROUP_CIRCULATION}),
+    ("circulation_pump", ["5151", "binary_sensor", "", "", "", "", False], ALL, {GROUP_CIRCULATION}),
+    # --- buffer ---
+    ("buffer_target_temp", ["1220", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_BUFFER}),
+    ("buffer_temp", ["5131", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_BUFFER}),
+    # --- hc0 ---
+    ("hc0_timemode", ["2149", "select_input", "", "", "", "", True], ALL, {GROUP_HC0}),
+    ("hc0_actual_temp", ["5034", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0}),
+    ("hc0_flow_temp", ["5132", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0}),
+    ("hc0_pump_speed_rel", ["5576", "sensor_num", "%", "", "", "", False], ALL, {GROUP_HC0}),
+    # --- hc1 ---
+    ("hc1_fixed_temp_req", ["1974", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False], ALL, {GROUP_HC1}),
+    ("hc1_target_temp", ["5035", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_actual_temp", ["5036", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_pump_speed_abs", ["5044", "sensor_num", "rpm", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_room_temp", ["5048", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_flow_rate", ["5059", "sensor_num", "l/min", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_room_humidity", ["5067", "sensor_num", "%rH", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_op_mode", ["5068", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_power", ["5071", "sensor_num", "kW", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_room_target_temp", ["5077", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_energy_heating", ["5089", "sensor_en", "kWh", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_energy_cooling", ["5093", "sensor_en", "kWh", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_return_temp", ["5123", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_flow_temp", ["5124", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_mixer_status", ["5156", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_mixer_position", ["5157", "sensor_num", "%", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_heating_actual_temp", ["5190", "sensor_temp", "ºC", "", "", "", True], ALL, {GROUP_HC1}),
+    ("hc1_setpoint_adjust", ["5520", "sensor_temp", "K", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_absence", ["5525", "sensor_absence", "", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_timeprog_mode", ["5551", "sensor_timemode", "", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_pump_speed_rel", ["5577", "sensor_num", "%", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_hvac_mode", ["5711", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_setpoint_offset", ["5718", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
+    ("hc1_pump_demand", ["5799", "binary_sensor", "", "", "", "", False], ALL, {GROUP_HC1}),
+    # --- shared / multi-group ---
+    ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),
+    ("room_climate", ["5148", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),
+    # --- schedules ---
+    ("timeprogram_dhw_a", ["1081", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    ("timeprogram_circ", ["1555", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    ("timeprogram_hc0_a", ["1785", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    ("timeprogram_dhw_b", ["1939", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    ("timeprogram_dhw_c", ["1940", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    ("timeprogram_hc0_b", ["1941", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    ("timeprogram_hc0_c", ["1942", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
+    # --- diagnostics (optional add-on group, not for everyday users) ---
+    ("indoor_units_mode", ["1249", "sensor_mode", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("error_status", ["5002", "binary_sensor", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("hp_target_temp", ["5003", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("release_signal", ["5004", "binary_sensor", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("compressor_cutoff", ["5005", "binary_sensor", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("hp_mode", ["5006", "sensor_mode", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("heat_gen_status", ["5051", "binary_sensor", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("source_outlet_temp", ["5076", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("errorcode_outdoor", ["5078", "sensor_err", "", "", "", "", False], {WKF}, {GROUP_DIAGNOSTICS}),
+    ("energy_electric", ["5105", "sensor_en", "kWh", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("source_inlet_temp", ["5107", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("source_pump_speed", ["5113", "sensor_num", "%", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("energy_thermal", ["5119", "sensor_en", "kWh", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("liquid_temp", ["5139", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("air_temp_mod", ["5145", "sensor_temp", "ºC", "", "", "", False], {WKF}, {GROUP_DIAGNOSTICS}),
+    ("discharge_temp", ["5146", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("brine_inlet_temp", ["5158", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("switch_valve", ["5162", "binary_sensor", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("energy_provider_signal", ["5174", "sensor_mode", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("errorcode_indoor", ["5204", "sensor_err", "", "", "", "", False], {WKF}, {GROUP_DIAGNOSTICS}),
+    ("compressor_frequency", ["5205", "sensor_freq", "Hz", "", "", "", False], {WKF}, {GROUP_DIAGNOSTICS}),
+    ("pid_status", ["5213", "sensor_num", "%", "", "", "", False], {WKF}, {GROUP_DIAGNOSTICS}),
+    ("power_own_use", ["5231", "sensor_el", "W", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("el_consumption", ["5320", "sensor_el", "W", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("th_consumption", ["5321", "sensor_el", "W", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("brine_outlet_temp", ["5466", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("source_flow_rate", ["5529", "sensor_num", "l/min", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("block_time_remaining", ["5572", "sensor_num", "min", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("energy_heating", ["5374", "sensor_en", "kWh", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("pump_speed_sec_rel", ["5578", "sensor_num", "%", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("hp_return_temp", ["5581", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("heating_flow_rate", ["5582", "sensor_num", "l/min", "", "", 0.1, False], ALL, {GROUP_DIAGNOSTICS}),
+    ("energy_environmental", ["5600", "sensor_en", "kWh", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("water_inlet_temp", ["5609", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("water_outlet_temp", ["5610", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("suction_temp", ["5612", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("evaporating_pressure", ["5613", "sensor_num", "bar", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("condensing_pressure", ["5614", "sensor_num", "bar", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("expansion_valve", ["5615", "sensor_num", "%", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("compressor_status", ["5625", "binary_sensor", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("source_pump", ["5722", "binary_sensor", "", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("compressor_starts", ["5822", "sensor_counter", "", 0, 65535, "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("compressor_hours", ["5824", "sensor_counter", "h", 0, "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("errorcode", ["5892", "sensor_err", "", "", "", "", False], {WKF}, {GROUP_DIAGNOSTICS}),
 ]
+# fmt: on
 
 
-def get_remko_regs(selected_model: str = WKF) -> dict:
+def get_remko_regs(
+    selected_model: str = WKF,
+    enabled_groups: set[str] | None = None,
+) -> dict:
     """Return register map for the selected heat pump model."""
+    effective_groups = {GROUP_CORE} | set(enabled_groups or ())
+
     regs = {}
-    for key, reg_data, supported_models in REMKO_REGISTERS:
+    for key, reg_data, supported_models, groups in REMKO_REGISTERS:
         if selected_model in supported_models:
-            if isinstance(reg_data, list):
-                reg_dict = dict(enumerate(reg_data))
-            else:
-                reg_dict = reg_data
-            regs[key] = reg_dict
+            if not ((groups or set()) & effective_groups):
+                continue
+            regs[key] = (
+                dict(enumerate(reg_data)) if isinstance(reg_data, list) else reg_data
+            )
     return regs
