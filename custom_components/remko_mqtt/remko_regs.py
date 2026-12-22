@@ -13,8 +13,6 @@ GROUP_BUFFER = "buffer"
 GROUP_HC0 = "hc0"
 GROUP_HC1 = "hc1"
 GROUP_HC2 = "hc2"
-GROUP_HC3 = "hc3"
-GROUP_HC4 = "hc4"
 GROUP_SCHEDULES = "schedules"
 GROUP_DIAGNOSTICS = "diagnostics"
 
@@ -23,8 +21,6 @@ NUMBER_CONDITIONS = {
     "hc0_fixed_temp_req": ("1972", 1),
     "hc1_fixed_temp_req": ("1973", 1),
     "hc2_fixed_temp_req": ("2186", 1),
-    "hc3_fixed_temp_req": ("1664", 1),
-    "hc4_fixed_temp_req": ("2103", 1),
 }
 
 # Remko generated register definitions
@@ -111,14 +107,6 @@ REMKO_REGISTERS = [
     ("hc2_heating_circ_mode", ["2186", "select_input", "", 0, 1, "", False], ALL, {GROUP_HC2}),
     ("hc2_fixed_temp_req", ["2187", "sensor_temp_inp", "ºC", 10.0, 60.0, "", False], ALL, {GROUP_HC2}),
 
-
-    # --- hc3 ---
-    ("hc3_heating_circ_mode", ["1664", "select_input", "", 0, 1, "", False], ALL, {GROUP_HC3}),
-    ("hc3_fixed_temp_req", ["1996", "sensor_temp_inp", "ºC", 10.0, 60.0, "", False], ALL, {GROUP_HC3}),
-
-    # --- hc4 ---
-    ("hc4_heating_circ_mode", ["2103", "select_input", "", 0, 1, "", False], ALL, {GROUP_HC4}),
-    ("hc4_fixed_temp_req", ["2105", "sensor_temp_inp", "ºC", 10.0, 60.0, "", False], ALL, {GROUP_HC4}),
 
     # --- shared / multi-group ---
     ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),

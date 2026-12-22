@@ -17,8 +17,6 @@ CIRCUITS = {
     "hc0": ("1972", "1975", 50),
     "hc1": ("1973", "1974", 60),
     "hc2": ("2186", "2187", 60),
-    "hc3": ("1664", "1996", 60),
-    "hc4": ("2103", "2105", 60),
 }
 
 
@@ -32,7 +30,7 @@ def entry_for(model, groups):
 
 
 class CircuitTests(IsolatedAsyncioTestCase):
-    """Exercise all five circuits on each model."""
+    """Exercise all three circuits on each model."""
 
     async def test_controls(self):
         """Check paired mode polling, disabled defaults and guarded writes."""
