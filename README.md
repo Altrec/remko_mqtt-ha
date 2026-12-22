@@ -44,21 +44,19 @@ _The heatpump sends a message every second. To reduce log entries you can skip m
 
 ## Heating circuit schedules
 
-On WKF and WSP, select **Schedules** for the weekly programs. Select a circuit group (HC0–HC4) for its **Timeprogram function** dropdown, which determines what happens outside scheduled hours. The two group choices are independent. HC0 retains its current keys and defaults.
+On WKF and WSP, select **Schedules** for the weekly programs. Select a circuit group (HC0–HC2) for its **Timeprogram function** dropdown, which determines what happens outside scheduled hours. The two group choices are independent. HC0 retains its current keys and defaults.
 
 | Circuit | Function | Program A | Program B | Program C |
 | --- | --- | --- | --- | --- |
 | HC0 | 2149 | 1785 | 1941 | 1942 |
 | HC1 | 2150 | 1784 | 1943 | 1944 |
 | HC2 | 2153 | 2194 | 2195 | 2196 |
-| HC3 | 2154 | 1559 | 1558 | 1077 |
-| HC4 | 2155 | 2108 | 2110 | 2112 |
 
-Each circuit stores three independent weekly schedules. The shared User profile (1936) selects A, B or C across all circuits. HC3 and HC4 require a cascade. The four new function selects and twelve new schedule sensors are disabled by default.
+Each circuit stores three independent weekly schedules. The shared User profile (1936) selects A, B or C across all circuits. The two new function selects and six new schedule sensors are disabled by default.
 
 Enable the relevant schedule sensor on the device page. Read its `timeprogram` attribute and use the `remko_mqtt.update_timeprogram` action with that sensor's entity ID and the complete weekly schedule. Omitted days are cleared. Editing a schedule does not select the active profile.
 
-The integration does not detect installed circuits or cascade status. For automations, use `select.select_option` with `"0"` for Reduction or `"1"` for Deactivation. The latter applies to that circuit only.
+The integration does not detect installed circuits. For automations, use `select.select_option` with `"0"` for Reduction or `"1"` for Deactivation. The latter applies to that circuit only.
 
 ## Debugging
 Make sure you see proper mqtt messages from the heatpump in a MQTT-Explorer before setting up HA.

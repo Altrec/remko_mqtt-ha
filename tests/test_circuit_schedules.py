@@ -18,8 +18,6 @@ CIRCUITS = {
     "hc0": ("2149", "1785", "1941", "1942"),
     "hc1": ("2150", "1784", "1943", "1944"),
     "hc2": ("2153", "2194", "2195", "2196"),
-    "hc3": ("2154", "1559", "1558", "1077"),
-    "hc4": ("2155", "2108", "2110", "2112"),
 }
 PROGRAMS = {
     f"timeprogram_{group}_{letter}": code
@@ -150,7 +148,7 @@ class CircuitScheduleTests(IsolatedAsyncioTestCase):
         for path in (Path(sensor.__file__).parent / "translations").glob("*.json"):
             entities = json.loads(path.read_text())["entity"]
             labels = {entities["sensor"][name]["name"] for name in PROGRAMS}
-            self.assertEqual(len(labels), 15)
+            self.assertEqual(len(labels), 9)
             for group in CIRCUITS:
                 mode = entities["select"][f"{group}_timemode"]
                 self.assertTrue(mode["name"])

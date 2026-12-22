@@ -61,8 +61,6 @@
         "hc0": "Ungemischter Kreis (HK0)",
         "hc1": "Heizkreis 1 (HK1)",
         "hc2": "Heizkreis 2 (HK2)",
-        "hc3": "Heizkreis 3 (HK3)",
-        "hc4": "Heizkreis 4 (HK4)",
         "schedules": "Zeitprogramme",
         "diagnostics": "Diagnose"
       }
@@ -164,34 +162,6 @@
       },
       "hc2_timemode": {
         "name": "HK2 Funktion Zeitprogramm",
-        "state": {
-          "0": "Absenkung",
-          "1": "Abschaltung"
-        }
-      },
-      "hc3_heating_circ_mode": {
-        "name": "HK3 Heizmodus",
-        "state": {
-          "0": "Heizkurve",
-          "1": "Festwert"
-        }
-      },
-      "hc3_timemode": {
-        "name": "HK3 Funktion Zeitprogramm",
-        "state": {
-          "0": "Absenkung",
-          "1": "Abschaltung"
-        }
-      },
-      "hc4_heating_circ_mode": {
-        "name": "HK4 Heizmodus",
-        "state": {
-          "0": "Heizkurve",
-          "1": "Festwert"
-        }
-      },
-      "hc4_timemode": {
-        "name": "HK4 Funktion Zeitprogramm",
         "state": {
           "0": "Absenkung",
           "1": "Abschaltung"
@@ -600,24 +570,6 @@
       },
       "timeprogram_hc2_c": {
         "name": "HK2 Zeitprogramm C"
-      },
-      "timeprogram_hc3_a": {
-        "name": "HK3 Zeitprogramm A"
-      },
-      "timeprogram_hc3_b": {
-        "name": "HK3 Zeitprogramm B"
-      },
-      "timeprogram_hc3_c": {
-        "name": "HK3 Zeitprogramm C"
-      },
-      "timeprogram_hc4_a": {
-        "name": "HK4 Zeitprogramm A"
-      },
-      "timeprogram_hc4_b": {
-        "name": "HK4 Zeitprogramm B"
-      },
-      "timeprogram_hc4_c": {
-        "name": "HK4 Zeitprogramm C"
       },
       "water_inlet_temp": {
         "name": "Wasser Eintrittstemperatur"

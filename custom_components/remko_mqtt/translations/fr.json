@@ -61,8 +61,6 @@
         "hc0": "Circuit non mélangé (HC0)",
         "hc1": "Circuit de chauffage 1 (HC1)",
         "hc2": "Circuit de chauffage 2 (HC2)",
-        "hc3": "Circuit de chauffage 3 (HC3)",
-        "hc4": "Circuit de chauffage 4 (HC4)",
         "schedules": "Programmes horaires",
         "diagnostics": "Diagnostic"
       }
@@ -164,34 +162,6 @@
       },
       "hc2_timemode": {
         "name": "CC2 Fonction programme temporisé",
-        "state": {
-          "0": "Abaissement",
-          "1": "Désactivation"
-        }
-      },
-      "hc3_heating_circ_mode": {
-        "name": "CC3 Mode de chauffage",
-        "state": {
-          "0": "Courbe de chauffe",
-          "1": "Température fixe"
-        }
-      },
-      "hc3_timemode": {
-        "name": "CC3 Fonction programme temporisé",
-        "state": {
-          "0": "Abaissement",
-          "1": "Désactivation"
-        }
-      },
-      "hc4_heating_circ_mode": {
-        "name": "CC4 Mode de chauffage",
-        "state": {
-          "0": "Courbe de chauffe",
-          "1": "Température fixe"
-        }
-      },
-      "hc4_timemode": {
-        "name": "CC4 Fonction programme temporisé",
         "state": {
           "0": "Abaissement",
           "1": "Désactivation"
@@ -600,24 +570,6 @@
       },
       "timeprogram_hc2_c": {
         "name": "CC2 Programme horaire C"
-      },
-      "timeprogram_hc3_a": {
-        "name": "CC3 Programme horaire A"
-      },
-      "timeprogram_hc3_b": {
-        "name": "CC3 Programme horaire B"
-      },
-      "timeprogram_hc3_c": {
-        "name": "CC3 Programme horaire C"
-      },
-      "timeprogram_hc4_a": {
-        "name": "CC4 Programme horaire A"
-      },
-      "timeprogram_hc4_b": {
-        "name": "CC4 Programme horaire B"
-      },
-      "timeprogram_hc4_c": {
-        "name": "CC4 Programme horaire C"
       },
       "water_inlet_temp": {
         "name": "Température d’entrée eau"

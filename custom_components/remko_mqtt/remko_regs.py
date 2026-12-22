@@ -13,8 +13,6 @@ GROUP_BUFFER = "buffer"
 GROUP_HC0 = "hc0"
 GROUP_HC1 = "hc1"
 GROUP_HC2 = "hc2"
-GROUP_HC3 = "hc3"
-GROUP_HC4 = "hc4"
 GROUP_SCHEDULES = "schedules"
 GROUP_DIAGNOSTICS = "diagnostics"
 
@@ -100,21 +98,12 @@ REMKO_REGISTERS = [
     # The second mixed circuit must be enabled on the controller (2210 = 1).
 
 
-    # --- hc3 ---
-
-    ("hc3_timemode", ["2154", "select_input", "", 0, 1, "", False], ALL, {GROUP_HC3}),
-    # --- hc4 ---
-
-    ("hc4_timemode", ["2155", "select_input", "", 0, 1, "", False], ALL, {GROUP_HC4}),
     # --- shared / multi-group ---
     ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),
     ("room_climate", ["5148", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),
     # --- schedules ---
-    ("timeprogram_hc3_c", ["1077", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_dhw_a", ["1081", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_circ", ["1555", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
-    ("timeprogram_hc3_b", ["1558", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
-    ("timeprogram_hc3_a", ["1559", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_hc1_a", ["1784", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_hc0_a", ["1785", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_dhw_b", ["1939", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
@@ -123,9 +112,6 @@ REMKO_REGISTERS = [
     ("timeprogram_hc0_c", ["1942", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_hc1_b", ["1943", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_hc1_c", ["1944", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
-    ("timeprogram_hc4_a", ["2108", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
-    ("timeprogram_hc4_b", ["2110", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
-    ("timeprogram_hc4_c", ["2112", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_hc2_a", ["2194", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_hc2_b", ["2195", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
     ("timeprogram_hc2_c", ["2196", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),
