@@ -53,6 +53,22 @@ Debug messages are not yet fully implemented.
 - When enabling additional sensors, check yourself whether your heat pump can provide the data (for example, in case of a second heating circuit), as not all sensors necessarily deliver values
 - Only works with software versions 4.26+ (earlier version are not yet tested)
 
+## WKF and WSP heating circuits
+
+Select the corresponding HC0 through HC2 groups in the integration options. Enable controls only for installed circuits configured for heating. The integration checks the mode, but does not detect circuit installation, cooling-only settings or source-buffer overrides. All six are disabled by default.
+
+| Circuit | Heating mode | Fixed temperature |
+| --- | --- | --- |
+| Unmixed (HC0) | 1972 | 1975 (10–50 °C) |
+| Mixed 1 (HC1) | 1973 | 1974 (10–60 °C) |
+| Mixed 2 (HC2) | 2186 | 2187 (10–60 °C) |
+
+The minimum for HC1 changes from 20 °C to 10 °C to match firmware 4.29.37741 (parInfo.ini). The stored temperature is unchanged.
+
+The fixed temperature is unavailable until the pump reports Fixed temperature mode and a numeric setpoint. Heating curve leaves the stored setpoint unchanged. The integration polls the mode even if only the temperature control is enabled.
+
+**Upgrading WKF or WSP** The old heating circuit mode switch is removed. Enable the HC0 Heating mode select and update dashboards and automations. Use `select.select_option` with option `"0"` for Heating curve or `"1"` for Fixed temperature. The HC1 number keeps its current hc1_fixed_temp_req key. Older installations using fixed_temp_req must update references to that entity.
+
 # Contributing
 Contributions are welcome! If you'd like to contribute, feel free to pick up anything on the current [GitHub issues](https://github.com/Altrec/remko_mqtt-ha/issues) list!
 The naming, translation and grouping of registers can be improved, your input is appreciated. Most of it is in the [remko_regs.py](https://github.com/Altrec/remko_mqtt-ha/blob/master/custom_components/remko_mqtt/remko_regs.py)  

@@ -102,17 +102,23 @@
       }
     },
     "number": {
+      "dhw_water_temp_req": {
+        "name": "Żądana temp. wody"
+      },
+      "hc0_fixed_temp_req": {
+        "name": "OG0 Stała temperatura"
+      },
       "hc1_fixed_temp_req": {
-        "name": "Temp. stałej wartości"
+        "name": "OG1 Stała temperatura"
       },
       "hc1_heat_water_temp_req": {
         "name": "Żądana temp. wody grzewczej"
       },
+      "hc2_fixed_temp_req": {
+        "name": "OG2 Stała temperatura"
+      },
       "temp_adjust": {
         "name": "Chłodniej / cieplej"
-      },
-      "dhw_water_temp_req": {
-        "name": "Żądana temp. wody"
       }
     },
     "select": {
@@ -125,6 +131,48 @@
           "3": "Wył."
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "OG0 Tryb ogrzewania",
+        "state": {
+          "0": "Krzywa grzewcza",
+          "1": "Stała temperatura"
+        }
+      },
+      "hc0_timemode": {
+        "name": "Funkcja programu czasowego",
+        "state": {
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "OG1 Tryb ogrzewania",
+        "state": {
+          "0": "Krzywa grzewcza",
+          "1": "Stała temperatura"
+        }
+      },
+      "hc1_timemode": {
+        "name": "OG1 Funkcja programu czasowego",
+        "state": {
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "OG2 Tryb ogrzewania",
+        "state": {
+          "0": "Krzywa grzewcza",
+          "1": "Stała temperatura"
+        }
+      },
+      "hc2_timemode": {
+        "name": "OG2 Funkcja programu czasowego",
+        "state": {
+          "0": "Obniżenie",
+          "1": "Wyłączenie"
+        }
+      },
       "main_mode": {
         "name": "Tryb klimatu pomieszczenia",
         "state": {
@@ -133,13 +181,6 @@
           "2": "Ogrzewanie",
           "3": "Czuwanie",
           "4": "Chłodzenie"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Funkcja programu czasowego",
-        "state": {
-          "0": "Obniżenie",
-          "1": "Wyłączenie"
         }
       },
       "user_profile": {
@@ -535,6 +576,11 @@
       "party_mode": {
         "name": "Tryb imprezowy"
       }
+    }
+  },
+  "exceptions": {
+    "fixed_mode_required": {
+      "message": "Najpierw wybierz tryb stałej temperatury dla tego obiegu."
     }
   }
 }

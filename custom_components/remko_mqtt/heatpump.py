@@ -13,6 +13,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
 
+from . import remko_regs
 from .const import CONF_FREQ, CONF_ID, CONF_MODEL, CONF_MQTT_NODE, DOMAIN
 from .remko_regs import FIELD_FACTOR, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
 from .timeprogram_converter import RemkoTimeProgramConverter
@@ -145,6 +146,14 @@ class HeatPump:
         for entry in entries:
             if not entry.disabled:
                 state_obj = hass.states.get(entry.entity_id)
+                # Unavailable numbers lack remko_code. Poll both registers even
+                # when the corresponding mode select is disabled.
+                name = entry.unique_id.removeprefix(f"{self.id}_")
+                condition = remko_regs.NUMBER_CONDITIONS.get(name)
+                if condition and name in self._remko_reg:
+                    current_active_regs.append(int(self._remko_reg[name][FIELD_REGID]))
+                    current_active_regs.append(int(condition[0]))
+                    continue
                 if state_obj:
                     remko_code = state_obj.attributes.get("remko_code")
                     if remko_code is not None:

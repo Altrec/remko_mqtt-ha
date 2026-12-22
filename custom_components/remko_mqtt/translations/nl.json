@@ -102,17 +102,23 @@
       }
     },
     "number": {
+      "dhw_water_temp_req": {
+        "name": "Gewenste watertemp."
+      },
+      "hc0_fixed_temp_req": {
+        "name": "VK0 Vaste temperatuur"
+      },
       "hc1_fixed_temp_req": {
-        "name": "Vaste waarde temp."
+        "name": "VK1 Vaste temperatuur"
       },
       "hc1_heat_water_temp_req": {
         "name": "Gewenste verwarmingswatertemp."
       },
+      "hc2_fixed_temp_req": {
+        "name": "VK2 Vaste temperatuur"
+      },
       "temp_adjust": {
         "name": "Kouder / Warmer"
-      },
-      "dhw_water_temp_req": {
-        "name": "Gewenste watertemp."
       }
     },
     "select": {
@@ -125,6 +131,48 @@
           "3": "Uit"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "VK0 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
+      "hc0_timemode": {
+        "name": "Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "VK1 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
+      "hc1_timemode": {
+        "name": "VK1 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "VK2 Verwarmingsmodus",
+        "state": {
+          "0": "Stooklijn",
+          "1": "Vaste temperatuur"
+        }
+      },
+      "hc2_timemode": {
+        "name": "VK2 Functie Tijdsprogramma",
+        "state": {
+          "0": "Verlaging",
+          "1": "Uitschakeling"
+        }
+      },
       "main_mode": {
         "name": "Ruimteklimaat-Modus",
         "state": {
@@ -133,13 +181,6 @@
           "2": "Verwarmen",
           "3": "Stand-by",
           "4": "Koelen"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Functie Tijdsprogramma",
-        "state": {
-          "0": "Verlaging",
-          "1": "Uitschakeling"
         }
       },
       "user_profile": {
@@ -535,6 +576,11 @@
       "party_mode": {
         "name": "Partymodus"
       }
+    }
+  },
+  "exceptions": {
+    "fixed_mode_required": {
+      "message": "Kies eerst Vaste temperatuur voor deze kring."
     }
   }
 }
