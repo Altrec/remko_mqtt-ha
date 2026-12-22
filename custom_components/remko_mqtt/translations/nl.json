@@ -371,10 +371,10 @@
         "name": "Verw. watertemp (act. waarde)"
       },
       "heating_flow_rate": {
-        "name": "Actueel debiet"
+        "name": "Cv-waterdebiet"
       },
       "hc0_flow_temp": {
-        "name": "Vertrektemp."
+        "name": "Aanvoertemperatuur cv-water"
       },
       "hp_mode": {
         "name": "Warmtepomp modus",
@@ -384,7 +384,7 @@
         }
       },
       "hp_return_temp": {
-        "name": "Retourtemp."
+        "name": "Retourtemperatuur cv-water"
       },
       "hp_state": {
         "name": "Warmtepomp status",
@@ -473,7 +473,7 @@
         "name": "Toerental pomp sec. rel."
       },
       "source_flow_rate": {
-        "name": "Actueel debiet"
+        "name": "Brondebiet"
       },
       "source_inlet_temp": {
         "name": "Ingangstemperatuur bron"

@@ -371,10 +371,10 @@
         "name": "Temp. wody grzewczej (rzeczywista)"
       },
       "heating_flow_rate": {
-        "name": "Rzeczywiste natężenie przepływu"
+        "name": "Przepływ wody grzewczej"
       },
       "hc0_flow_temp": {
-        "name": "Temp. zasilania"
+        "name": "Temperatura wody grzewczej na zasilaniu"
       },
       "hp_mode": {
         "name": "Tryb pompy ciepła",
@@ -384,7 +384,7 @@
         }
       },
       "hp_return_temp": {
-        "name": "Temp. powrotu"
+        "name": "Temperatura wody grzewczej na powrocie"
       },
       "hp_state": {
         "name": "Status pompy ciepła",
@@ -473,7 +473,7 @@
         "name": "Prędkość pompy wtór. wzgl."
       },
       "source_flow_rate": {
-        "name": "Rzeczywiste natężenie przepływu"
+        "name": "Przepływ po stronie dolnego źródła"
       },
       "source_inlet_temp": {
         "name": "Temperatura wlotu źródła"
