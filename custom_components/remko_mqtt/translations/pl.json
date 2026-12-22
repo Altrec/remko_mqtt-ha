@@ -61,8 +61,6 @@
         "hc0": "Obieg bez mieszacza (HC0)",
         "hc1": "Obieg grzewczy 1 (HC1)",
         "hc2": "Obieg grzewczy 2 (HC2)",
-        "hc3": "Obieg grzewczy 3 (HC3)",
-        "hc4": "Obieg grzewczy 4 (HC4)",
         "schedules": "Harmonogramy czasowe",
         "diagnostics": "Diagnostyka"
       }
@@ -164,34 +162,6 @@
       },
       "hc2_timemode": {
         "name": "OG2 Funkcja programu czasowego",
-        "state": {
-          "0": "Obniżenie",
-          "1": "Wyłączenie"
-        }
-      },
-      "hc3_heating_circ_mode": {
-        "name": "OG3 Tryb ogrzewania",
-        "state": {
-          "0": "Krzywa grzewcza",
-          "1": "Stała temperatura"
-        }
-      },
-      "hc3_timemode": {
-        "name": "OG3 Funkcja programu czasowego",
-        "state": {
-          "0": "Obniżenie",
-          "1": "Wyłączenie"
-        }
-      },
-      "hc4_heating_circ_mode": {
-        "name": "OG4 Tryb ogrzewania",
-        "state": {
-          "0": "Krzywa grzewcza",
-          "1": "Stała temperatura"
-        }
-      },
-      "hc4_timemode": {
-        "name": "OG4 Funkcja programu czasowego",
         "state": {
           "0": "Obniżenie",
           "1": "Wyłączenie"

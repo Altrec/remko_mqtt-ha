@@ -61,8 +61,6 @@
         "hc0": "Ongemengde groep (HC0)",
         "hc1": "Verwarmingsgroep 1 (HC1)",
         "hc2": "Verwarmingsgroep 2 (HC2)",
-        "hc3": "Verwarmingsgroep 3 (HC3)",
-        "hc4": "Verwarmingsgroep 4 (HC4)",
         "schedules": "Tijdprogramma's",
         "diagnostics": "Diagnose"
       }
@@ -164,34 +162,6 @@
       },
       "hc2_timemode": {
         "name": "VK2 Functie Tijdsprogramma",
-        "state": {
-          "0": "Verlaging",
-          "1": "Uitschakeling"
-        }
-      },
-      "hc3_heating_circ_mode": {
-        "name": "VK3 Verwarmingsmodus",
-        "state": {
-          "0": "Stooklijn",
-          "1": "Vaste temperatuur"
-        }
-      },
-      "hc3_timemode": {
-        "name": "VK3 Functie Tijdsprogramma",
-        "state": {
-          "0": "Verlaging",
-          "1": "Uitschakeling"
-        }
-      },
-      "hc4_heating_circ_mode": {
-        "name": "VK4 Verwarmingsmodus",
-        "state": {
-          "0": "Stooklijn",
-          "1": "Vaste temperatuur"
-        }
-      },
-      "hc4_timemode": {
-        "name": "VK4 Functie Tijdsprogramma",
         "state": {
           "0": "Verlaging",
           "1": "Uitschakeling"

@@ -61,8 +61,6 @@
         "hc0": "Unmixed Circuit (HC0)",
         "hc1": "Heating Circuit 1 (HC1)",
         "hc2": "Heating Circuit 2 (HC2)",
-        "hc3": "Heating Circuit 3 (HC3)",
-        "hc4": "Heating Circuit 4 (HC4)",
         "schedules": "Time programs (Schedules)",
         "diagnostics": "Diagnostics"
       }
@@ -164,34 +162,6 @@
       },
       "hc2_timemode": {
         "name": "HC2 Timeprogram function",
-        "state": {
-          "0": "Reduction",
-          "1": "Deactivation"
-        }
-      },
-      "hc3_heating_circ_mode": {
-        "name": "HC3 Heating mode",
-        "state": {
-          "0": "Heating curve",
-          "1": "Fixed temperature"
-        }
-      },
-      "hc3_timemode": {
-        "name": "HC3 Timeprogram function",
-        "state": {
-          "0": "Reduction",
-          "1": "Deactivation"
-        }
-      },
-      "hc4_heating_circ_mode": {
-        "name": "HC4 Heating mode",
-        "state": {
-          "0": "Heating curve",
-          "1": "Fixed temperature"
-        }
-      },
-      "hc4_timemode": {
-        "name": "HC4 Timeprogram function",
         "state": {
           "0": "Reduction",
           "1": "Deactivation"

@@ -13,8 +13,6 @@ GROUP_BUFFER = "buffer"
 GROUP_HC0 = "hc0"
 GROUP_HC1 = "hc1"
 GROUP_HC2 = "hc2"
-GROUP_HC3 = "hc3"
-GROUP_HC4 = "hc4"
 GROUP_SCHEDULES = "schedules"
 GROUP_DIAGNOSTICS = "diagnostics"
 
@@ -97,10 +95,6 @@ REMKO_REGISTERS = [
     # --- hc2 ---
     # The second mixed circuit must be enabled on the controller (2210 = 1).
 
-
-    # --- hc3 ---
-
-    # --- hc4 ---
 
     # --- shared / multi-group ---
     ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),

@@ -61,8 +61,6 @@
         "hc0": "Circuito non miscelato (HC0)",
         "hc1": "Circuito di riscaldamento 1 (HC1)",
         "hc2": "Circuito di riscaldamento 2 (HC2)",
-        "hc3": "Circuito di riscaldamento 3 (HC3)",
-        "hc4": "Circuito di riscaldamento 4 (HC4)",
         "schedules": "Programmi orari",
         "diagnostics": "Diagnostica"
       }
@@ -164,34 +162,6 @@
       },
       "hc2_timemode": {
         "name": "CR2 Funzione prog. Orario",
-        "state": {
-          "0": "Attenuazione",
-          "1": "Disattivazione"
-        }
-      },
-      "hc3_heating_circ_mode": {
-        "name": "CR3 Modalità di riscaldamento",
-        "state": {
-          "0": "Curva di riscaldamento",
-          "1": "Temperatura fissa"
-        }
-      },
-      "hc3_timemode": {
-        "name": "CR3 Funzione prog. Orario",
-        "state": {
-          "0": "Attenuazione",
-          "1": "Disattivazione"
-        }
-      },
-      "hc4_heating_circ_mode": {
-        "name": "CR4 Modalità di riscaldamento",
-        "state": {
-          "0": "Curva di riscaldamento",
-          "1": "Temperatura fissa"
-        }
-      },
-      "hc4_timemode": {
-        "name": "CR4 Funzione prog. Orario",
         "state": {
           "0": "Attenuazione",
           "1": "Disattivazione"
