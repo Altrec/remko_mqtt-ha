@@ -371,10 +371,10 @@
         "name": "Heizwasser Ist-Temp."
       },
       "heating_flow_rate": {
-        "name": "Ist-Volumenstrom"
+        "name": "Heizwasservolumenstrom"
       },
       "hc0_flow_temp": {
-        "name": "Vorlauftemp."
+        "name": "Heizwasser-Vorlauftemperatur"
       },
       "hp_mode": {
         "name": "Wärmepumpenmodus",
@@ -384,7 +384,7 @@
         }
       },
       "hp_return_temp": {
-        "name": "Rücklauftemp."
+        "name": "Heizwasser-Rücklauftemperatur"
       },
       "hp_state": {
         "name": "Wärmepumpe Status",
@@ -473,7 +473,7 @@
         "name": "Pumpendrehz. sek. rel."
       },
       "source_flow_rate": {
-        "name": "Ist-Volumenstrom"
+        "name": "Volumenstrom der Wärmequelle"
       },
       "source_inlet_temp": {
         "name": "Eintrittstemperatur Quelle"

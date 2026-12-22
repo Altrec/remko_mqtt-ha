@@ -371,10 +371,10 @@
         "name": "Heating water temp. (actual)"
       },
       "heating_flow_rate": {
-        "name": "Actual flow rate"
+        "name": "Heating water flow rate"
       },
       "hc0_flow_temp": {
-        "name": "Flow temp."
+        "name": "Heating water flow temperature"
       },
       "hp_mode": {
         "name": "Heat pump mode",
@@ -384,7 +384,7 @@
         }
       },
       "hp_return_temp": {
-        "name": "Return temp."
+        "name": "Heating water return temperature"
       },
       "hp_state": {
         "name": "Heat pump status",
@@ -473,7 +473,7 @@
         "name": "Pump speed sec. rel."
       },
       "source_flow_rate": {
-        "name": "Actual flow rate"
+        "name": "Source flow rate"
       },
       "source_inlet_temp": {
         "name": "Inlet temperature source"

@@ -371,10 +371,10 @@
         "name": "Temp. eau chaude (Val. réelle)"
       },
       "heating_flow_rate": {
-        "name": "Débit volumique réel"
+        "name": "Débit d’eau de chauffage"
       },
       "hc0_flow_temp": {
-        "name": "Temp. aller"
+        "name": "Température de départ de l’eau de chauffage"
       },
       "hp_mode": {
         "name": "Mode de la thermopompe",
@@ -384,7 +384,7 @@
         }
       },
       "hp_return_temp": {
-        "name": "Temp. retour"
+        "name": "Température de retour de l’eau de chauffage"
       },
       "hp_state": {
         "name": "Statut thermopompe",
@@ -473,7 +473,7 @@
         "name": "Vitesse pompe sec. rel."
       },
       "source_flow_rate": {
-        "name": "Débit volumique réel"
+        "name": "Débit côté source"
       },
       "source_inlet_temp": {
         "name": "Temp. d’entrée saumure"

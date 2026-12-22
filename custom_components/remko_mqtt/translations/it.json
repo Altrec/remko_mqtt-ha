@@ -371,10 +371,10 @@
         "name": "Temp. Produzione"
       },
       "heating_flow_rate": {
-        "name": "Portata acqua PDC"
+        "name": "Portata dell’acqua di riscaldamento"
       },
       "hc0_flow_temp": {
-        "name": "Temp. mandata"
+        "name": "Temperatura di mandata dell’acqua di riscaldamento"
       },
       "hp_mode": {
         "name": "Modalità pompa di calore",
@@ -384,7 +384,7 @@
         }
       },
       "hp_return_temp": {
-        "name": "Temp. ritorno"
+        "name": "Temperatura di ritorno dell’acqua di riscaldamento"
       },
       "hp_state": {
         "name": "Stato pompa di calore",
@@ -473,7 +473,7 @@
         "name": "N. giri pompa sec. rel."
       },
       "source_flow_rate": {
-        "name": "Portata acqua PDC"
+        "name": "Portata lato sorgente"
       },
       "source_inlet_temp": {
         "name": "Temperatura ingresso sorgente"
