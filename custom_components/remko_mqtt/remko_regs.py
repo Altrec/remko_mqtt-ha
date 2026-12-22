@@ -40,6 +40,8 @@ REMKO_REGISTERS = [
     ("out_temp", ["5032", "sensor_temp", "ºC", "", "", "", True], ALL, {GROUP_CORE}),
     ("hp_state", ["5049", "sensor_mode", "", "", "", "", False], ALL, {GROUP_CORE}),
     ("damped_out_temp", ["5056", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_CORE}),
+    # Heat pump measurements and operating status
+
     # --- dhw ---
     ("dhw_opmode", ["1079", "select_input", "", 0, 16, "", False], ALL, {GROUP_DHW}),
     ("dhw_water_temp_req", ["1082", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False], ALL, {GROUP_DHW}),
