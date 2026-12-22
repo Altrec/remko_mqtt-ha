@@ -364,11 +364,11 @@
           "1": "Ręczny"
         }
       },
-      "hc1_heating_actual_temp": {
-        "name": "Temp. wody grzewczej (rzeczywista)"
-      },
       "heat_water_temp_req": {
         "name": "Żądana temperatura wody grzewczej"
+      },
+      "heating_actual_temp": {
+        "name": "Temp. wody grzewczej (rzeczywista)"
       },
       "heating_flow_rate": {
         "name": "Rzeczywiste natężenie przepływu"

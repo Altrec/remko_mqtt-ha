@@ -364,11 +364,11 @@
           "1": "Manuale"
         }
       },
-      "hc1_heating_actual_temp": {
-        "name": "Temp. Produzione"
-      },
       "heat_water_temp_req": {
         "name": "Temperatura richiesta acqua di riscaldamento"
+      },
+      "heating_actual_temp": {
+        "name": "Temp. Produzione"
       },
       "heating_flow_rate": {
         "name": "Portata acqua PDC"

@@ -364,11 +364,11 @@
           "1": "Handmatig"
         }
       },
-      "hc1_heating_actual_temp": {
-        "name": "Verw. watertemp (act. waarde)"
-      },
       "heat_water_temp_req": {
         "name": "CV-water doeltemperatuur"
+      },
+      "heating_actual_temp": {
+        "name": "Verw. watertemp (act. waarde)"
       },
       "heating_flow_rate": {
         "name": "Actueel debiet"

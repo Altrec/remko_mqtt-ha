@@ -364,11 +364,11 @@
           "1": "Manuell"
         }
       },
-      "hc1_heating_actual_temp": {
-        "name": "Heizwasser Ist-Temp."
-      },
       "heat_water_temp_req": {
         "name": "Heizwasser-Solltemperatur"
+      },
+      "heating_actual_temp": {
+        "name": "Heizwasser Ist-Temp."
       },
       "heating_flow_rate": {
         "name": "Ist-Volumenstrom"

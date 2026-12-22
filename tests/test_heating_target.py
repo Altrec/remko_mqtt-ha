@@ -1,4 +1,4 @@
-"""Verify the heating water target and its registry migration offline."""
+"""Verify the heating water sensors and registry migrations offline."""
 
 import json
 from pathlib import Path
@@ -15,6 +15,8 @@ from custom_components.remko_mqtt.remko_regs import ALL, GROUP_HC0, GROUP_HC1
 KEY = "heat_water_temp_req"
 UID = "pump_" + KEY
 GROUPED_UID = "pump_hc1_" + KEY
+ACTUAL = "pump_heating_actual_temp"
+GROUPED_ACTUAL = "pump_hc1_heating_actual_temp"
 
 
 def entry_for(model, groups):
@@ -32,7 +34,7 @@ class HeatingTargetTests(IsolatedAsyncioTestCase):
     """Check core discovery and upgrade safety for both families."""
 
     async def test_core_sensor(self):
-        """Create one read-only sensor regardless of selected circuits."""
+        """Create both read-only sensors regardless of selected circuits."""
         for model in ALL:
             for groups in ([], [GROUP_HC0], [GROUP_HC1], [GROUP_HC0, GROUP_HC1]):
                 with self.subTest(model=model, groups=groups):
@@ -43,7 +45,9 @@ class HeatingTargetTests(IsolatedAsyncioTestCase):
                     controls, readings = [], []
                     await number.async_setup_entry(hass, entry, controls.extend)
                     await sensor.async_setup_entry(hass, entry, readings.extend)
-                    self.assertFalse(any(c._reg_id == "5085" for c in controls))
+                    self.assertFalse(
+                        any(c._reg_id in {"5085", "5190"} for c in controls)
+                    )
                     (target,) = [s for s in readings if s._reg_id == "5085"]
                     self.assertEqual(target._attr_unique_id, UID)
                     self.assertFalse(target._attr_entity_registry_enabled_default)
@@ -51,6 +55,14 @@ class HeatingTargetTests(IsolatedAsyncioTestCase):
                     await target.async_update()
                     self.assertEqual(target.state, 10.0)
                     expected = integration._expected_unique_ids(entry)
+                    (actual,) = [s for s in readings if s._reg_id == "5190"]
+                    self.assertEqual(actual._attr_unique_id, ACTUAL)
+                    self.assertTrue(actual._attr_entity_registry_enabled_default)
+                    pump._update_hpstate("5190", "00B9")
+                    await actual.async_update()
+                    self.assertEqual(actual.state, 18.5)
+                    self.assertIn(ACTUAL, expected)
+                    self.assertNotIn(GROUPED_ACTUAL, expected)
                     self.assertIn(UID, expected)
                     self.assertNotIn(GROUPED_UID, expected)
 
@@ -61,6 +73,8 @@ class HeatingTargetTests(IsolatedAsyncioTestCase):
             self.assertTrue(entities["sensor"][KEY]["name"])
             self.assertNotIn("hc1_" + KEY, entities["number"])
             self.assertNotIn(KEY, entities["number"])
+            self.assertTrue(entities["sensor"]["heating_actual_temp"]["name"])
+            self.assertNotIn("hc1_heating_actual_temp", entities["sensor"])
 
     def setUp(self):
         """Provide a registry scoped by domain, platform and unique ID."""
@@ -85,14 +99,18 @@ class HeatingTargetTests(IsolatedAsyncioTestCase):
         self.registry.async_get.side_effect = self.rows.get
         self.registry.async_remove.side_effect = self.rows.pop
         self.registry.async_get_or_create.side_effect = self.create_sensor
-        self.registry.async_update_entity.side_effect = (
-            lambda entity_id, **updates: vars(self.rows[entity_id]).update(updates)
-        )
+        self.registry.async_update_entity.side_effect = self.update_entity
         self.er = self.enterContext(patch.object(integration, "er"))
         self.er.async_get.return_value = self.registry
         self.er.async_entries_for_config_entry.side_effect = lambda registry, owner: [
             r for r in self.rows.values() if r.config_entry_id == owner
         ]
+
+    def update_entity(self, entity_id, **updates):
+        """Apply unique ID changes without renaming the entity."""
+        if "new_unique_id" in updates:
+            updates["unique_id"] = updates.pop("new_unique_id")
+        vars(self.rows[entity_id]).update(updates)
 
     def add(self, entity_id, uid, owner="test", **fields):
         """Insert a registry record."""
@@ -138,7 +156,7 @@ class HeatingTargetTests(IsolatedAsyncioTestCase):
                         self.assertTrue(
                             await integration.async_migrate_entry(self.hass, entry)
                         )
-                    self.assertEqual(entry.minor_version, 2)
+                    self.assertEqual(entry.minor_version, 3)
                     await integration._async_prune_stale_entities(
                         self.hass, entry, integration._expected_unique_ids(entry)
                     )
@@ -191,4 +209,54 @@ class HeatingTargetTests(IsolatedAsyncioTestCase):
         self.add("sensor.other", UID, "other")
         with self.assertRaises(ValueError):
             integration._migrate_heating_target(self.hass, entry_for("WSP", []))
+        self.registry.async_remove.assert_not_called()
+
+    async def test_actual_upgrade(self):
+        """Handle direct and draft upgrades before pruning, including retries."""
+        for model in ALL:
+            for minor in (1, 2):
+                for groups in ([], [GROUP_HC1]):
+                    self.rows.clear()
+                    entry = entry_for(model, groups)
+                    entry.minor_version = minor
+                    row = self.add(
+                        "sensor.custom", GROUPED_ACTUAL, name="Keep", disabled_by="user"
+                    )
+                    self.add("sensor.target", UID)
+                    for _ in range(2):
+                        await integration.async_migrate_entry(self.hass, entry)
+                        await integration._async_prune_stale_entities(
+                            self.hass, entry, integration._expected_unique_ids(entry)
+                        )
+                    self.assertEqual(entry.minor_version, 3)
+                    self.assertIs(self.rows["sensor.custom"], row)
+                    self.assertEqual(row.unique_id, ACTUAL)
+                    self.assertEqual((row.name, row.disabled_by), ("Keep", "user"))
+                    self.assertIn("sensor.target", self.rows)
+
+    async def test_actual_duplicate(self):
+        """Prefer the original sensor if both names exist in this entry."""
+        entry = entry_for("WKF", [])
+        self.add("sensor.original", ACTUAL, name="Keep")
+        self.add("sensor.grouped", GROUPED_ACTUAL)
+        await integration.async_migrate_entry(self.hass, entry)
+        await integration._async_prune_stale_entities(
+            self.hass, entry, integration._expected_unique_ids(entry)
+        )
+        self.assertEqual(set(self.rows), {"sensor.original"})
+        self.registry.async_update_entity.assert_not_called()
+
+    async def test_actual_ownership(self):
+        """Leave foreign sensors alone and keep a failed upgrade retryable."""
+        entry = entry_for("WSP", [])
+        entry.minor_version = 2
+        row = self.add("sensor.grouped", GROUPED_ACTUAL, "other")
+        integration._migrate_heating_actual(self.hass, entry)
+        self.registry.async_update_entity.assert_not_called()
+        row.config_entry_id = entry.entry_id
+        self.add("sensor.original", ACTUAL, "other")
+        with self.assertRaises(ValueError):
+            await integration.async_migrate_entry(self.hass, entry)
+        self.assertEqual(entry.minor_version, 2)
+        self.assertEqual(row.unique_id, GROUPED_ACTUAL)
         self.registry.async_remove.assert_not_called()

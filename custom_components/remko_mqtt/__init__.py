@@ -148,6 +148,31 @@ def _migrate_heating_target(hass: HomeAssistant, entry: ConfigEntry) -> None:
         registry.async_remove(number.entity_id)
 
 
+def _migrate_heating_actual(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Restore the original sensor key before HC1 registry pruning."""
+    registry = er.async_get(hass)
+    prefix = _entry_key(entry)
+    old_id = registry.async_get_entity_id(
+        "sensor", DOMAIN, f"{prefix}_hc1_heating_actual_temp"
+    )
+    if not old_id:
+        return
+    source = registry.async_get(old_id)
+    if not source or source.config_entry_id != entry.entry_id:
+        return
+
+    unique_id = f"{prefix}_heating_actual_temp"
+    existing_id = registry.async_get_entity_id("sensor", DOMAIN, unique_id)
+    if existing_id:
+        existing = registry.async_get(existing_id)
+        if not existing or existing.config_entry_id != entry.entry_id:
+            raise ValueError(f"Conflicting registry entry for {existing_id}")
+        # Keep the original sensor. Normal pruning removes the HC1 duplicate.
+        return
+
+    registry.async_update_entity(old_id, new_unique_id=unique_id)
+
+
 async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
     """Migrate configuration entry if needed."""
     if config_entry.version != ENTITY_VER:
@@ -175,9 +200,11 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
 
         hass.config_entries.async_update_entry(config_entry, version=ENTITY_VER)
 
-    if config_entry.version == ENTITY_VER and config_entry.minor_version < 2:
-        _migrate_heating_target(hass, config_entry)
-        hass.config_entries.async_update_entry(config_entry, minor_version=2)
+    if config_entry.version == ENTITY_VER and config_entry.minor_version < 3:
+        if config_entry.minor_version < 2:
+            _migrate_heating_target(hass, config_entry)
+        _migrate_heating_actual(hass, config_entry)
+        hass.config_entries.async_update_entry(config_entry, minor_version=3)
     return True
 
 

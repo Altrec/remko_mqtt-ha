@@ -364,11 +364,11 @@
           "1": "Manual"
         }
       },
-      "hc1_heating_actual_temp": {
-        "name": "Heating water temp. (actual)"
-      },
       "heat_water_temp_req": {
         "name": "Heating water target temperature"
+      },
+      "heating_actual_temp": {
+        "name": "Heating water temp. (actual)"
       },
       "heating_flow_rate": {
         "name": "Actual flow rate"

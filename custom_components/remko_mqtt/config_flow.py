@@ -61,7 +61,7 @@ class DomainConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Component config flow."""
 
     VERSION = ENTITY_VER
-    MINOR_VERSION = 2
+    MINOR_VERSION = 3
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None):
         """Handle initial step."""
