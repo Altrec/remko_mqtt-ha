@@ -50,7 +50,7 @@ class TestHC2(IsolatedAsyncioTestCase):
                     pump, entities = await self._discover(model, groups)
                     self.assertTrue(HC2.keys().isdisjoint(entities))
                     self.assertTrue(set(HC2.values()).isdisjoint(pump._reg_name))
-                    self.assertEqual("mixed_temp" in entities, bool(groups))
+                    self.assertIn("mixed_temp", entities)
 
     async def test_temperature_entities(self):
         for model in (WSP, WKF):

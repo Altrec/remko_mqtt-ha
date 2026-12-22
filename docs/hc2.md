@@ -15,7 +15,8 @@ disabled by default. Selecting HC2 does not configure the heat pump.
 Smart-Control 4.29.37741 shows the HC2 menu when register 2210 is 1.
 The controller calculates the actual circuit temperature by averaging internal
 flow and return signals. The integration reads that result directly from 5775.
-HC0, HC1 and HC2 share a single mixed outside temperature sensor (5055).
+Core provides one weighted outdoor temperature sensor (5055, Mixed temp.)
+regardless of which heating circuits are selected. It is disabled by default.
 
 Thanks to [Joris (@jorismocking)](https://github.com/Altrec/remko_mqtt-ha/issues/41#issuecomment-7675912960)
 for identifying the HC2 registers in issue #41.
