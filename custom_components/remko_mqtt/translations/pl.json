@@ -370,6 +370,18 @@
       "hc1_heating_actual_temp": {
         "name": "Temp. wody grzewczej (rzeczywista)"
       },
+      "hc2_actual_temp": {
+        "name": "OG2 Temperatura rzeczywista"
+      },
+      "hc2_flow_temp": {
+        "name": "OG2 Temp. zasilania"
+      },
+      "hc2_return_temp": {
+        "name": "OG2 Temp. powrotu"
+      },
+      "hc2_target_temp": {
+        "name": "OG2 Temperatura docelowa"
+      },
       "heating_flow_rate": {
         "name": "Rzeczywiste natężenie przepływu"
       },

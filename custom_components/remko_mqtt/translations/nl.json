@@ -370,6 +370,18 @@
       "hc1_heating_actual_temp": {
         "name": "Verw. watertemp (act. waarde)"
       },
+      "hc2_actual_temp": {
+        "name": "VK2 Werkelijke temperatuur"
+      },
+      "hc2_flow_temp": {
+        "name": "VK2 Aanvoertemp."
+      },
+      "hc2_return_temp": {
+        "name": "VK2 Retourtemp."
+      },
+      "hc2_target_temp": {
+        "name": "VK2 Doeltemperatuur"
+      },
       "heating_flow_rate": {
         "name": "Actueel debiet"
       },

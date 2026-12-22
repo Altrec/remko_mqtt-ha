@@ -39,6 +39,7 @@ REMKO_REGISTERS = [
     ("opmode", ["5001", "sensor_mode", "", "", "", "", True], ALL, {GROUP_CORE}),
     ("out_temp", ["5032", "sensor_temp", "ºC", "", "", "", True], ALL, {GROUP_CORE}),
     ("hp_state", ["5049", "sensor_mode", "", "", "", "", False], ALL, {GROUP_CORE}),
+    ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_CORE}),
     ("damped_out_temp", ["5056", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_CORE}),
     # --- dhw ---
     ("dhw_opmode", ["1079", "select_input", "", 0, 16, "", False], ALL, {GROUP_DHW}),
@@ -91,8 +92,14 @@ REMKO_REGISTERS = [
     ("hc1_hvac_mode", ["5711", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_setpoint_offset", ["5718", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_pump_demand", ["5799", "binary_sensor", "", "", "", "", False], ALL, {GROUP_HC1}),
+    # --- hc2 ---
+
+    ("hc2_return_temp", ["5256", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC2}),
+    ("hc2_target_temp", ["5774", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC2}),
+    ("hc2_actual_temp", ["5775", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC2}),
+    ("hc2_flow_temp", ["5784", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC2}),
+
     # --- shared / multi-group ---
-    ("mixed_temp", ["5055", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),
     ("room_climate", ["5148", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC0, GROUP_HC1}),
     # --- schedules ---
     ("timeprogram_dhw_a", ["1081", "timeprogram", "", "", "", "", False], ALL, {GROUP_SCHEDULES}),

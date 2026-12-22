@@ -370,6 +370,18 @@
       "hc1_heating_actual_temp": {
         "name": "Heizwasser Ist-Temp."
       },
+      "hc2_actual_temp": {
+        "name": "HK2 Ist-Temperatur"
+      },
+      "hc2_flow_temp": {
+        "name": "HK2 Vorlauftemp."
+      },
+      "hc2_return_temp": {
+        "name": "HK2 Rücklauftemp."
+      },
+      "hc2_target_temp": {
+        "name": "HK2 Soll-Temperatur"
+      },
       "heating_flow_rate": {
         "name": "Ist-Volumenstrom"
       },

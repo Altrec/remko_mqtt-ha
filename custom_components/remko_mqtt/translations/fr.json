@@ -370,6 +370,18 @@
       "hc1_heating_actual_temp": {
         "name": "Temp. eau chaude (Val. réelle)"
       },
+      "hc2_actual_temp": {
+        "name": "CC2 Température réelle"
+      },
+      "hc2_flow_temp": {
+        "name": "CC2 Temp. départ"
+      },
+      "hc2_return_temp": {
+        "name": "CC2 Temp. retour"
+      },
+      "hc2_target_temp": {
+        "name": "CC2 Température cible"
+      },
       "heating_flow_rate": {
         "name": "Débit volumique réel"
       },
