@@ -333,7 +333,7 @@
         "name": "CR1 Temp. ritorno"
       },
       "room_climate": {
-        "name": "CR1 Clima ambiente",
+        "name": "Clima ambiente",
         "state": {
           "0": "Sconosciuto",
           "1": "Auto",

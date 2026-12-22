@@ -333,7 +333,7 @@
         "name": "CC1 Temp. retour"
       },
       "room_climate": {
-        "name": "CC1 Climat ambiant",
+        "name": "Climat ambiant",
         "state": {
           "0": "Inconnu",
           "1": "Auto",

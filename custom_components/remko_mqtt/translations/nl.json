@@ -333,7 +333,7 @@
         "name": "VK1 Retourtemp."
       },
       "room_climate": {
-        "name": "VK1 Ruimteklimaat",
+        "name": "Ruimteklimaat",
         "state": {
           "0": "Onbekend",
           "1": "Auto",

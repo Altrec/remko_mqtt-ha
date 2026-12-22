@@ -333,7 +333,7 @@
         "name": "HK1 Rücklauftemp."
       },
       "room_climate": {
-        "name": "HK1 Raumklima",
+        "name": "Raumklima",
         "state": {
           "0": "Unbekannt",
           "1": "Auto",

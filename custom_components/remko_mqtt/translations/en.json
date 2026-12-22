@@ -333,7 +333,7 @@
         "name": "HC1 Return temp."
       },
       "room_climate": {
-        "name": "HC1 Room climate",
+        "name": "Room climate",
         "state": {
           "0": "Unknown",
           "1": "Auto",

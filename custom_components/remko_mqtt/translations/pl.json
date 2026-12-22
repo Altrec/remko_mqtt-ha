@@ -333,7 +333,7 @@
         "name": "OG1 Temp. powrotu"
       },
       "room_climate": {
-        "name": "OG1 Klimat pomieszczenia",
+        "name": "Klimat pomieszczenia",
         "state": {
           "0": "Nieznany",
           "1": "Auto",
