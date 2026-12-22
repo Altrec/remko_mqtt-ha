@@ -219,6 +219,7 @@ class HeatPumpSensor(SensorEntity):
                 "circulation_demand": 3,
                 "dhw_hygiene_mode": 3,
                 "energy_provider_signal": 2,
+                "hc0_op_mode": 5,
                 "hc1_hvac_mode": 5,
                 "hc1_mixer_status": 3,
                 "hc1_op_mode": 5,

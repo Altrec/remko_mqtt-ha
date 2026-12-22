@@ -80,6 +80,9 @@
       "error_status": {
         "name": "Fehlerstatus"
       },
+      "hc0_pump_demand": {
+        "name": "HK0 Pumpenanforderung"
+      },
       "hc1_pump_demand": {
         "name": "HK1 Pumpenanforderung"
       },
@@ -266,6 +269,25 @@
       },
       "expansion_valve": {
         "name": "Öffnungsgrad Expansionsventil"
+      },
+      "hc0_op_mode": {
+        "name": "HK0 Betriebsmodus",
+        "state": {
+          "0": "Unbekannt",
+          "1": "Auto",
+          "2": "Heizen",
+          "3": "Standby",
+          "4": "Kühlen"
+        }
+      },
+      "hc0_room_target_temp": {
+        "name": "HK0 Raum Soll-Temp."
+      },
+      "hc0_room_temp": {
+        "name": "HK0 Raum Ist-Temp."
+      },
+      "hc0_target_temp": {
+        "name": "HK0 Soll-Temperatur"
       },
       "hc1_absence": {
         "name": "HK1 Abwesenheitsstatus",

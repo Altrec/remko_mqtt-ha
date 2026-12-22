@@ -62,9 +62,15 @@ REMKO_REGISTERS = [
     ("buffer_temp", ["5131", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_BUFFER}),
     # --- hc0 ---
     ("hc0_timemode", ["2149", "select_input", "", "", "", "", True], ALL, {GROUP_HC0}),
+    ("hc0_target_temp", ["5033", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0}),
     ("hc0_actual_temp", ["5034", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0}),
+    ("hc0_room_temp", ["5050", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0}),
+    ("hc0_op_mode", ["5069", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC0}),
+    ("hc0_room_target_temp", ["5075", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0}),
+
     ("hc0_flow_temp", ["5132", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0}),
     ("hc0_pump_speed_rel", ["5576", "sensor_num", "%", "", "", "", False], ALL, {GROUP_HC0}),
+    ("hc0_pump_demand", ["5849", "binary_sensor", "", "", "", "", False], ALL, {GROUP_HC0}),
     # --- hc1 ---
     ("hc1_fixed_temp_req", ["1974", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False], ALL, {GROUP_HC1}),
     ("hc1_target_temp", ["5035", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),

@@ -80,6 +80,9 @@
       "error_status": {
         "name": "Error status"
       },
+      "hc0_pump_demand": {
+        "name": "HC0 Pump demand"
+      },
       "hc1_pump_demand": {
         "name": "HC1 Pump demand"
       },
@@ -266,6 +269,25 @@
       },
       "expansion_valve": {
         "name": "Opening perc. expansion valve"
+      },
+      "hc0_op_mode": {
+        "name": "HC0 Operation Mode",
+        "state": {
+          "0": "Unknown",
+          "1": "Auto",
+          "2": "Heating",
+          "3": "Standby",
+          "4": "Cooling"
+        }
+      },
+      "hc0_room_target_temp": {
+        "name": "HC0 Target room temp."
+      },
+      "hc0_room_temp": {
+        "name": "HC0 Actual room temp."
+      },
+      "hc0_target_temp": {
+        "name": "HC0 Target temperature"
       },
       "hc1_absence": {
         "name": "HC1 Absence status",

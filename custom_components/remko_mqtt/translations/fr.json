@@ -80,6 +80,9 @@
       "error_status": {
         "name": "Statut de défaut"
       },
+      "hc0_pump_demand": {
+        "name": "CC0 Demande de pompe"
+      },
       "hc1_pump_demand": {
         "name": "CC1 Demande de pompe"
       },
@@ -266,6 +269,25 @@
       },
       "expansion_valve": {
         "name": "Degré d'ouvert. vanne détente"
+      },
+      "hc0_op_mode": {
+        "name": "CC0 Mode de fonctionnement",
+        "state": {
+          "0": "Inconnu",
+          "1": "Auto",
+          "2": "Chauffage",
+          "3": "Veille",
+          "4": "Refroidissement"
+        }
+      },
+      "hc0_room_target_temp": {
+        "name": "CC0 Temp. ambiante consigne"
+      },
+      "hc0_room_temp": {
+        "name": "CC0 Temp. ambiante réelle"
+      },
+      "hc0_target_temp": {
+        "name": "CC0 Température cible"
       },
       "hc1_absence": {
         "name": "CC1 Statut d'absence",
