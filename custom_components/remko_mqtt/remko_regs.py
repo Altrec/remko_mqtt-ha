@@ -63,6 +63,7 @@ REMKO_REGISTERS = [
     # --- hc0 ---
     ("hc0_timemode", ["2149", "select_input", "", "", "", "", True], ALL, {GROUP_HC0}),
     ("hc0_actual_temp", ["5034", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0}),
+
     ("hc0_flow_temp", ["5132", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC0}),
     ("hc0_pump_speed_rel", ["5576", "sensor_num", "%", "", "", "", False], ALL, {GROUP_HC0}),
     # --- hc1 ---
