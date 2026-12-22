@@ -40,6 +40,10 @@ REMKO_REGISTERS = [
     ("out_temp", ["5032", "sensor_temp", "ºC", "", "", "", True], ALL, {GROUP_CORE}),
     ("hp_state", ["5049", "sensor_mode", "", "", "", "", False], ALL, {GROUP_CORE}),
     ("damped_out_temp", ["5056", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_CORE}),
+    ("heat_water_temp_req", ["5085", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_CORE}),
+    # Heat pump measurements and operating status
+
+    ("heating_actual_temp", ["5190", "sensor_temp", "ºC", "", "", "", True], ALL, {GROUP_CORE}),
     # --- dhw ---
     ("dhw_opmode", ["1079", "select_input", "", 0, 16, "", False], ALL, {GROUP_DHW}),
     ("dhw_water_temp_req", ["1082", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False], ALL, {GROUP_DHW}),
@@ -76,14 +80,12 @@ REMKO_REGISTERS = [
     ("hc1_op_mode", ["5068", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_power", ["5071", "sensor_num", "kW", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_room_target_temp", ["5077", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
-    ("hc1_heat_water_temp_req",["5085", "sensor_temp_inp", "ºC", 20.0, 60.0, "", False],ALL,{GROUP_HC1},),
     ("hc1_energy_heating", ["5089", "sensor_en", "kWh", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_energy_cooling", ["5093", "sensor_en", "kWh", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_return_temp", ["5123", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_flow_temp", ["5124", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_mixer_status", ["5156", "sensor_mode", "", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_mixer_position", ["5157", "sensor_num", "%", "", "", "", False], ALL, {GROUP_HC1}),
-    ("hc1_heating_actual_temp", ["5190", "sensor_temp", "ºC", "", "", "", True], ALL, {GROUP_HC1}),
     ("hc1_setpoint_adjust", ["5520", "sensor_temp", "K", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_absence", ["5525", "sensor_absence", "", "", "", "", False], ALL, {GROUP_HC1}),
     ("hc1_timeprog_mode", ["5551", "sensor_timemode", "", "", "", "", False], ALL, {GROUP_HC1}),

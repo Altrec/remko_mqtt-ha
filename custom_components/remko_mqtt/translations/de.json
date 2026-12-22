@@ -105,9 +105,6 @@
       "hc1_fixed_temp_req": {
         "name": "Festwert Temp."
       },
-      "hc1_heat_water_temp_req": {
-        "name": "Heizwasser soll"
-      },
       "temp_adjust": {
         "name": "Kälter / Wärmer"
       },
@@ -367,7 +364,10 @@
           "1": "Manuell"
         }
       },
-      "hc1_heating_actual_temp": {
+      "heat_water_temp_req": {
+        "name": "Heizwasser-Solltemperatur"
+      },
+      "heating_actual_temp": {
         "name": "Heizwasser Ist-Temp."
       },
       "heating_flow_rate": {

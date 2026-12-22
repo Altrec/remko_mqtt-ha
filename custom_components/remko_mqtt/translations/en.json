@@ -105,9 +105,6 @@
       "hc1_fixed_temp_req": {
         "name": "Fixed value temp."
       },
-      "hc1_heat_water_temp_req": {
-        "name": "Heating water temp. req."
-      },
       "temp_adjust": {
         "name": "Colder / hotter"
       },
@@ -367,7 +364,10 @@
           "1": "Manual"
         }
       },
-      "hc1_heating_actual_temp": {
+      "heat_water_temp_req": {
+        "name": "Heating water target temperature"
+      },
+      "heating_actual_temp": {
         "name": "Heating water temp. (actual)"
       },
       "heating_flow_rate": {

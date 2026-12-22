@@ -105,9 +105,6 @@
       "hc1_fixed_temp_req": {
         "name": "Temp. valore fisso"
       },
-      "hc1_heat_water_temp_req": {
-        "name": "Richiesta temp. acqua risc."
-      },
       "temp_adjust": {
         "name": "Più freddo / più caldo"
       },
@@ -367,7 +364,10 @@
           "1": "Manuale"
         }
       },
-      "hc1_heating_actual_temp": {
+      "heat_water_temp_req": {
+        "name": "Temperatura richiesta acqua di riscaldamento"
+      },
+      "heating_actual_temp": {
         "name": "Temp. Produzione"
       },
       "heating_flow_rate": {

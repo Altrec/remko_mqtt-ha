@@ -105,9 +105,6 @@
       "hc1_fixed_temp_req": {
         "name": "Temp. valeur fixe"
       },
-      "hc1_heat_water_temp_req": {
-        "name": "Consigne temp. eau de chauffage"
-      },
       "temp_adjust": {
         "name": "Plus froid / Plus chaud"
       },
@@ -367,7 +364,10 @@
           "1": "Manuel"
         }
       },
-      "hc1_heating_actual_temp": {
+      "heat_water_temp_req": {
+        "name": "Consigne de température de l’eau de chauffage"
+      },
+      "heating_actual_temp": {
         "name": "Temp. eau chaude (Val. réelle)"
       },
       "heating_flow_rate": {
