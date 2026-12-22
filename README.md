@@ -49,6 +49,7 @@ Debug messages are not yet fully implemented.
 
 # Features and Limitations
 - Allows control over the heatpump
+- Flow temperature (5132), room climate (5148) and weighted outdoor temperature (5055) are available in Core on WKF and WSP even without a heating circuit group. All three are disabled by default.
 - Only a basic set of sensors is active initially; additional sensors can be enabled by the user in Home Assistant
 - When enabling additional sensors, check yourself whether your heat pump can provide the data (for example, in case of a second heating circuit), as not all sensors necessarily deliver values
 - Only works with software versions 4.26+ (earlier version are not yet tested)

@@ -46,7 +46,7 @@ def _effective_groups(entry: ConfigEntry) -> set[str]:
 def _expected_unique_ids(entry: ConfigEntry) -> set[str]:
     """Compute expected entity unique_ids for the entry's model and active groups."""
     model = entry.options.get(CONF_MODEL, entry.data.get(CONF_MODEL))
-    entry_id_prefix = entry.data.get(CONF_ID, entry.entry_id)
+    entry_id_prefix = _entry_key(entry)
     groups = _effective_groups(entry)
 
     try:
@@ -55,6 +55,33 @@ def _expected_unique_ids(entry: ConfigEntry) -> set[str]:
         regs = get_remko_regs(model)
 
     return {f"{entry_id_prefix}_{reg_key}" for reg_key in regs}
+
+
+def _migrate_core_sensors(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Keep pre-grouping sensors when upgrading directly to grouped discovery."""
+    registry = er.async_get(hass)
+    prefix = _entry_key(entry)
+    for old_key, current_key in (
+        ("hp_flow_temp", "hc0_flow_temp"),
+        ("hc1_room_climate", "room_climate"),
+    ):
+        old_id = registry.async_get_entity_id("sensor", DOMAIN, f"{prefix}_{old_key}")
+        if not old_id:
+            continue
+        old = registry.async_get(old_id)
+        if not old or old.config_entry_id != entry.entry_id:
+            continue
+
+        unique_id = f"{prefix}_{current_key}"
+        current_id = registry.async_get_entity_id("sensor", DOMAIN, unique_id)
+        if current_id:
+            current = registry.async_get(current_id)
+            if not current or current.config_entry_id != entry.entry_id:
+                raise ValueError(f"Conflicting registry entry for {current_id}")
+            # Keep the current sensor. Normal pruning removes the legacy duplicate.
+            continue
+
+        registry.async_update_entity(old_id, new_unique_id=unique_id)
 
 
 async def _async_prune_stale_entities(
@@ -135,6 +162,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # Prune entities from deselected groups before forwarding platform setups
     try:
         expected_ids = _expected_unique_ids(entry)
+        _migrate_core_sensors(hass, entry)
         await _async_prune_stale_entities(hass, entry, expected_ids)
     except Exception:
         _LOGGER.exception(
