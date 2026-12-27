@@ -2,6 +2,8 @@
   "domain": "remko_mqtt",
   "name": "Remko MQTT Integration",
   "codeowners": ["@Altrec"],
+  "categories": ["climate.heat_pumps_air_conditioning"],
+  "connectivity": ["mqtt"],
   "config_flow": true,
   "dependencies": ["mqtt"],
   "documentation": "https://github.com/Altrec/remko_mqtt-ha",
