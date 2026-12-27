@@ -42,6 +42,22 @@ This integration can be configured through the Home Assistant UI. From the Devic
 
 _The heatpump sends a message every second. To reduce log entries you can skip messages with the 'Skipped MQTT messages' config option._
 
+## Heating circuit schedules
+
+On WKF and WSP, select **Schedules** for the weekly programs. Select a circuit group (HC0–HC2) for its **Timeprogram function** dropdown, which determines what happens outside scheduled hours. The two group choices are independent. HC0 retains its current keys and defaults.
+
+| Circuit | Function | Program A | Program B | Program C |
+| --- | --- | --- | --- | --- |
+| HC0 | 2149 | 1785 | 1941 | 1942 |
+| HC1 | 2150 | 1784 | 1943 | 1944 |
+| HC2 | 2153 | 2194 | 2195 | 2196 |
+
+Each circuit stores three independent weekly schedules. The shared User profile (1936) selects A, B or C across all circuits. The two new function selects and six new schedule sensors are disabled by default.
+
+Enable the relevant schedule sensor on the device page. Read its `timeprogram` attribute and use the `remko_mqtt.update_timeprogram` action with that sensor's entity ID and the complete weekly schedule. Omitted days are cleared. Editing a schedule does not select the active profile.
+
+The integration does not detect installed circuits. For automations, use `select.select_option` with `"0"` for Reduction or `"1"` for Deactivation. The latter applies to that circuit only.
+
 ## Debugging
 Make sure you see proper mqtt messages from the heatpump in a MQTT-Explorer before setting up HA.
 
