@@ -320,7 +320,7 @@ class HeatPump:
             return json.dumps({"values": {reg_id: hex_str}})
 
         if reg_type == "select_input":
-            int_value = int(value) + (1 if reg_name == "main_mode" else 0)
+            int_value = int(value)
             return json.dumps({"values": {reg_id: str(int_value).zfill(2)}})
         if reg_type in ("switch", "action"):
             hex_str = hex(int(value))[2:].zfill(2)
