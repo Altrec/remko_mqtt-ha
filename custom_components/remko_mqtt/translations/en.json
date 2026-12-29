@@ -102,17 +102,23 @@
       }
     },
     "number": {
+      "dhw_water_temp_req": {
+        "name": "Water temp. req."
+      },
+      "hc0_fixed_temp_req": {
+        "name": "HC0 Fixed temperature"
+      },
       "hc1_fixed_temp_req": {
-        "name": "Fixed value temp."
+        "name": "HC1 Fixed temperature"
       },
       "hc1_heat_water_temp_req": {
         "name": "Heating water temp. req."
       },
+      "hc2_fixed_temp_req": {
+        "name": "HC2 Fixed temperature"
+      },
       "temp_adjust": {
         "name": "Colder / hotter"
-      },
-      "dhw_water_temp_req": {
-        "name": "Water temp. req."
       }
     },
     "select": {
@@ -125,6 +131,48 @@
           "3": "Off"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "HC0 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
+        }
+      },
+      "hc0_timemode": {
+        "name": "Timeprogram function",
+        "state": {
+          "0": "Reduction",
+          "1": "Deactivation"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "HC1 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
+        }
+      },
+      "hc1_timemode": {
+        "name": "HC1 Timeprogram function",
+        "state": {
+          "0": "Reduction",
+          "1": "Deactivation"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "HC2 Heating mode",
+        "state": {
+          "0": "Heating curve",
+          "1": "Fixed temperature"
+        }
+      },
+      "hc2_timemode": {
+        "name": "HC2 Timeprogram function",
+        "state": {
+          "0": "Reduction",
+          "1": "Deactivation"
+        }
+      },
       "main_mode": {
         "name": "Room climate mode",
         "state": {
@@ -133,13 +181,6 @@
           "2": "Heating",
           "3": "Standby",
           "4": "Cooling"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Timeprogram function",
-        "state": {
-          "0": "Reduction",
-          "1": "Deactivation"
         }
       },
       "user_profile": {
@@ -535,6 +576,11 @@
       "party_mode": {
         "name": "Party mode"
       }
+    }
+  },
+  "exceptions": {
+    "fixed_mode_required": {
+      "message": "Select fixed temperature mode for this circuit first."
     }
   }
 }

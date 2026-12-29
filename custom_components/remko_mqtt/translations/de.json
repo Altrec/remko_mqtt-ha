@@ -102,17 +102,23 @@
       }
     },
     "number": {
+      "dhw_water_temp_req": {
+        "name": "Warmwasser soll"
+      },
+      "hc0_fixed_temp_req": {
+        "name": "HK0 Festwerttemperatur"
+      },
       "hc1_fixed_temp_req": {
-        "name": "Festwert Temp."
+        "name": "HK1 Festwerttemperatur"
       },
       "hc1_heat_water_temp_req": {
         "name": "Heizwasser soll"
       },
+      "hc2_fixed_temp_req": {
+        "name": "HK2 Festwerttemperatur"
+      },
       "temp_adjust": {
         "name": "Kälter / Wärmer"
-      },
-      "dhw_water_temp_req": {
-        "name": "Warmwasser soll"
       }
     },
     "select": {
@@ -125,6 +131,48 @@
           "3": "Aus"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "HK0 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
+      "hc0_timemode": {
+        "name": "Funktion Zeitprogramm",
+        "state": {
+          "0": "Absenkung",
+          "1": "Abschaltung"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "HK1 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
+      "hc1_timemode": {
+        "name": "HK1 Funktion Zeitprogramm",
+        "state": {
+          "0": "Absenkung",
+          "1": "Abschaltung"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "HK2 Heizmodus",
+        "state": {
+          "0": "Heizkurve",
+          "1": "Festwert"
+        }
+      },
+      "hc2_timemode": {
+        "name": "HK2 Funktion Zeitprogramm",
+        "state": {
+          "0": "Absenkung",
+          "1": "Abschaltung"
+        }
+      },
       "main_mode": {
         "name": "Raumklima Modus",
         "state": {
@@ -133,13 +181,6 @@
           "2": "Heizen",
           "3": "Standby",
           "4": "Kühlen"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Funktion Zeitprogramm",
-        "state": {
-          "0": "Absenkung",
-          "1": "Abschaltung"
         }
       },
       "user_profile": {
@@ -535,6 +576,11 @@
       "party_mode": {
         "name": "Partymodus"
       }
+    }
+  },
+  "exceptions": {
+    "fixed_mode_required": {
+      "message": "Wähle zuerst Festwert für diesen Heizkreis."
     }
   }
 }

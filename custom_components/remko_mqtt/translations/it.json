@@ -102,17 +102,23 @@
       }
     },
     "number": {
+      "dhw_water_temp_req": {
+        "name": "Richiesta temp. acqua"
+      },
+      "hc0_fixed_temp_req": {
+        "name": "CR0 Temperatura fissa"
+      },
       "hc1_fixed_temp_req": {
-        "name": "Temp. valore fisso"
+        "name": "CR1 Temperatura fissa"
       },
       "hc1_heat_water_temp_req": {
         "name": "Richiesta temp. acqua risc."
       },
+      "hc2_fixed_temp_req": {
+        "name": "CR2 Temperatura fissa"
+      },
       "temp_adjust": {
         "name": "Più freddo / più caldo"
-      },
-      "dhw_water_temp_req": {
-        "name": "Richiesta temp. acqua"
       }
     },
     "select": {
@@ -125,6 +131,48 @@
           "3": "Spento"
         }
       },
+      "hc0_heating_circ_mode": {
+        "name": "CR0 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
+      "hc0_timemode": {
+        "name": "Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
+      "hc1_heating_circ_mode": {
+        "name": "CR1 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
+      "hc1_timemode": {
+        "name": "CR1 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
+      "hc2_heating_circ_mode": {
+        "name": "CR2 Modalità di riscaldamento",
+        "state": {
+          "0": "Curva di riscaldamento",
+          "1": "Temperatura fissa"
+        }
+      },
+      "hc2_timemode": {
+        "name": "CR2 Funzione prog. Orario",
+        "state": {
+          "0": "Attenuazione",
+          "1": "Disattivazione"
+        }
+      },
       "main_mode": {
         "name": "Modalità Clima ambiente",
         "state": {
@@ -133,13 +181,6 @@
           "2": "Riscaldamento",
           "3": "Standby",
           "4": "Raffrescamento"
-        }
-      },
-      "hc0_timemode": {
-        "name": "Funzione prog. Orario",
-        "state": {
-          "0": "Attenuazione",
-          "1": "Disattivazione"
         }
       },
       "user_profile": {
@@ -535,6 +576,11 @@
       "party_mode": {
         "name": "Modalità Party"
       }
+    }
+  },
+  "exceptions": {
+    "fixed_mode_required": {
+      "message": "Selezionare prima la modalità a temperatura fissa per questo circuito."
     }
   }
 }
