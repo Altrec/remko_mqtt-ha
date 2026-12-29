@@ -24,6 +24,7 @@ FIELD_MINVALUE = 3
 FIELD_MAXVALUE = 4
 FIELD_FACTOR = 5
 FIELD_ACTIVE = 6
+FIELD_ACTION = 7  # Optional action key for a toggle switch
 
 # Registers definition list
 # Format: (Entity_Key, [Register_ID, Type, Unit, Min, Max, Factor, Active], Supported_Models, Groups)
@@ -46,6 +47,7 @@ REMKO_REGISTERS = [
     ("dhw_hygiene_mode", ["1144", "sensor_mode", "", "", "", "", False], ALL, {GROUP_DHW}),
     ("dhw_tank_target_temp", ["5038", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DHW}),
     ("dhw_water_temp", ["5039", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DHW}),
+    ("dhw_once", ["5058", "toggle_switch", "", "", "", "", True, "dhw_heating"], ALL, {GROUP_DHW}),
     ("dhw_demand", ["5064", "sensor_standby", "", "", "", "", False], ALL, {GROUP_DHW}),
     ("dhw_storage_tank_status", ["5130", "sensor_standby", "", "", "", "", False], ALL, {GROUP_DHW}),
     ("dhw_energy_heating", ["5376", "sensor_en", "kWh", "", "", "", False], ALL, {GROUP_DHW}),

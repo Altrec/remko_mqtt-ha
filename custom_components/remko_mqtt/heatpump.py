@@ -10,11 +10,18 @@ from typing import Any
 from homeassistant.components import mqtt
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
 
 from .const import CONF_FREQ, CONF_ID, CONF_MODEL, CONF_MQTT_NODE, DOMAIN
-from .remko_regs import FIELD_FACTOR, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
+from .remko_regs import (
+    FIELD_ACTION,
+    FIELD_FACTOR,
+    FIELD_REGID,
+    FIELD_REGTYPE,
+    get_remko_regs,
+)
 from .timeprogram_converter import RemkoTimeProgramConverter
 
 _LOGGER = logging.getLogger(__name__)
@@ -26,6 +33,56 @@ DEFAULT_MODEL = "WKF"
 _KEEP_ALIVE_INTERVAL = 30  # seconds
 _WATCHDOG_TIMEOUT = 300  # 5 minutes
 _WATCHDOG_CHECK_INTERVAL = timedelta(minutes=1)
+
+
+class ToggleSwitch:
+    """One feedback register and an action triggered by a change of bit."""
+
+    def __init__(self, state_id: str, action_id: str) -> None:
+        self.state_id = state_id
+        self.action_id = action_id
+        self.sample_time = 0.0
+        self.pending: tuple[bool, bool] | None = None
+        self.sent_at = 0.0
+
+    def update(self, values: dict, state: dict) -> None:
+        """Only accept both bits from the same live snapshot."""
+        if self.state_id not in values and self.action_id not in values:
+            return
+        previous = state[self.state_id], state[self.action_id]
+        for key in (self.state_id, self.action_id):
+            value = values.get(key)
+            if isinstance(value, str):
+                value = value.strip()
+            state[key] = value == "01" if value in ("00", "01") else None
+        self.sample_time = time.monotonic()
+        pair = state[self.state_id], state[self.action_id]
+        if None in pair:
+            return
+        # Another controller may change the bit before feedback catches up.
+        if self.pending is None and previous == (pair[0], not pair[1]):
+            self.pending = not pair[0], pair[1]
+            self.sent_at = self.sample_time
+        if pair == self.pending or self.sample_time - self.sent_at >= 15:
+            self.pending = None
+
+    def command(self, desired: bool, state: dict) -> int | None:
+        """Reserve one edge before yielding to the MQTT publisher."""
+        active, bit = state[self.state_id], state[self.action_id]
+        if (
+            None in (active, bit)
+            or time.monotonic() - self.sample_time > _WATCHDOG_TIMEOUT
+        ):
+            raise HomeAssistantError("No current toggle switch feedback")
+        if self.pending is not None:
+            if desired == self.pending[0]:
+                return None
+            raise HomeAssistantError("Waiting for toggle switch feedback")
+        if active == desired:
+            return None
+        self.pending = desired, not bit
+        self.sent_at = time.monotonic()
+        return int(not bit)
 
 
 class HeatPump:
@@ -115,6 +172,10 @@ class HeatPump:
         previous_state = self._hpstate
         self._reg_name.clear()
         self._build_reverse_lookup()
+        # The first keep-alive can precede the next entity registry scan.
+        self._active_regs = [
+            code for code in self._active_regs if str(code) in self._reg_name
+        ]
         self._hpstate = {
             reg_id: (
                 None
@@ -123,6 +184,9 @@ class HeatPump:
             )
             for reg_id in self._reg_name
         }
+        # A reconfigured pump needs fresh feedback before accepting a toggle.
+        for toggle in set(self._toggles.values()):
+            self._hpstate[toggle.state_id] = self._hpstate[toggle.action_id] = None
         self._reg_time = {
             reg_id: ts
             for reg_id, ts in self._reg_time.items()
@@ -131,9 +195,16 @@ class HeatPump:
 
     def _build_reverse_lookup(self) -> None:
         """Build reverse lookup dictionary for register mapping."""
+        self._toggles: dict[str, ToggleSwitch] = {}
         for name, data in self._remko_reg.items():
             reg_id = str(data[FIELD_REGID])
             self._reg_name[reg_id] = name
+            if data[FIELD_REGTYPE] == "toggle_switch":
+                action = data[FIELD_ACTION]
+                toggle = ToggleSwitch(
+                    data[FIELD_REGID], self._remko_reg[action][FIELD_REGID]
+                )
+                self._toggles[name] = self._toggles[action] = toggle
 
     async def build_query_list(self, hass: HomeAssistant) -> None:
         """Check entity registry for entity state (enabled/disabled) and build query list."""
@@ -144,6 +215,12 @@ class HeatPump:
 
         for entry in entries:
             if not entry.disabled:
+                name = entry.unique_id.removeprefix(f"{self.id}_")
+                if toggle := self._toggles.get(name):
+                    current_active_regs.extend(
+                        (int(toggle.state_id), int(toggle.action_id))
+                    )
+                    continue
                 state_obj = hass.states.get(entry.entity_id)
                 if state_obj:
                     remko_code = state_obj.attributes.get("remko_code")
@@ -189,6 +266,10 @@ class HeatPump:
             json_dict = (
                 payload_obj.get("values", {}) if isinstance(payload_obj, dict) else {}
             )
+
+            if not message.retain:
+                for toggle in set(self._toggles.values()):
+                    toggle.update(json_dict, self._hpstate)
 
             for register_id, value in json_dict.items():
                 reg_id_str = str(register_id)
@@ -357,6 +438,16 @@ class HeatPump:
             return
 
         _LOGGER.debug("Sending register: %s (type: %s)", reg_id, reg_type)
+
+        if toggle := self._toggles.get(reg_name):
+            # An action button always requests ON. Switches supply the target.
+            desired = reg_id == toggle.action_id or bool(value)
+            value = toggle.command(desired, self._hpstate)
+            if value is None:
+                return
+            reg_id = toggle.action_id
+            reg_name = self._reg_name[reg_id]
+            reg_type = self._remko_reg[reg_name][FIELD_REGTYPE]
 
         payload = self._build_mqtt_payload(reg_id, reg_type, reg_name, value)
 
