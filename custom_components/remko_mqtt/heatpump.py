@@ -9,6 +9,7 @@ from typing import Any
 
 from homeassistant.components import mqtt
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
@@ -252,12 +253,17 @@ class HeatPump:
                         factor = 1
                     self._hpstate[reg_id] = int(value_str, 16) * factor
             elif reg_type in ("sensor_temp", "sensor_temp_inp"):
+                raw = int(value_str, 16)
+                if reg_type == "sensor_temp" and raw in (0x0BB8, 0xF448):
+                    # Clear stale readings and accept the next valid sample immediately.
+                    self._hpstate[reg_id] = STATE_UNKNOWN
+                    self._reg_time.pop(reg_id, None)
+                    return
                 if (
                     reg_id not in self._reg_time
                     or time.time() - self._reg_time[reg_id] > self._freq
                 ):
                     self._reg_time[reg_id] = time.time()
-                    raw = int(value_str, 16)
                     self._hpstate[reg_id] = (
                         raw - 0x10000 if raw >= 0x8000 else raw
                     ) / 10.0
