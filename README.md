@@ -50,6 +50,7 @@ Debug messages are not yet fully implemented.
 # Features and Limitations
 - Allows control over the heatpump
 - Only a basic set of sensors is active initially; additional sensors can be enabled by the user in Home Assistant
+- For WSP brine temperatures, use source inlet (ID5107) and source outlet (ID5076) in Diagnostics. The separate brine sensors (ID5158 and ID5466) are available only on WKF.
 - When enabling additional sensors, check yourself whether your heat pump can provide the data (for example, in case of a second heating circuit), as not all sensors necessarily deliver values
 - Only works with software versions 4.26+ (earlier version are not yet tested)
 
