@@ -51,6 +51,7 @@ Debug messages are not yet fully implemented.
 - Allows control over the heatpump
 - Only a basic set of sensors is active initially; additional sensors can be enabled by the user in Home Assistant
 - When enabling additional sensors, check yourself whether your heat pump can provide the data (for example, in case of a second heating circuit), as not all sensors necessarily deliver values
+- Evaporating and condensing pressures in Diagnostics are reported in bar. Older readings recorded at ten times the actual pressure remain unchanged in Home Assistant history.
 - Only works with software versions 4.26+ (earlier version are not yet tested)
 
 # Contributing
