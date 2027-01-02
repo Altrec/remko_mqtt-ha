@@ -1,10 +1,10 @@
 """Remko MQTT heat pump main code."""
 
-from collections.abc import Callable
-from datetime import timedelta
 import json
 import logging
 import time
+from collections.abc import Callable
+from datetime import timedelta
 from typing import Any
 
 from homeassistant.components import mqtt
@@ -14,7 +14,14 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
 
 from .const import CONF_FREQ, CONF_ID, CONF_MODEL, CONF_MQTT_NODE, DOMAIN
-from .remko_regs import FIELD_FACTOR, FIELD_REGID, FIELD_REGTYPE, get_remko_regs
+from .remko_regs import (
+    FIELD_FACTOR,
+    FIELD_REGID,
+    FIELD_REGTYPE,
+    METER_ENABLED_CODES,
+    METER_INPUTS,
+    get_remko_regs,
+)
 from .timeprogram_converter import RemkoTimeProgramConverter
 
 _LOGGER = logging.getLogger(__name__)
@@ -112,6 +119,12 @@ class HeatPump:
         enabled_groups = self._effective_groups(entry)
         self._remko_reg = get_remko_regs(self._model, enabled_groups=enabled_groups)
 
+        self._meter_inputs = {
+            name: meter
+            for (model, name), meter in METER_INPUTS.items()
+            if model == self._model and name in self._remko_reg
+        }
+        self._enabled_meters: set[str] = set()
         previous_state = self._hpstate
         self._reg_name.clear()
         self._build_reverse_lookup()
@@ -129,6 +142,15 @@ class HeatPump:
             if reg_id in self._reg_name
         }
 
+        for name in self._meter_inputs:
+            reg_id = self._remko_reg[name][FIELD_REGID]
+            self._hpstate[reg_id] = None
+            self._reg_time.pop(reg_id, None)
+
+    def is_metered(self, name: str) -> bool:
+        """Return whether this sensor requires a configured meter."""
+        return name in self._meter_inputs
+
     def _build_reverse_lookup(self) -> None:
         """Build reverse lookup dictionary for register mapping."""
         for name, data in self._remko_reg.items():
@@ -144,6 +166,13 @@ class HeatPump:
 
         for entry in entries:
             if not entry.disabled:
+                # Unavailable entities may have no remko_code attribute.
+                name = entry.unique_id.removeprefix(f"{self.id}_")
+                if meter := self._meter_inputs.get(name):
+                    current_active_regs.extend(
+                        (int(self._remko_reg[name][FIELD_REGID]), int(meter))
+                    )
+                    continue
                 state_obj = hass.states.get(entry.entity_id)
                 if state_obj:
                     remko_code = state_obj.attributes.get("remko_code")
@@ -190,9 +219,16 @@ class HeatPump:
                 payload_obj.get("values", {}) if isinstance(payload_obj, dict) else {}
             )
 
+            # Process meter status first regardless of the order of MQTT fields.
+            if self._meter_inputs and not message.retain:
+                self._update_meter_status(json_dict)
+
             for register_id, value in json_dict.items():
                 reg_id_str = str(register_id)
                 if reg_id_str in self._reg_name:
+                    meter = self._meter_inputs.get(self._reg_name[reg_id_str])
+                    if meter and (message.retain or meter not in self._enabled_meters):
+                        continue
                     if value is None or (
                         isinstance(value, str) and value.strip() == ""
                     ):
@@ -210,6 +246,19 @@ class HeatPump:
                 await self.mqtt_keep_alive()
 
             self._hass.bus.async_fire(f"{self._domain}_{self._id}_msg_rec_event", {})
+
+    def _update_meter_status(self, values: dict[str, Any]) -> None:
+        """Keep status across partial replies and discard readings when disabled."""
+        for name, meter in self._meter_inputs.items():
+            if meter not in values:
+                continue
+            if str(values[meter]).upper() in METER_ENABLED_CODES:
+                self._enabled_meters.add(meter)
+            else:
+                self._enabled_meters.discard(meter)
+                reg_id = self._remko_reg[name][FIELD_REGID]
+                self._hpstate[reg_id] = None
+                self._reg_time.pop(reg_id, None)
 
     def _update_hpstate(self, reg_id: str, value: Any) -> None:
         """Update heat pump state with converted register value."""

@@ -15,7 +15,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CONF_ID, CONF_NAME, CONF_MODEL, DOMAIN
+from .const import CONF_ID, CONF_MODEL, CONF_NAME, DOMAIN
 from .heatpump import HeatPump
 from .remko_regs import (
     FIELD_ACTIVE,
@@ -168,6 +168,9 @@ class HeatPumpSensor(SensorEntity):
 
         # State
         self._state = None
+        self._metered = heatpump.is_metered(reg_name)
+        if self._metered:
+            self._attr_available = False
         self._previous_timeprogram = None
 
         # Active flag
@@ -275,9 +278,23 @@ class HeatPumpSensor(SensorEntity):
                 "Timeprogram event listener registered for %s", self.entity_id
             )
 
+    def _refresh_meter(self) -> bool:
+        """Update availability and state together, preserving measured zero."""
+        value = self._heatpump.get_value(self._reg_id)
+        available = value is not None
+        changed = (available, value) != (self._attr_available, self._state)
+        self._attr_available = available
+        self._state = value
+        return changed
+
     async def _async_update_from_event(self, event) -> None:
         """Update state from MQTT event."""
         _LOGGER.debug("MQTT event received for %s", self._reg_name)
+
+        if self._metered:
+            if self._refresh_meter():
+                self.async_write_ha_state()
+            return
 
         value = self._heatpump.get_value(self._reg_id)
 
@@ -344,6 +361,10 @@ class HeatPumpSensor(SensorEntity):
     async def async_update(self) -> None:
         """Fetch latest value from heat pump and update state."""
         _LOGGER.debug("Updating sensor state for %s", self._reg_name)
+
+        if self._metered:
+            self._refresh_meter()
+            return
 
         value = self._heatpump.get_value(self._reg_id)
 

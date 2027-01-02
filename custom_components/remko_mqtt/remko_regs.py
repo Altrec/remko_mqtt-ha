@@ -16,6 +16,14 @@ GROUP_HC2 = "hc2"
 GROUP_SCHEDULES = "schedules"
 GROUP_DIAGNOSTICS = "diagnostics"
 
+# Read-only dependencies, never exposed as controls or separate entities.
+METER_INPUTS = {
+    (WSP, "energy_electric"): "1848",
+    (WSP, "el_consumption"): "1848",
+}
+# Meter constant codes 1..19 select a pulse rate. Code 0 is OFF.
+METER_ENABLED_CODES = frozenset(f"{code:02X}" for code in range(1, 20))
+
 # Remko generated register definitions
 FIELD_REGID = 0
 FIELD_REGTYPE = 1
