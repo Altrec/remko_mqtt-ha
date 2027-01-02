@@ -53,6 +53,15 @@ Debug messages are not yet fully implemented.
 - When enabling additional sensors, check yourself whether your heat pump can provide the data (for example, in case of a second heating circuit), as not all sensors necessarily deliver values
 - Only works with software versions 4.26+ (earlier version are not yet tested)
 
+## WSP electricity metering
+
+In Diagnostics, the heat pump's electrical power (5320) and electrical energy
+(5105) sensors are disabled by default. Enabling either sensor also reads
+the S25 meter setting (1848). Both show unavailable while S25 is off or
+until an enabled meter setting and a reading have been received. A measured
+zero remains valid. S25 indicates configuration and cannot detect whether
+a physical meter is connected.
+
 # Contributing
 Contributions are welcome! If you'd like to contribute, feel free to pick up anything on the current [GitHub issues](https://github.com/Altrec/remko_mqtt-ha/issues) list!
 The naming, translation and grouping of registers can be improved, your input is appreciated. Most of it is in the [remko_regs.py](https://github.com/Altrec/remko_mqtt-ha/blob/master/custom_components/remko_mqtt/remko_regs.py)  
