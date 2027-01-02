@@ -129,7 +129,7 @@ REMKO_REGISTERS = [
     ("el_consumption", ["5320", "sensor_el", "W", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
     ("th_consumption", ["5321", "sensor_el", "W", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
     ("brine_outlet_temp", ["5466", "sensor_temp", "ºC", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
-    ("source_flow_rate", ["5529", "sensor_num", "l/min", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
+    ("source_flow_rate", ["5529", "sensor_num", "l/min", "", "", "", False], {WKF}, {GROUP_DIAGNOSTICS}),
     ("block_time_remaining", ["5572", "sensor_num", "min", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
     ("energy_heating", ["5374", "sensor_en", "kWh", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
     ("pump_speed_sec_rel", ["5578", "sensor_num", "%", "", "", "", False], ALL, {GROUP_DIAGNOSTICS}),
